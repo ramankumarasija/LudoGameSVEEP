@@ -1,0 +1,4586 @@
+<script>
+    // ===== LANGUAGE SYSTEM =====
+    const translations = {
+        en: {
+            welcome: "Welcome to Enhanced Ludo!",
+            playerName: "Enter Your Name:",
+            playerNamePlaceholder: "Your name here...",
+            chooseColor: "Choose Your Token Color:",
+            startGame: "Start Game",
+            yourTurn: "Your Turn",
+            rollDice: "Roll the dice to start!",
+            gamePaused: "Game paused",
+            gameResumed: "Game resumed",
+            gameStarted: "Game started! Have fun!",
+            youWin: "You WIN!",
+            playerWins: "{name} WINS!",
+            rollToStart: "Roll to start!",
+            rolledSix: "rolled 6! Roll again!",
+            tripleSix: "rolled 3 sixes! All moves reverted!",
+            entersBoard: "enters the board!",
+            cannotMove: "cannot move!",
+            captured: "captured {name}!",
+            safeZone: "is safe from capture!",
+            wellChallenge: "Well Challenge!",
+            chooseWisely: "Choose wisely!",
+            goodChoice: "Good Choice",
+            badChoice: "Bad Choice",
+            safeSpace: "Safe Space Message!",
+            safeZoneText: "You're in a safe zone!",
+            continueGame: "Continue Game",
+            electionInfo: "Election Information",
+            gotIt: "Got It!",
+            autoClose: "Auto-close in {seconds} seconds",
+            settings: "Game Settings",
+            autoAI: "Auto AI turns",
+            soundEffects: "Sound effects",
+            fastMode: "Fast mode",
+            hapticFeedback: "Haptic feedback",
+            backgroundMusic: "Background music",
+            audioSettings: "Audio Settings",
+            masterVolume: "Master Volume:",
+            closeSettings: "Close Settings",
+            pause: "Pause",
+            resume: "Resume",
+            quit: "Quit",
+            save: "Save",
+            stats: "Stats",
+            settingsBtn: "Settings",
+            replay: "Replay",
+            playerNameRequired: "Please enter your name!",
+            colorRequired: "Please select your token color!",
+            gameStillLoading: "Game is still loading, please wait...",
+            gameSaved: "Game saved!",
+            saveFailed: "Failed to save game",
+            gameEnded: "Game ended",
+            statsTitle: "Your Game Statistics",
+            gamesPlayed: "Games Played",
+            wins: "Wins",
+            winRate: "Win Rate",
+            bestTime: "Best Time",
+            winStreak: "Win Streak",
+            tutorialWelcome: "Welcome to Enhanced Ludo!",
+            tutorialObjective: "Game Objective",
+            tutorialObjectiveText: "Move all your tokens from start to finish before your opponents!",
+            tutorialRolling: "Rolling the Dice",
+            tutorialRollingText: "Tap or click the dice to roll. You need a 6 to get a token out of home!",
+            tutorialSpecial: "Special Positions",
+            tutorialSpecialText: "Watch out for wells (brown), safe zones (gold stars), and educational spots (books)!",
+            tutorialPowerups: "Power-ups",
+            tutorialPowerupsText: "Collect power-ups for special abilities and earn the 'Aware Voter' trophy!",
+            tutorialStart: "Start Playing!",
+            skipTutorial: "Skip Tutorial",
+            next: "Next",
+            previous: "Previous",
+            aiOpponents: "AI Opponents:",
+            selectColorToSee: "Select your color to see AI players",
+            easy: "Easy",
+            medium: "Medium",
+            hard: "Hard",
+            recentMoves: "Recent Moves",
+            wellSuccess: "MADE CORRECT DECISION! Gets bonus step forward!",
+            wellFailed: "MADE WRONG DECISION! Goes back to start!",
+            wellSuccessHuman: "chose wisely! Bonus step forward!",
+            wellFailedHuman: "fell into the well! Back to start!",
+            learnedVoting: "learned about voting rights!",
+            awareVoter: "You Are an Aware Voter Now",
+            congratulations: "Congratulations!",
+            continue: "Continue",
+            zoomIn: "Zoom In",
+            zoomOut: "Zoom Out",
+            resetZoom: "Reset Zoom",
+            playReplay: "Play/Pause",
+            stopReplay: "Stop",
+            saveReplay: "Save Replay"
+        },
+        hi: {
+            welcome: "एन्हांस्ड लूडो में आपका स्वागत है!",
+            playerName: "अपना नाम दर्ज करें:",
+            playerNamePlaceholder: "यहाँ अपना नाव...",
+            chooseColor: "अपना टोकन रंग चुनें:",
+            startGame: "खेल शुरू करें",
+            yourTurn: "आपकी बारी",
+            rollDice: "शुरू करने के लिए पासा रोल करें!",
+            gamePaused: "खेल रोका गया",
+            gameResumed: "खेल फिर से शुरू",
+            gameStarted: "खेल शुरू हुआ! मज़े करो!",
+            youWin: "आप जीत गए!",
+            playerWins: "{name} जीत गया!",
+            rollToStart: "शुरू करने के लिए रोल करें!",
+            rolledSix: "ने 6 रोल किया! फिर से रोल करें!",
+            tripleSix: "ने 3 छक्के लगाए! सभी चालें वापस ली गईं!",
+            entersBoard: "बोर्ड में प्रवेश करता है!",
+            cannotMove: "चल नहीं सकता!",
+            captured: "ने {name} को पकड़ लिया!",
+            safeZone: "कब्जे से सुरक्षित है!",
+            wellChallenge: "कुआँ चुनौती!",
+            chooseWisely: "बुद्धिमानी से चुनें!",
+            goodChoice: "अच्छी पसंद",
+            badChoice: "बुरी पसंद",
+            safeSpace: "सुरक्षित स्थान संदेश!",
+            safeZoneText: "आप एक सुरक्षित क्षेत्र में हैं!",
+            continueGame: "खेल जारी रखें",
+            electionInfo: "चुनाव जानकारी",
+            gotIt: "समझ गया!",
+            autoClose: "{seconds} सेकंड में ऑटो-क्लोज",
+            settings: "खेल सेटिंग्स",
+            autoAI: "ऑटो AI टर्न",
+            soundEffects: "ध्वनि प्रभाव",
+            fastMode: "तेज़ मोड",
+            hapticFeedback: "हैप्टिक फीडबैक",
+            backgroundMusic: "बैकग्राउंड संगीत",
+            audioSettings: "ऑडियो सेटिंग्स",
+            masterVolume: "मास्टर वॉल्यूम:",
+            closeSettings: "सेटिंग्स बंद करें",
+            pause: "रोकें",
+            resume: "फिर शुरू करें",
+            quit: "छोड़ें",
+            save: "सेव करें",
+            stats: "आँकड़े",
+            settingsBtn: "सेटिंग्स",
+            replay: "रीप्ले",
+            playerNameRequired: "कृपया अपना नाम दर्ज करें!",
+            colorRequired: "कृपया अपना टोकन रंग चुनें!",
+            gameStillLoading: "खेल अभी लोड हो रहा है, कृपया प्रतीक्षा करें...",
+            gameSaved: "खेल सहेजा गया!",
+            saveFailed: "खेल सहेजने में विफल",
+            gameEnded: "खेल समाप्त हुआ",
+            statsTitle: "आपके खेल के आँकड़े",
+            gamesPlayed: "खेले गए खेल",
+            wins: "जीत",
+            winRate: "जीत प्रतिशत",
+            bestTime: "सर्वोत्तम समय",
+            winStreak: "जीत की लड़ी",
+            tutorialWelcome: "एन्हांस्ड लूडो में आपका स्वागत है!",
+            tutorialObjective: "खेल का उद्देश्य",
+            tutorialObjectiveText: "अपने सभी टोकन को शुरूआत से अंत तक अपने प्रतिद्वंद्वियों से पहले ले जाएं!",
+            tutorialRolling: "पासा रोल करना",
+            tutorialRollingText: "पासा रोल करने के लिए टैप या क्लिक करें। घर से टोकन निकालने के लिए आपको 6 की आवश्यकता है!",
+            tutorialSpecial: "विशेष स्थितियाँ",
+            tutorialSpecialText: "कुओं (भूरे), सुरक्षित क्षेत्रों (सोने के सितारे) और शैक्षिक स्थानों (किताबें) पर ध्यान दें!",
+            tutorialPowerups: "पावर-अप",
+            tutorialPowerupsText: "विशेष क्षमताओं के लिए पावर-अप एकत्र करें और 'जागरूक मतदाता' ट्रॉफी अर्जित करें!",
+            tutorialStart: "खेलना शुरू करें!",
+            skipTutorial: "ट्यूटोरियल छोड़ें",
+            next: "अगला",
+            previous: "पिछला",
+            aiOpponents: "AI प्रतिद्वंद्वी:",
+            selectColorToSee: "AI खिलाड़ियों को देखने के लिए अपना रंग चुनें",
+            easy: "आसान",
+            medium: "मध्यम",
+            hard: "कठिन",
+            recentMoves: "हाल की चालें",
+            wellSuccess: "सही निर्णय लिया! बोनस कदम आगे बढ़ता है!",
+            wellFailed: "गलत निर्णय लिया! वापस शुरुआत पर जाता है!",
+            wellSuccessHuman: "ने बुद्धिमानी से चुना! बोनस कदम आगे!",
+            wellFailedHuman: "कुएं में गिर गया! वापस शुरुआत पर!",
+            learnedVoting: "मतदान अधिकारों के बारे में सीखा!",
+            awareVoter: "अब आप एक जागरूक मतदाता हैं",
+            congratulations: "बधाई हो!",
+            continue: "जारी रखें",
+            zoomIn: "ज़ूम इन",
+            zoomOut: "ज़ूम आउट",
+            resetZoom: "ज़ूम रीसेट",
+            playReplay: "प्ले/पॉज",
+            stopReplay: "स्टॉप",
+            saveReplay: "रीप्ले सेव करें"
+        },
+        pa: {
+            welcome: "ਐਨਹੈਂਸਡ ਲੂਡੋ 'ਚ ਤੁਹਾਡਾ ਜੀ ਆਇਆ ਸੁਆਗਤ ਹੈ!",
+            playerName: "ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ:",
+            playerNamePlaceholder: "ਇੱਥੇ ਆਪਣਾ ਨਾਵ...",
+            chooseColor: "ਆਪਣਾ ਟੋਕਨ ਰੰਗ ਚੁਣੋ:",
+            startGame: "ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ",
+            yourTurn: "ਤੁਹਾਡੀ ਵਾਰੀ",
+            rollDice: "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਪਾਸੇ ਸੁੱਟੋ!",
+            gamePaused: "ਖੇਡ ਰੋਕੀ ਗਈ",
+            gameResumed: "ਖੇਡ ਮੁੜ ਸ਼ੁਰੂ ਹੋਈ",
+            gameStarted: "ਖੇਡ ਸ਼ੁਰੂ ਹੋਈ! ਮਜ਼ੇ ਕਰੋ!",
+            youWin: "ਤੁਸੀਂ ਜਿੱਤ ਗਏ!",
+            playerWins: "{name} ਜਿੱਤ ਗਿਆ!",
+            rollToStart: "ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਪਾਸੇ ਸੁੱਟੋ!",
+            rolledSix: "ਨੇ 6 ਸੁੱਟਿਆ! ਫਿਰ ਸੁੱਟੋ!",
+            tripleSix: "ਨੇ 3 ਛੱਕੇ ਮਾਰੇ! ਸਾਰੀਆਂ ਚਾਲਾਂ ਵਾਪਸ ਲੈ ਲਈਆਂ ਗਈਆਂ!",
+            entersBoard: "ਬੋਰਡ 'ਤੇ ਦਾਖਲ ਹੁੰਦਾ ਹੈ!",
+            cannotMove: "ਨਹੀਂ ਚੱਲ ਸਕਦਾ!",
+            captured: "ਨੇ {name} ਨੂੰ ਫੜ ਲਿਆ!",
+            safeZone: "ਕਬਜ਼ੇ ਤੋਂ ਸੁਰੱਖਿਅਤ ਹੈ!",
+            wellChallenge: "ਖੂਹ ਚੁਣੌਤੀ!",
+            chooseWisely: "ਸਮਝਦਾਰੀ ਨਾਲ ਚੁਣੋ!",
+            goodChoice: "ਚੰਗੀ ਚੋਣ",
+            badChoice: "ਮਾੜੀ ਚੋਣ",
+            safeSpace: "ਸੁਰੱਖਿਅਤ ਥਾਂ ਸੁਨੇਹਾ!",
+            safeZoneText: "ਤੁਸੀਂ ਇੱਕ ਸੁਰੱਖਿਅਤ ਖੇਤਰ 'ਚ ਹੋ!",
+            continueGame: "ਖੇਡ ਜਾਰੀ ਰੱਖੋ",
+            electionInfo: "ਚੋਣ ਜਾਣਕਾਰੀ",
+            gotIt: "ਸਮਝ ਗਿਆ!",
+            autoClose: "{seconds} ਸਕਿੰਟਾਂ 'ਚ ਆਟੋ-ਕਲੋਜ਼",
+            settings: "ਖੇਡ ਸੈਟਿੰਗਾਂ",
+            autoAI: "ਆਟੋ AI ਵਾਰੀ",
+            soundEffects: "ਧੁਨੀ ਪ੍ਰਭਾਵ",
+            fastMode: "ਤੇਜ਼ ਮੋਡ",
+            hapticFeedback: "ਹੈਪਟਿਕ ਫੀਡਬੈਕ",
+            backgroundMusic: "ਬੈਕਗ੍ਰਾਊਂਡ ਸੰਗੀਤ",
+            audioSettings: "ਆਡੀਓ ਸੈਟਿੰਗਾਂ",
+            masterVolume: "ਮਾਸਟਰ ਵੋਲੀਅਮ:",
+            closeSettings: "ਸੈਟਿੰਗਾਂ ਬੰਦ ਕਰੋ",
+            pause: "ਰੋਕੋ",
+            resume: "ਮੁੜ ਸ਼ੁਰੂ ਕਰੋ",
+            quit: "ਛੱਡੋ",
+            save: "ਸੇਵ ਕਰੋ",
+            stats: "ਅੰਕੜੇ",
+            settingsBtn: "ਸੈਟਿੰਗਾਂ",
+            replay: "ਰੀਪਲੇ",
+            playerNameRequired: "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ!",
+            colorRequired: "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਟੋਕਨ ਰੰਗ ਚੁਣੋ!",
+            gameStillLoading: "ਖੇਡ ਅਜੇ ਲੋਡ ਹੋ ਰਹੀ ਹੈ, ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ...",
+            gameSaved: "ਖੇਡ ਸੁਰੱਖਿਅਤ ਹੋਈ!",
+            saveFailed: "ਖੇਡ ਸੁਰੱਖਿਅਤ ਕਰਨ 'ਚ ਅਸਫਲ",
+            gameEnded: "ਖੇਡ ਖਤਮ ਹੋਈ",
+            statsTitle: "ਤੁਹਾਡੇ ਖੇਡ ਦੇ ਅੰਕੜੇ",
+            gamesPlayed: "ਖੇਡੇ ਗਏ ਖੇਡ",
+            wins: "ਜਿੱਤਾਂ",
+            winRate: "ਜਿੱਤ ਦਰ",
+            bestTime: "ਵਧੀਆ ਸਮਾਂ",
+            winStreak: "ਜਿੱਤ ਦੀ ਲੜੀ",
+            tutorialWelcome: "ਐਨਹੈਂਸਡ ਲੂਡੋ 'ਚ ਤੁਹਾਡਾ ਜੀ ਆਇਆ ਸੁਆਗਤ ਹੈ!",
+            tutorialObjective: "ਖੇਡ ਦਾ ਉਦੇਸ਼",
+            tutorialObjectiveText: "ਆਪਣੇ ਸਾਰੇ ਟੋਕਨਾਂ ਨੂੰ ਸ਼ੁਰੂਆਤ ਤੋਂ ਅੰਤ ਤੱਕ ਆਪਣੇ ਵਿਰੋਧੀਆਂ ਤੋਂ ਪਹਿਲਾਂ ਲੈ ਜਾਓ!",
+            tutorialRolling: "ਪਾਸੇ ਸੁੱਟਣਾ",
+            tutorialRollingText: "ਪਾਸੇ ਸੁੱਟਣ ਲਈ ਟੈਪ ਜਾਂ ਕਲਿੱਕ ਕਰੋ। ਘਰੋਂ ਟੋਕਨ ਕੱਢਣ ਲਈ ਤੁਹਾਨੂੰ 6 ਦੀ ਲੋੜ ਹੈ!",
+            tutorialSpecial: "ਵਿਸ਼ੇਸ਼ ਅਸਥਾਨ",
+            tutorialSpecialText: "ਖੂਹਾਂ (ਭੂਰੇ), ਸੁਰੱਖਿਅਤ ਖੇਤਰਾਂ (ਸੋਨੇ ਦੇ ਤਾਰੇ) ਅਤੇ ਸਿੱਖਿਅਕ ਥਾਵਾਂ (ਕਿਤਾਬਾਂ) 'ਤੇ ਧਿਆਨ ਦਿਓ!",
+            tutorialPowerups: "ਪਾਵਰ-ਅੱਪ",
+            tutorialPowerupsText: "ਵਿਸ਼ੇਸ਼ ਯੋਗਤਾਵਾਂ ਲਈ ਪਾਵਰ-ਅੱਪ ਇਕੱਠੇ ਕਰੋ ਅਤੇ 'ਜਾਗਰੂਕ ਵੋਟਰ' ਟਰਾਫੀ ਪ੍ਰਾਪਤ ਕਰੋ!",
+            tutorialStart: "ਖੇਡਣਾ ਸ਼ੁਰੂ ਕਰੋ!",
+            skipTutorial: "ਟਿਊਟੋਰਿਅਲ ਛੱਡੋ",
+            next: "ਅਗਲਾ",
+            previous: "ਪਿਛਲਾ",
+            aiOpponents: "AI ਵਿਰੋਧੀ:",
+            selectColorToSee: "AI ਖਿਡਾਰੀਆਂ ਨੂੰ ਵੇਖਣ ਲਈ ਆਪਣਾ ਰੰਗ ਚੁਣੋ",
+            easy: "ਸੌਖਾ",
+            medium: "ਦਰਮਿਆਨਾ",
+            hard: "�ਖਾ",
+            recentMoves: "ਤਾਜ਼ੇ ਚਾਲਾਂ",
+            wellSuccess: "ਸਹੀ ਫੈਸਲਾ ਕੀਤਾ! ਬੋਨਸ ਕਦਮ ਅੱਗੇ ਵਧਦਾ ਹੈ!",
+            wellFailed: "ਗਲਤ ਫੈਸਲਾ ਕੀਤਾ! ਵਾਪਸ ਸ਼ੁਰੂਆਤ 'ਤੇ ਜਾਂਦਾ ਹੈ!",
+            wellSuccessHuman: "ਨੇ ਸਮਝਦਾਰੀ ਨਾਲ ਚੁਣਿਆ! ਬੋਨਸ ਕਦਮ ਅੱਗੇ!",
+            wellFailedHuman: "ਖੂਹ 'ਚ ਡਿੱਗ ਪਿਆ! ਵਾਪਸ ਸ਼ੁਰੂਆਤ 'ਤੇ!",
+            learnedVoting: "ਮਤਦਾਨ ਅਧਿਕਾਰਾਂ ਬਾਰੇ ਸਿੱਖਿਆ!",
+            awareVoter: "ਹੁਣ ਤੁਸੀਂ ਇੱਕ ਜਾਗਰੂਕ ਵੋਟਰ ਹੋ",
+            congratulations: "ਵਧਾਈ ਹੋ!",
+            continue: "ਜਾਰੀ ਰੱਖੋ",
+            zoomIn: "ਜ਼ੂਮ ਇਨ",
+            zoomOut: "ਜ਼ੂਮ ਆਊਟ",
+            resetZoom: "ਜ਼ੂਮ ਰੀਸੈਟ",
+            playReplay: "ਪਲੇ/ਪਾਜ਼",
+            stopReplay: "ਸਟੌਪ",
+            saveReplay: "ਰੀਪਲੇ ਸੇਵ ਕਰੋ"
+        },
+        gu: {
+            welcome: "એન્હાન્સ્ડ લુડોમાં આપનું સ્વાગત છે!",
+            playerName: "તમારું નામ દાખલ કરો:",
+            playerNamePlaceholder: "અહીં તમારું નામ...",
+            chooseColor: "તમારું ટોકન રંગ પસંદ કરો:",
+            startGame: "રમત શરૂ કરો",
+            yourTurn: "તમારી વાર",
+            rollDice: "શરૂ કરવા માટે પાસા ફેરવો!",
+            gamePaused: "રમત અટકાવવામાં આવી",
+            gameResumed: "રમત ફરી શરૂ થઈ",
+            gameStarted: "રમત શરૂ થઈ! મજા કરો!",
+            youWin: "તમે જીત્યા!",
+            playerWins: "{name} જીત્યું!",
+            rollToStart: "શરૂ કરવા માટે પાસા ફેરવો!",
+            rolledSix: "એ 6 ફેરવ્યું! ફરીથી ફેરવો!",
+            tripleSix: "એ 3 છક્કા માર્યા! બધી ચાલો પાછી લેવાઈ!",
+            entersBoard: "બોર્ડમાં પ્રવેશ કરે છે!",
+            cannotMove: "હલનચલન કરી શકતું નથી!",
+            captured: "એ {name}ને પકડી લીધું!",
+            safeZone: "કબ્જાથી સુરક્ષિત છે!",
+            wellChallenge: "વાવ પડકાર!",
+            chooseWisely: "યોગ્ય રીતે પસંદ કરો!",
+            goodChoice: "સારી પસંદગી",
+            badChoice: "ખરાબ પસંદગી",
+            safeSpace: "સુરક્ષિત જગ્યાનો સંદેશ!",
+            safeZoneText: "તમે સુરક્ષિત વિસ્તારમાં છો!",
+            continueGame: "રમત ચાલુ રાખો",
+            electionInfo: "ચૂંટણી માહિતી",
+            gotIt: "સમજી ગયું!",
+            autoClose: "{seconds} સેકન્ડમાં ઓટો-ક્લોઝ",
+            settings: "રમત સેટિંગ્સ",
+            autoAI: "ઓટો AI ટર્ન",
+            soundEffects: "ધ્વનિ અસરો",
+            fastMode: "ઝડપી મોડ",
+            hapticFeedback: "હેપ્ટિક ફીડબેક",
+            backgroundMusic: "બેકગ્રાઉન્ડ સંગીત",
+            audioSettings: "ઓડિયો સેટિંગ્સ",
+            masterVolume: "માસ્ટર વોલ્યુમ:",
+            closeSettings: "સેટિંગ્સ બંધ કરો",
+            pause: "અટકાવો",
+            resume: "ફરી શરૂ કરો",
+            quit: "બહાર નીકળો",
+            save: "સાચવો",
+            stats: "આંકડા",
+            settingsBtn: "સેટિંગ્સ",
+            replay: "રીપ્લે",
+            playerNameRequired: "કૃપા કરીને તમારું નામ દાખલ કરો!",
+            colorRequired: "કૃપા કરીને તમારું ટોકન રંગ પસંદ કરો!",
+            gameStillLoading: "રમત અજે લોડ થઈ રહી છે, કૃપા કરીને રાહ જુઓ...",
+            gameSaved: "રમત સાચવવામાં આવી!",
+            saveFailed: "રમત સાચવવામાં નિષ્ફળ",
+            gameEnded: "રમત સમાપ્ત થઈ",
+            statsTitle: "તમારી રમતના આંકડા",
+            gamesPlayed: "રમેલી રમતો",
+            wins: "જીત",
+            winRate: "જીતનો દર",
+            bestTime: "શ્રેષ્ઠ સમય",
+            winStreak: "જીતની લહેર",
+            tutorialWelcome: "એન્હાન્સ્ડ લુડોમાં આપનું સ્વાગત છે!",
+            tutorialObjective: "રમતનો ઉદ્દેશ્ય",
+            tutorialObjectiveText: "આપણા પ્રતિસ્પર્ધીઓથી પહેલાં આપણા બધા ટોકનને શરૂઆતથી અંત સુધી લઈ જાઓ!",
+            tutorialRolling: "પાસા ફેરવવા",
+            tutorialRollingText: "પાસા ફેરવવા માટે ટેપ અથવા ક્લિક કરો. ઘરેથી ટોકન કાઢવા માટે તમને 6 ની જરૂર છે!",
+            tutorialSpecial: "વિશેષ સ્થાનો",
+            tutorialSpecialText: "વાવો (બ્રાઉન), સુરક્ષિત ઝોન (ગોલ્ડ સ્ટાર્સ) અને શૈક્ષણિક સ્થાનો (પુસ્તકો) પર ધ્યાન આપો!",
+            tutorialPowerups: "પાવર-અપ્સ",
+            tutorialPowerupsText: "વિશેષ ક્ષમતાઓ માટે પાવર-અપ્સ એકઠું કરો અને 'જાગૃત મતદાત' ટ્રોફી મેળવો!",
+            tutorialStart: "રમવાનું શરૂ કરો!",
+            skipTutorial: "ટ્યુટોરિયલ છોડો",
+            next: "આગળ",
+            previous: "પાછળ",
+            aiOpponents: "AI પ્રતિસ્પર્ધીઓ:",
+            selectColorToSee: "AI ખેલાડીઓ જોવા માટે તમારો રંગ પસંદ કરો",
+            easy: "સરળ",
+            medium: "મધ્યમ",
+            hard: "મુશ્કેલ",
+            recentMoves: "તાજેતરની ચાલો",
+            wellSuccess: "સાચો નિર્ણય લીધો! બોનસ પગલું આગે વધે છે!",
+            wellFailed: "ખોટો નિર્ણય લીધો! પાછળ શરૂઆત પર જાય છે!",
+            wellSuccessHuman: "એ યોગ્ય રીતે પસંદ કર્યું! બોનસ પગલું આગે!",
+            wellFailedHuman: "વાવમાં પડ્યું! પાછળ શરૂઆત પર!",
+            learnedVoting: "મતદાન અધિકારો વિશે શીખ્યું!",
+            awareVoter: "હવે તમે એક જાગૃત મતદાત છો",
+            congratulations: "અભિનંદન!",
+            continue: "ચાલુ રાખો",
+            zoomIn: "ઝૂમ ઇન",
+            zoomOut: "ઝૂમ આઉટ",
+            resetZoom: "ઝૂમ રીસેટ",
+            playReplay: "પ્લે/પોઝ",
+            stopReplay: "સ્ટોપ",
+            saveReplay: "રીપ્લે સેવ કરો"
+        },
+        mr: {
+            welcome: "एन्हान्स्ड लुडोमध्ये आपले स्वागत आहे!",
+            playerName: "आपले नाव प्रविष्ट करा:",
+            playerNamePlaceholder: "येथे आपले नाव...",
+            chooseColor: "आपले टोकन रंग निवडा:",
+            startGame: "खेळ सुरू करा",
+            yourTurn: "तुमची पाळी",
+            rollDice: "सुरू करण्यासाठी फासे फिरवा!",
+            gamePaused: "खेळ थांबवला",
+            gameResumed: "खेळ पुन्हा सुरू झाला",
+            gameStarted: "खेळ सुरू झाला! आनंद घ्या!",
+            youWin: "तुम्ही जिंकलात!",
+            playerWins: "{name} जिंकले!",
+            rollToStart: "सुरू करण्यासाठी फासे फिरवा!",
+            rolledSix: "ने 6 फिरवले! पुन्हा फिरवा!",
+            tripleSix: "ने 3 सहा फिरवले! सर्व हालचाली परत घेतल्या!",
+            entersBoard: "बोर्डवर प्रवेश करते!",
+            cannotMove: "हलचल करू शकत नाही!",
+            captured: "ने {name} पकडले!",
+            safeZone: "ताब्यातून सुरक्षित आहे!",
+            wellChallenge: "विहीर आव्हान!",
+            chooseWisely: "हुशारपणे निवडा!",
+            goodChoice: "चांगली निवड",
+            badChoice: "वाईट निवड",
+            safeSpace: "सुरक्षित जागेचा संदेश!",
+            safeZoneText: "तुम्ही एका सुरक्षित क्षेत्रात आहात!",
+            continueGame: "खेळ सुरू ठेवा",
+            electionInfo: "निवडणूक माहिती",
+            gotIt: "समजले!",
+            autoClose: "{seconds} सेकंदात ऑटो-क्लोज",
+            settings: "खेळ सेटिंग्ज",
+            autoAI: "ऑटो AI टर्न",
+            soundEffects: "ध्वनी परिणाम",
+            fastMode: "जलद मोड",
+            hapticFeedback: "हॅप्टिक फीडबॅक",
+            backgroundMusic: "बॅकग्राउंड संगीत",
+            audioSettings: "ऑडिओ सेटिंग्ज",
+            masterVolume: "मास्टर व्हॉल्यूम:",
+            closeSettings: "सेटिंग्ज बंद करा",
+            pause: "थांबवा",
+            resume: "पुन्हा सुरू करा",
+            quit: "बाहेर पडा",
+            save: "जतन करा",
+            stats: "आकडेवारी",
+            settingsBtn: "सेटिंग्ज",
+            replay: "रीप्ले",
+            playerNameRequired: "कृपया आपले नाव प्रविष्ट करा!",
+            colorRequired: "कृपया आपले टोकन रंग निवडा!",
+            gameStillLoading: "खेळ अजून लोड होत आहे, कृपया थांबा...",
+            gameSaved: "खेळ जतन केला!",
+            saveFailed: "खेळ जतन करण्यात अयशस्वी",
+            gameEnded: "खेळ संपला",
+            statsTitle: "आपल्या खेळाची आकडेवारी",
+            gamesPlayed: "खेळलेले खेळ",
+            wins: "विजय",
+            winRate: "विजय दर",
+            bestTime: "सर्वोत्तम वेळ",
+            winStreak: "विजयाची लाट",
+            tutorialWelcome: "एन्हान्स्ड लुडोमध्ये आपले स्वागत आहे!",
+            tutorialObjective: "खेळाचे उद्देश्य",
+            tutorialObjectiveText: "आपल्या प्रतिस्पर्ध्यांपूर्वी आपले सर्व टोकन सुरुवातीपासून अंतापर्यंत न्या!",
+            tutorialRolling: "फासे फिरवणे",
+            tutorialRollingText: "फासे फिरवण्यासाठी टॅप किंवा क्लिक करा. घरातून टोकन काढण्यासाठी तुम्हाला 6 ची आवश्यकता आहे!",
+            tutorialSpecial: "विशेष स्थाने",
+            tutorialSpecialText: "विहिरी (तपकिरी), सुरक्षित क्षेत्रे (सोनेरी तारे) आणि शैक्षणिक ठिकाणे (पुस्तके) यावर लक्ष द्या!",
+            tutorialPowerups: "पॉवर-अप्स",
+            tutorialPowerupsText: "विशेष क्षमतांसाठी पॉवर-अप्स एकत्र करा आणि 'जागरूक मतदार' ट्रॉफी मिळवा!",
+            tutorialStart: "खेळायला सुरुवात करा!",
+            skipTutorial: "ट्यूटोरियल वगळा",
+            next: "पुढे",
+            previous: "मागे",
+            aiOpponents: "AI प्रतिस्पर्धी:",
+            selectColorToSee: "AI खेळाडू पाहण्यासाठी आपला रंग निवडा",
+            easy: "सोपा",
+            medium: "मध्यम",
+            hard: "कठीण",
+            recentMoves: "अलीकडील हालचाली",
+            wellSuccess: "योग्य निर्णय घेतले! बोनस पाऊल पुढे जाते!",
+            wellFailed: "चुकीचा निर्णय घेतले! परत सुरुवातीला जाते!",
+            wellSuccessHuman: "ने हुशारपणे निवडले! बोनस पाऊल पुढे!",
+            wellFailedHuman: "विहिरीत पडले! परत सुरुवातीला!",
+            learnedVoting: "मतदान अधिकारांबद्दल शिकले!",
+            awareVoter: "आता तुम्ही एक जागरूक मतदार आहात",
+            congratulations: "अभिनंदन!",
+            continue: "सुरू ठेवा",
+            zoomIn: "झूम इन",
+            zoomOut: "झूम आउट",
+            resetZoom: "झूम रीसेट",
+            playReplay: "प्ले/पॉज",
+            stopReplay: "स्टॉप",
+            saveReplay: "रीप्ले जतन करा"
+        }
+    };
+    let currentLanguage = 'en';
+
+    // ===== SAFE STORAGE FUNCTIONS =====
+    function safeLocalStorage() {
+        try {
+            const testKey = '__test__';
+            localStorage.setItem(testKey, 'test');
+            localStorage.removeItem(testKey);
+            return localStorage;
+        } catch (e) {
+            console.warn('localStorage not available, using memory storage');
+            // Create a simple in-memory storage fallback
+            const memoryStorage = {};
+            return {
+                getItem: (key) => memoryStorage[key],
+                setItem: (key, value) => { memoryStorage[key] = value; },
+                removeItem: (key) => { delete memoryStorage[key]; },
+                clear: () => { memoryStorage = {}; }
+            };
+        }
+    }
+
+    // Use the safe storage
+    const storage = safeLocalStorage();
+
+    // ===== ASSET LOADING SYSTEM =====
+    class AssetLoader {
+        constructor() {
+            this.assets = {
+                images: {},
+                audio: {}
+            };
+            this.totalAssets = 0;
+            this.loadedAssets = 0;
+            this.loadingPromises = [];
+            this.usePlaceholders = false;
+            this.loadingQueue = [];
+            this.isProcessingQueue = false;
+        }
+
+        async loadAssets() {
+            const assetLoading = document.getElementById('assetLoading');
+            const assetProgress = document.getElementById('assetProgress');
+            const assetStatus = document.getElementById('assetStatus');
+            
+            if (assetLoading) assetLoading.style.display = 'block';
+            
+            try {
+                // Detect if we're in an Android environment
+                const isAndroid = /android/i.test(navigator.userAgent);
+                
+                // Add all assets to the loading queue for serial processing
+                this.addToLoadingQueue('images', 'well1', isAndroid ? 'file:///android_asset/images/wells/well1.png' : 'assets/images/wells/well1.png');
+                this.addToLoadingQueue('images', 'well2', isAndroid ? 'file:///android_asset/images/wells/well2.png' : 'assets/images/wells/well2.png');
+                this.addToLoadingQueue('images', 'well3', isAndroid ? 'file:///android_asset/images/wells/well3.png' : 'assets/images/wells/well3.png');
+                this.addToLoadingQueue('images', 'well4', isAndroid ? 'file:///android_asset/images/wells/well4.png' : 'assets/images/wells/well4.png');
+                this.addToLoadingQueue('images', 'well5', isAndroid ? 'file:///android_asset/images/wells/well5.png' : 'assets/images/wells/well5.png');
+                this.addToLoadingQueue('images', 'well6', isAndroid ? 'file:///android_asset/images/wells/well6.png' : 'assets/images/wells/well6.png');
+                this.addToLoadingQueue('images', 'well7', isAndroid ? 'file:///android_asset/images/wells/well7.png' : 'assets/images/wells/well7.png');
+                this.addToLoadingQueue('images', 'well8', isAndroid ? 'file:///android_asset/images/wells/well8.png' : 'assets/images/wells/well8.png');
+                
+                this.addToLoadingQueue('images', 'safespace1', isAndroid ? 'file:///android_asset/images/safespaces/safespace1.png' : 'assets/images/safespaces/safespace1.png');
+                this.addToLoadingQueue('images', 'safespace2', isAndroid ? 'file:///android_asset/images/safespaces/safespace2.png' : 'assets/images/safespaces/safespace2.png');
+                this.addToLoadingQueue('images', 'safespace3', isAndroid ? 'file:///android_asset/images/safespaces/safespace3.png' : 'assets/images/safespaces/safespace3.png');
+                this.addToLoadingQueue('images', 'safespace4', isAndroid ? 'file:///android_asset/images/safespaces/safespace4.png' : 'assets/images/safespaces/safespace4.png');
+                this.addToLoadingQueue('images', 'safespace5', isAndroid ? 'file:///android_asset/images/safespaces/safespace5.png' : 'assets/images/safespaces/safespace5.png');
+                this.addToLoadingQueue('images', 'safespace6', isAndroid ? 'file:///android_asset/images/safespaces/safespace6.png' : 'assets/images/safespaces/safespace6.png');
+                this.addToLoadingQueue('images', 'safespace7', isAndroid ? 'file:///android_asset/images/safespaces/safespace7.png' : 'assets/images/safespaces/safespace7.png');
+                this.addToLoadingQueue('images', 'safespace8', isAndroid ? 'file:///android_asset/images/safespaces/safespace8.png' : 'assets/images/safespaces/safespace8.png');
+                
+                // Add audio files to the queue
+                this.addToLoadingQueue('audio', 'backgroundMusic', isAndroid ? 'file:///android_asset/audio/background-music.mp3' : 'assets/audio/background-music.mp3');
+                this.addToLoadingQueue('audio', 'diceRoll', isAndroid ? 'file:///android_asset/audio/dice-roll.mp3' : 'assets/audio/dice-roll.mp3');
+                this.addToLoadingQueue('audio', 'tokenMove', isAndroid ? 'file:///android_asset/audio/token-move.mp3' : 'assets/audio/token-move.mp3');
+                this.addToLoadingQueue('audio', 'capture', isAndroid ? 'file:///android_asset/audio/capture.mp3' : 'assets/audio/capture.mp3');
+                this.addToLoadingQueue('audio', 'win', isAndroid ? 'file:///android_asset/audio/win.mp3' : 'assets/audio/win.mp3');
+                this.addToLoadingQueue('audio', 'buttonClick', isAndroid ? 'file:///android_asset/audio/button-click.mp3' : 'assets/audio/button-click.mp3');
+                
+                // Process the queue serially
+                await this.processLoadingQueue();
+                
+            } catch (error) {
+                console.warn('Some assets failed to load:', error);
+                this.usePlaceholders = true;
+            } finally {
+                if (assetLoading) assetLoading.style.display = 'none';
+            }
+            
+            return this.assets;
+        }
+        
+        addToLoadingQueue(type, id, src) {
+            this.loadingQueue.push({ type, id, src });
+            this.totalAssets++;
+        }
+        
+        async processLoadingQueue() {
+            if (this.isProcessingQueue || this.loadingQueue.length === 0) {
+                return;
+            }
+            
+            this.isProcessingQueue = true;
+            
+            while (this.loadingQueue.length > 0) {
+                const asset = this.loadingQueue.shift();
+                try {
+                    if (asset.type === 'images') {
+                        await this.loadImage(asset.id, asset.src);
+                    } else if (asset.type === 'audio') {
+                        await this.loadAudio(asset.id, asset.src);
+                    }
+                } catch (error) {
+                    console.warn(`Failed to load ${asset.type} ${asset.id}:`, error);
+                    // Create placeholder for failed assets
+                    if (asset.type === 'images') {
+                        this.createImagePlaceholder(asset.id);
+                    } else if (asset.type === 'audio') {
+                        this.createAudioPlaceholder(asset.id);
+                    }
+                    this.loadedAssets++;
+                    this.updateProgress();
+                }
+            }
+            
+            this.isProcessingQueue = false;
+        }
+
+        loadImage(id, src) {
+            return new Promise((resolve, reject) => {
+                const img = new Image();
+                img.onload = () => {
+                    this.assets.images[id] = img;
+                    this.loadedAssets++;
+                    this.updateProgress();
+                    resolve();
+                };
+                img.onerror = () => {
+                    reject(new Error(`Failed to load image: ${src}`));
+                };
+                img.src = src;
+            });
+        }
+
+        loadAudio(id, src) {
+            return new Promise((resolve, reject) => {
+                const audio = new Audio();
+                audio.oncanplaythrough = () => {
+                    this.assets.audio[id] = audio;
+                    this.loadedAssets++;
+                    this.updateProgress();
+                    resolve();
+                };
+                audio.onerror = () => {
+                    reject(new Error(`Failed to load audio: ${src}`));
+                };
+                audio.src = src;
+                audio.load();
+            });
+        }
+        
+        createImagePlaceholder(id) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 100;
+            canvas.height = 100;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(0, 0, 100, 100);
+            ctx.fillStyle = '#333';
+            ctx.font = '12px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Image', 50, 50);
+            ctx.fillText('Not Found', 50, 70);
+            
+            // Convert canvas to image
+            const placeholderImg = new Image();
+            placeholderImg.src = canvas.toDataURL();
+            this.assets.images[id] = placeholderImg;
+        }
+        
+        createAudioPlaceholder(id) {
+            const placeholderAudio = new Audio();
+            placeholderAudio.dataset.placeholder = 'true';
+            this.assets.audio[id] = placeholderAudio;
+        }
+
+        updateProgress() {
+            const assetProgress = document.getElementById('assetProgress');
+            const assetStatus = document.getElementById('assetStatus');
+            if (assetProgress && assetStatus) {
+                const progress = Math.round((this.loadedAssets / this.totalAssets) * 100);
+                assetProgress.style.width = `${progress}%`;
+                assetStatus.textContent = `${progress}%`;
+            }
+        }
+    }
+
+    // ===== AUDIO SYSTEM =====
+    class AudioManager {
+        constructor() {
+            this.audioFiles = {};
+            this.audioContext = null;
+            this.soundsEnabled = false;
+            this.masterVolume = 0.7;
+            this.backgroundMusicPlaying = false;
+            this.userInteracted = false;
+            this.audioInitialized = false;
+            this.pendingSounds = [];
+        }
+
+        async loadAudioFiles(assets) {
+            this.audioFiles = assets.audio || {};
+            
+            // Initialize on first user interaction
+            const enableAudio = () => {
+                this.userInteracted = true;
+                this.enableAudio();
+                // Remove event listeners after first interaction
+                document.removeEventListener('touchstart', enableAudio);
+                document.removeEventListener('click', enableAudio);
+            };
+            
+            document.addEventListener('touchstart', enableAudio, { once: true });
+            document.addEventListener('click', enableAudio, { once: true });
+        }
+
+        enableAudio() {
+            if (!this.userInteracted || this.audioInitialized) return;
+            
+            try {
+                if (!this.audioContext) {
+                    this.audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                
+                if (this.audioContext.state === 'suspended') {
+                    this.audioContext.resume().then(() => {
+                        this.soundsEnabled = true;
+                        this.audioInitialized = true;
+                        this.processPendingSounds();
+                    }).catch(() => {
+                        console.log('Audio context resume failed');
+                        this.audioInitialized = true;
+                        this.processPendingSounds();
+                    });
+                } else {
+                    this.soundsEnabled = true;
+                    this.audioInitialized = true;
+                    this.processPendingSounds();
+                }
+            } catch (error) {
+                console.log('Audio initialization failed:', error);
+                this.audioInitialized = true;
+                this.processPendingSounds();
+            }
+        }
+        
+        processPendingSounds() {
+            while (this.pendingSounds.length > 0) {
+                const { type, volume } = this.pendingSounds.shift();
+                this.playSoundInternal(type, volume);
+            }
+        }
+
+        playSound(type, volume = this.masterVolume) {
+            if (!gameSettings.soundEffects) return;
+            
+            if (!this.audioInitialized) {
+                // Queue the sound to play after initialization
+                this.pendingSounds.push({ type, volume });
+                return;
+            }
+            
+            this.playSoundInternal(type, volume);
+        }
+        
+        playSoundInternal(type, volume = this.masterVolume) {
+            if (!this.soundsEnabled || !this.audioContext) return;
+            
+            // Try to play audio file first
+            if (this.audioFiles[type] && !this.audioFiles[type].dataset.placeholder) {
+                try {
+                    const audio = this.audioFiles[type].cloneNode();
+                    audio.volume = volume;
+                    audio.play().catch(() => {
+                        console.log(`Failed to play ${type}, using fallback`);
+                        this.playFallbackSound(type, volume);
+                    });
+                    return;
+                } catch (error) {
+                    console.log(`Audio playback failed for ${type}:`, error);
+                }
+            }
+            
+            // Fallback to generated sounds
+            this.playFallbackSound(type, volume);
+        }
+
+        playFallbackSound(type, volume = this.masterVolume) {
+            if (!this.soundsEnabled || !this.audioContext) return;
+            
+            try {
+                const oscillator = this.audioContext.createOscillator();
+                const gainNode = this.audioContext.createGain();
+                oscillator.connect(gainNode);
+                gainNode.connect(this.audioContext.destination);
+                gainNode.gain.setValueAtTime(0.3 * volume, this.audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, this.audioContext.currentTime + 0.5);
+                
+                switch(type) {
+                    case 'diceRoll':
+                        oscillator.frequency.setValueAtTime(800, this.audioContext.currentTime);
+                        oscillator.frequency.setValueAtTime(400, this.audioContext.currentTime + 0.1);
+                        oscillator.frequency.setValueAtTime(600, this.audioContext.currentTime + 0.2);
+                        break;
+                    case 'tokenMove':
+                        oscillator.frequency.setValueAtTime(600, this.audioContext.currentTime);
+                        oscillator.frequency.setValueAtTime(800, this.audioContext.currentTime + 0.1);
+                        break;
+                    case 'capture':
+                        oscillator.frequency.setValueAtTime(200, this.audioContext.currentTime);
+                        oscillator.frequency.setValueAtTime(400, this.audioContext.currentTime + 0.1);
+                        oscillator.frequency.setValueAtTime(150, this.audioContext.currentTime + 0.2);
+                        break;
+                    case 'win':
+                        oscillator.frequency.setValueAtTime(523, this.audioContext.currentTime);
+                        oscillator.frequency.setValueAtTime(659, this.audioContext.currentTime + 0.2);
+                        oscillator.frequency.setValueAtTime(784, this.audioContext.currentTime + 0.4);
+                        oscillator.frequency.setValueAtTime(1047, this.audioContext.currentTime + 0.6);
+                        break;
+                    case 'buttonClick':
+                        oscillator.frequency.setValueAtTime(1200, this.audioContext.currentTime);
+                        oscillator.frequency.setValueAtTime(800, this.audioContext.currentTime + 0.05);
+                        break;
+                    default:
+                        oscillator.frequency.setValueAtTime(440, this.audioContext.currentTime);
+                        break;
+                }
+                
+                oscillator.start(this.audioContext.currentTime);
+                oscillator.stop(this.audioContext.currentTime + 0.5);
+            } catch (error) {
+                console.log('Fallback audio playback failed:', error);
+            }
+        }
+
+        playBackgroundMusic() {
+            if (this.audioFiles.backgroundMusic && gameSettings.backgroundMusic && !this.backgroundMusicPlaying) {
+                try {
+                    this.audioFiles.backgroundMusic.loop = true;
+                    this.audioFiles.backgroundMusic.volume = this.masterVolume * 0.3;
+                    this.audioFiles.backgroundMusic.play().catch(error => {
+                        console.log('Background music failed to play:', error);
+                    });
+                    this.backgroundMusicPlaying = true;
+                } catch (error) {
+                    console.log('Background music setup failed:', error);
+                }
+            }
+        }
+
+        stopBackgroundMusic() {
+            if (this.audioFiles.backgroundMusic && this.backgroundMusicPlaying) {
+                try {
+                    this.audioFiles.backgroundMusic.pause();
+                    this.audioFiles.backgroundMusic.currentTime = 0;
+                    this.backgroundMusicPlaying = false;
+                } catch (error) {
+                    console.log('Failed to stop background music:', error);
+                }
+            }
+        }
+
+        setVolume(volume) {
+            this.masterVolume = volume;
+            Object.values(this.audioFiles).forEach(audio => {
+                if (audio) audio.volume = volume;
+            });
+        }
+    }
+
+    // Initialize audio manager
+    let audioManager = new AudioManager();
+
+    // ===== TIMEOUT MANAGEMENT =====
+    const activeTimeouts = new Map();
+    let timeoutIdCounter = 0;
+
+    function safeSetTimeout(callback, delay, id = null) {
+        const timeoutId = id || `timeout_${timeoutIdCounter++}`;
+        
+        // Clear any existing timeout with the same ID
+        if (activeTimeouts.has(timeoutId)) {
+            clearTimeout(activeTimeouts.get(timeoutId));
+            activeTimeouts.delete(timeoutId);
+        }
+        
+        const timeoutObj = setTimeout(() => {
+            try {
+                callback();
+            } catch (error) {
+                console.error('Timeout callback error:', error);
+            } finally {
+                activeTimeouts.delete(timeoutId);
+            }
+        }, delay);
+        
+        activeTimeouts.set(timeoutId, timeoutObj);
+        return timeoutId;
+    }
+
+    function safeClearTimeout(timeoutId) {
+        if (activeTimeouts.has(timeoutId)) {
+            clearTimeout(activeTimeouts.get(timeoutId));
+            activeTimeouts.delete(timeoutId);
+        }
+    }
+
+    // Clean up all timeouts when needed
+    function cleanupAllTimeouts() {
+        activeTimeouts.forEach((timeoutObj, timeoutId) => {
+            clearTimeout(timeoutObj);
+        });
+        activeTimeouts.clear();
+    }
+
+    // Helper function for safe setInterval
+    function safeSetInterval(callback, delay, id = null) {
+        const intervalId = id || `interval_${timeoutIdCounter++}`;
+        
+        // Clear any existing interval with the same ID
+        if (activeTimeouts.has(intervalId)) {
+            clearInterval(activeTimeouts.get(intervalId));
+            activeTimeouts.delete(intervalId);
+        }
+        
+        const intervalObj = setInterval(() => {
+            try {
+                callback();
+            } catch (error) {
+                console.error('Interval callback error:', error);
+            }
+        }, delay);
+        
+        activeTimeouts.set(intervalId, intervalObj);
+        return intervalId;
+    }
+
+    // ===== MODAL MANAGER =====
+    class ModalManager {
+        constructor() {
+            this.activeModals = new Set();
+            this.modalQueue = [];
+            this.isProcessingModal = false;
+        }
+        
+        showModal(modalId, showCallback = null) {
+            // Add to queue
+            this.modalQueue.push({ modalId, showCallback });
+            
+            // Process queue if not already processing
+            if (!this.isProcessingModal) {
+                this.processModalQueue();
+            }
+        }
+        
+        hideModal(modalId, hideCallback = null) {
+            const modalElement = document.getElementById(modalId);
+            if (modalElement) {
+                modalElement.style.display = 'none';
+                this.activeModals.delete(modalId);
+                
+                if (hideCallback) {
+                    hideCallback();
+                }
+                
+                // Process next modal in queue
+                this.processModalQueue();
+            }
+        }
+        
+        processModalQueue() {
+            if (this.isProcessingModal || this.modalQueue.length === 0) {
+                return;
+            }
+            
+            this.isProcessingModal = true;
+            
+            const nextModal = this.modalQueue.shift();
+            const modalElement = document.getElementById(nextModal.modalId);
+            
+            if (modalElement && !this.activeModals.has(nextModal.modalId)) {
+                modalElement.style.display = 'flex';
+                this.activeModals.add(nextModal.modalId);
+                
+                if (nextModal.showCallback) {
+                    nextModal.showCallback();
+                }
+            }
+            
+            this.isProcessingModal = false;
+        }
+        
+        isModalActive(modalId) {
+            return this.activeModals.has(modalId);
+        }
+        
+        hideAllModals() {
+            this.activeModals.forEach(modalId => {
+                const modalElement = document.getElementById(modalId);
+                if (modalElement) {
+                    modalElement.style.display = 'none';
+                }
+            });
+            this.activeModals.clear();
+            this.modalQueue = [];
+            this.isProcessingModal = false;
+        }
+    }
+
+    // Initialize modal manager
+    const modalManager = new ModalManager();
+
+    // ===== CANVAS CONTEXT MANAGEMENT =====
+    let ctx = null;
+    let canvas = null;
+
+    function initializeCanvas() {
+        try {
+            canvas = document.getElementById('ludoBoard');
+            if (!canvas) {
+                throw new Error('Canvas element not found');
+            }
+            
+            // Get context only if it doesn't exist
+            if (!ctx) {
+                ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    throw new Error('Failed to get canvas context');
+                }
+            }
+            
+            return true;
+        } catch (error) {
+            console.error('Canvas initialization failed:', error);
+            return false;
+        }
+    }
+
+    // Safe drawing function that checks for context
+    function safeDraw(callback) {
+        if (!ctx) {
+            if (!initializeCanvas()) {
+                console.error('Cannot draw: canvas context not available');
+                return false;
+            }
+        }
+        
+        try {
+            callback(ctx);
+            return true;
+        } catch (error) {
+            console.error('Drawing error:', error);
+            return false;
+        }
+    }
+
+    // ===== GAME INITIALIZATION =====
+    let dirtyRenderer = null;
+    let gameInitialized = false;
+    let initializationError = null;
+
+    async function initializeGame() {
+        try {
+            // Show splash screen
+            showSplashScreen();
+            
+            // Initialize canvas context safely
+            if (!initializeCanvas()) {
+                throw new Error('Failed to initialize canvas');
+            }
+            
+            // Initialize dirty rectangle renderer
+            dirtyRenderer = new DirtyRectangleRenderer(canvas, ctx);
+            
+            // Load assets with serial loading
+            const assetLoader = new AssetLoader();
+            const assets = await assetLoader.loadAssets();
+            
+            // Initialize audio with user interaction requirement
+            await audioManager.loadAudioFiles(assets);
+            
+            // Load saved data with fallbacks
+            loadGameData();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Hide splash screen and show language selection
+            hideSplashScreen();
+            showLanguageSelection();
+            
+            gameInitialized = true;
+            return true;
+        } catch (error) {
+            console.error('Game initialization failed:', error);
+            initializationError = error;
+            showErrorMessage('Failed to initialize game. Please refresh the page.');
+            return false;
+        }
+    }
+
+    function loadGameData() {
+        try {
+            // Load game statistics with fallbacks
+            loadGameStatsSafely();
+            
+            // Load game settings with fallbacks
+            const savedSettings = JSON.parse(storage.getItem('ludoGameSettings') || '{}');
+            gameSettings = { ...gameSettings, ...savedSettings };
+            
+            // Load saved language preference
+            const savedLanguage = storage.getItem('selectedLanguage');
+            if (savedLanguage && translations[savedLanguage]) {
+                currentLanguage = savedLanguage;
+                updateUIText();
+            }
+            
+            return true;
+        } catch (error) {
+            console.error('Failed to load game data:', error);
+            // Use defaults
+            updateGameStatsDisplay({
+                totalGames: 0,
+                totalWins: 0,
+                bestTime: null,
+                averageTime: 0,
+                longestWinStreak: 0,
+                currentWinStreak: 0
+            });
+            return false;
+        }
+    }
+
+    function setupEventListeners() {
+        // Set up global event listeners
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !gamePaused) {
+                e.preventDefault();
+                handleDiceClick();
+            } else if (e.code === 'KeyP') {
+                pauseGame();
+            } else if (e.code === 'KeyS' && e.ctrlKey) {
+                e.preventDefault();
+                saveGame();
+            }
+        });
+        
+        // Set up back button handling
+        setupBackButtonHandling();
+        
+        // Set up zoom and pan
+        setupZoomAndPan();
+        
+        // Set up gesture controls
+        setupGestureControls();
+        
+        // Set up orientation handling
+        setupOrientationHandling();
+        
+        // Apply 3D effects
+        apply3DEffects();
+        
+        // Start power-up spawning interval
+        safeSetInterval(() => {
+            if (gameInitialized && !gameOver && !gamePaused) {
+                spawnPowerUp();
+            }
+        }, 15000, 'powerUpInterval');
+    }
+
+    function showErrorMessage(message) {
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message';
+        errorDiv.innerHTML = `
+            <h3>Error</h3>
+            <p>${message}</p>
+            <button onclick="location.reload()" style="
+                background: white;
+                color: var(--error-color);
+                border: none;
+                padding: 12px 24px;
+                border-radius: 20px;
+                margin-top: 16px;
+                cursor: pointer;
+                font-weight: 600;
+            ">Refresh Page</button>
+        `;
+        document.body.appendChild(errorDiv);
+    }
+
+    // ===== LANGUAGE SYSTEM =====
+    function selectLanguage(lang) {
+        currentLanguage = lang;
+        storage.setItem('selectedLanguage', lang);
+        // Update UI text
+        updateUIText();
+        // Visual feedback
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.classList.remove('selected');
+        });
+        event.target.classList.add('selected');
+    }
+
+    function continueToTutorial() {
+        document.getElementById('languageScreen').style.display = 'none';
+        // Check if tutorial should be shown
+        const tutorialCompleted = storage.getItem('tutorialCompleted') === 'true';
+        const showTutorialSetting = document.getElementById('showTutorial')?.checked !== false;
+        if (!tutorialCompleted && showTutorialSetting) {
+            showTutorial();
+        } else {
+            // Skip to setup screen
+            document.getElementById('setupScreen').style.display = 'flex';
+            updateAIPreview();
+        }
+    }
+
+    function changeLanguage(lang) {
+        currentLanguage = lang;
+        storage.setItem('selectedLanguage', lang);
+        updateUIText();
+    }
+
+    function updateUIText() {
+        try {
+            const t = translations[currentLanguage] || translations.en;
+            // Update setup screen
+            const setupTitle = document.querySelector('.setup-screen h1');
+            if (setupTitle) setupTitle.textContent = t.welcome;
+            const playerNameLabel = document.querySelector('label[for="playerName"]');
+            if (playerNameLabel) playerNameLabel.textContent = t.playerName;
+            // Update other UI elements with null checks
+            const playerNameInput = document.getElementById('playerName');
+            if (playerNameInput) playerNameInput.placeholder = t.playerNamePlaceholder;
+            const chooseColorLabel = document.querySelector('.form-group:nth-of-type(2) label');
+            if (chooseColorLabel) chooseColorLabel.textContent = t.chooseColor;
+            const startBtn = document.querySelector('.start-btn');
+            if (startBtn) startBtn.textContent = t.startGame;
+            // Update game screen if visible
+            if (document.getElementById('gameContainer').style.display === 'flex') {
+                const currentPlayerElement = document.getElementById('currentPlayer');
+                const gameStatusElement = document.getElementById('gameStatus');
+                if (currentPlayerElement) currentPlayerElement.textContent = t.yourTurn;
+                if (gameStatusElement) gameStatusElement.textContent = t.rollDice;
+            }
+            // Update tutorial
+            document.querySelector('#tutorialStep0 h2').textContent = t.tutorialWelcome;
+            document.querySelector('#tutorialStep0 p').textContent = t.tutorialWelcome;
+            document.querySelector('#tutorialStep1 h2').textContent = t.tutorialObjective;
+            document.querySelector('#tutorialStep1 p').textContent = t.tutorialObjectiveText;
+            document.querySelector('#tutorialStep2 h2').textContent = t.tutorialRolling;
+            document.querySelector('#tutorialStep2 p').textContent = t.tutorialRollingText;
+            document.querySelector('#tutorialStep3 h2').textContent = t.tutorialSpecial;
+            document.querySelector('#tutorialStep3 p').textContent = t.tutorialSpecialText;
+            document.querySelector('#tutorialStep4 h2').textContent = t.tutorialPowerups;
+            document.querySelector('#tutorialStep4 p').textContent = t.tutorialPowerupsText;
+            document.querySelector('#tutorialStep0 .tutorial-skip').textContent = t.skipTutorial;
+            document.querySelectorAll('.tutorial-btn:not(.tutorial-skip)').forEach(btn => {
+                if (btn.textContent === 'Next') btn.textContent = t.next;
+                if (btn.textContent === 'Previous') btn.textContent = t.previous;
+                if (btn.textContent === 'Start Playing!') btn.textContent = t.tutorialStart;
+            });
+            // Update modals
+            document.querySelector('#questionModal h3').textContent = t.wellChallenge;
+            document.querySelector('#questionText').textContent = t.chooseWisely;
+            document.querySelector('.choice-labels span:first-child').textContent = t.goodChoice;
+            document.querySelector('.choice-labels span:last-child').textContent = t.badChoice;
+            document.querySelector('#safeSpaceModal h3').textContent = t.safeSpace;
+            document.querySelector('#safeSpaceText').textContent = t.safeZoneText;
+            document.querySelector('#safeSpaceModal button').textContent = t.continueGame;
+            document.querySelector('#educationalModal h3').textContent = t.electionInfo;
+            document.querySelector('#eduModalCloseBtn').textContent = t.gotIt;
+            // Update settings
+            document.querySelector('#settingsSheet h3').textContent = t.settings;
+            document.querySelector('label[for="settingsAutoAI"]').textContent = t.autoAI;
+            document.querySelector('label[for="settingsSoundEffects"]').textContent = t.soundEffects;
+            document.querySelector('label[for="settingsFastMode"]').textContent = t.fastMode;
+            document.querySelector('label[for="settingsHapticFeedback"]').textContent = t.hapticFeedback;
+            document.querySelector('label[for="settingsBackgroundMusic"]').textContent = t.backgroundMusic;
+            document.querySelector('#settingsSheet h4').textContent = t.audioSettings;
+            document.querySelector('label[for="masterVolume"]').textContent = t.masterVolume;
+            document.querySelector('#settingsSheet button:last-child').textContent = t.closeSettings;
+            // Update trophy modal
+            document.querySelector('.trophy-title').textContent = t.congratulations;
+            document.querySelector('.trophy-message').textContent = t.awareVoter;
+            document.querySelector('.trophy-button').textContent = t.continue;
+            // Update buttons
+            document.getElementById('pauseBtn').textContent = t.pause;
+            document.querySelector('.control-btn:nth-of-type(2)').textContent = t.quit;
+            document.querySelector('.control-btn:nth-of-type(3)').textContent = t.save;
+            document.querySelector('.control-btn:nth-of-type(4)').textContent = t.stats;
+            document.querySelector('.control-btn:nth-of-type(5)').textContent = t.settingsBtn;
+            document.getElementById('replayModeBtn').textContent = t.replay;
+            // Update zoom controls tooltips
+            document.getElementById('zoomInBtn').title = t.zoomIn;
+            document.getElementById('resetZoomBtn').title = t.resetZoom;
+            document.getElementById('zoomOutBtn').title = t.zoomOut;
+            // Update replay controls tooltips
+            document.getElementById('replayPlayBtn').title = t.playReplay;
+            document.querySelector('.replay-controls button:nth-of-type(2)').title = t.stopReplay;
+            document.querySelector('.replay-controls button:nth-of-type(3)').title = t.saveReplay;
+        } catch (error) {
+            console.error('Failed to update UI text:', error);
+            // Fallback to English
+            const t = translations.en;
+            // Update critical UI elements with English text
+            const setupTitle = document.querySelector('.setup-screen h1');
+            if (setupTitle) setupTitle.textContent = t.welcome;
+            const startBtn = document.querySelector('.start-btn');
+            if (startBtn) startBtn.textContent = t.startGame;
+        }
+    }
+
+    function t(key, params = {}) {
+        try {
+            let text = translations[currentLanguage][key] || translations.en[key] || key;
+            Object.keys(params).forEach(param => {
+                text = text.replace(`{${param}}`, params[param]);
+            });
+            return text;
+        } catch (error) {
+            console.error('Translation error:', error);
+            return key; // Return the key as fallback
+        }
+    }
+
+    // ===== SPLASH SCREEN =====
+    function showSplashScreen() {
+        const splashScreen = document.getElementById('splashScreen');
+        const setupScreen = document.getElementById('setupScreen');
+        if (splashScreen) splashScreen.style.display = 'flex';
+        if (setupScreen) setupScreen.style.display = 'none';
+        
+        // Use safe timeout with ID
+        safeSetTimeout(() => {
+            hideSplashScreen();
+        }, 2000, 'splashTimeout');
+        
+        // Fallback timeout to ensure splash screen hides
+        safeSetTimeout(() => {
+            hideSplashScreen();
+        }, 3000, 'splashTimeoutFallback');
+    }
+
+    function hideSplashScreen() {
+        const splashScreen = document.getElementById('splashScreen');
+        const languageScreen = document.getElementById('languageScreen');
+        if (splashScreen) {
+            splashScreen.style.opacity = '0';
+            safeSetTimeout(() => {
+                splashScreen.style.display = 'none';
+                // Show language selection screen
+                if (languageScreen) {
+                    languageScreen.style.display = 'flex';
+                } else {
+                    // If language screen doesn't exist, show tutorial
+                    showTutorialAfterLanguage();
+                }
+            }, 500, 'splashHideTimeout');
+        }
+        
+        // Clear splash timeouts
+        safeClearTimeout('splashTimeout');
+        safeClearTimeout('splashTimeoutFallback');
+    }
+
+    function showLanguageSelection() {
+        const languageScreen = document.getElementById('languageScreen');
+        if (languageScreen) {
+            languageScreen.style.display = 'flex';
+        } else {
+            showTutorialAfterLanguage();
+        }
+    }
+
+    function showTutorialAfterLanguage() {
+        // Check if tutorial should be shown
+        const tutorialCompleted = storage.getItem('tutorialCompleted') === 'true';
+        const showTutorialSetting = document.getElementById('showTutorial')?.checked !== false;
+        if (!tutorialCompleted && showTutorialSetting) {
+            showTutorial();
+        } else {
+            // Skip to setup screen
+            document.getElementById('setupScreen').style.display = 'flex';
+            updateAIPreview();
+        }
+    }
+
+    // ===== TUTORIAL SYSTEM =====
+    let currentTutorialStep = 0;
+    const totalTutorialSteps = 5;
+
+    function showTutorial() {
+        const tutorialOverlay = document.getElementById('tutorialOverlay');
+        if (tutorialOverlay) {
+            tutorialOverlay.style.display = 'flex';
+            currentTutorialStep = 0;
+            showTutorialStep(0);
+        }
+    }
+
+    function showTutorialStep(step) {
+        // Hide all steps
+        for (let i = 0; i < totalTutorialSteps; i++) {
+            const stepElement = document.getElementById(`tutorialStep${i}`);
+            if (stepElement) {
+                stepElement.classList.remove('active');
+            }
+        }
+        
+        // Show current step
+        const currentStepElement = document.getElementById(`tutorialStep${step}`);
+        if (currentStepElement) {
+            currentStepElement.classList.add('active');
+        }
+        
+        // Update navigation buttons
+        const prevBtn = currentStepElement.querySelector('.tutorial-btn:first-of-type');
+        const nextBtn = currentStepElement.querySelector('.tutorial-btn:last-of-type');
+        if (prevBtn) {
+            prevBtn.style.display = step === 0 ? 'none' : 'inline-block';
+        }
+        if (nextBtn) {
+            if (step === totalTutorialSteps - 1) {
+                nextBtn.textContent = t('tutorialStart');
+            } else {
+                nextBtn.textContent = t('next');
+            }
+        }
+    }
+
+    function nextTutorialStep() {
+        if (currentTutorialStep < totalTutorialSteps - 1) {
+            currentTutorialStep++;
+            showTutorialStep(currentTutorialStep);
+        } else {
+            finishTutorial();
+        }
+    }
+
+    function prevTutorialStep() {
+        if (currentTutorialStep > 0) {
+            currentTutorialStep--;
+            showTutorialStep(currentTutorialStep);
+        }
+    }
+
+    function skipTutorial() {
+        finishTutorial();
+    }
+
+    function finishTutorial() {
+        const tutorialOverlay = document.getElementById('tutorialOverlay');
+        if (tutorialOverlay) {
+            tutorialOverlay.style.display = 'none';
+        }
+        // Mark tutorial as completed
+        storage.setItem('tutorialCompleted', 'true');
+        // Show setup screen
+        document.getElementById('setupScreen').style.display = 'flex';
+        updateAIPreview();
+    }
+
+    // ===== SETUP FUNCTIONS =====
+    function toggleCheckbox(checkboxId) {
+        const checkbox = document.getElementById(checkboxId);
+        if (checkbox) {
+            checkbox.checked = !checkbox.checked;
+            audioManager.playSound('buttonClick');
+            triggerHapticSafely('light');
+        }
+    }
+
+    function toggleSettingsCheckbox(checkboxId) {
+        const checkbox = document.getElementById(checkboxId);
+        if (checkbox) {
+            checkbox.checked = !checkbox.checked;
+            audioManager.playSound('buttonClick');
+        }
+    }
+
+    function selectPlayerColor(colorIndex) {
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('light');
+        document.querySelectorAll('.color-option').forEach(el => el.classList.remove('selected'));
+        const selectedOption = document.querySelector(`[data-color="${colorIndex}"]`);
+        if (selectedOption) {
+            selectedOption.classList.add('selected');
+        }
+        selectedColor = colorIndex;
+        updateAIPreview();
+    }
+
+    function selectDifficulty(difficulty) {
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('light');
+        document.querySelectorAll('.difficulty-option').forEach(el => el.classList.remove('selected'));
+        const selectedOption = document.querySelector(`[data-difficulty="${difficulty}"]`);
+        if (selectedOption) {
+            selectedOption.classList.add('selected');
+        }
+        selectedDifficulty = difficulty;
+    }
+
+    function updateAIPreview() {
+        const aiList = document.getElementById('aiList');
+        if (!aiList) return;
+        
+        if (selectedColor === -1) {
+            aiList.innerHTML = `<span style="opacity: 0.7;">${t('selectColorToSee')}</span>`;
+            return;
+        }
+        
+        let aiHTML = '';
+        colorOptions.forEach((color, index) => {
+            if (index !== selectedColor) {
+                const aiName = aiNames[index][Math.floor(Math.random() * aiNames[index].length)];
+                const difficultyEmoji = selectedDifficulty === 'easy' ? '😊' :
+                                       selectedDifficulty === 'medium' ? '🤔' : '😈';
+                aiHTML += `<div style="margin: 6px 0; color: ${color.color}; font-weight: 600; font-size: 14px;">
+                    ${color.emoji} ${aiName} (${difficultyEmoji} ${selectedDifficulty})
+                </div>`;
+            }
+        });
+        aiList.innerHTML = aiHTML;
+    }
+
+    // ===== GAME CONSTANTS =====
+    const size = 600;
+    const cell = size / 15;
+    const colorOptions = [
+      { name: 'Green', color: '#4CAF50', emoji: '🟢' },
+      { name: 'Yellow', color: '#FFEB3B', emoji: '🟡' },
+      { name: 'Red', color: '#F44336', emoji: '🔴' },
+      { name: 'Blue', color: '#2196F3', emoji: '🔵' }
+    ];
+    const homePathColors = ['#2E7D32', '#FFD700', '#C62828', '#1565C0']; // Green, Yellow(corrected), Red, Blue
+    const aiNames = [
+      ['RoboGreen', 'GreenBot', 'EmeraldAI', 'VerdantBot'],
+      ['YellowBot', 'GoldenAI', 'SunBot', 'AmberAI'],
+      ['RedBot', 'CrimsonAI', 'RubyBot', 'ScarletAI'],
+      ['BlueBot', 'AzureAI', 'SapphireBot', 'CyanAI']
+    ];
+    
+    // Path coordinates (52 positions around the board)
+    const pathCoordinates = [
+      [1*cell + cell/2, 6*cell + cell/2], [2*cell + cell/2, 6*cell + cell/2],
+      [3*cell + cell/2, 6*cell + cell/2], [4*cell + cell/2, 6*cell + cell/2],
+      [5*cell + cell/2, 6*cell + cell/2], [6*cell + cell/2, 5*cell + cell/2],
+      [6*cell + cell/2, 4*cell + cell/2], [6*cell + cell/2, 3*cell + cell/2],
+      [6*cell + cell/2, 2*cell + cell/2], [6*cell + cell/2, 1*cell + cell/2],
+      [6*cell + cell/2, 0*cell + cell/2], [7*cell + cell/2, 0*cell + cell/2],
+      [8*cell + cell/2, 0*cell + cell/2], [8*cell + cell/2, 1*cell + cell/2],
+      [8*cell + cell/2, 2*cell + cell/2], [8*cell + cell/2, 3*cell + cell/2],
+      [8*cell + cell/2, 4*cell + cell/2], [8*cell + cell/2, 5*cell + cell/2],
+      [9*cell + cell/2, 6*cell + cell/2], [10*cell + cell/2, 6*cell + cell/2],
+      [11*cell + cell/2, 6*cell + cell/2], [12*cell + cell/2, 6*cell + cell/2],
+      [13*cell + cell/2, 6*cell + cell/2], [14*cell + cell/2, 6*cell + cell/2],
+      [14*cell + cell/2, 7*cell + cell/2], [14*cell + cell/2, 8*cell + cell/2],
+      [13*cell + cell/2, 8*cell + cell/2], [12*cell + cell/2, 8*cell + cell/2],
+      [11*cell + cell/2, 8*cell + cell/2], [10*cell + cell/2, 8*cell + cell/2],
+      [9*cell + cell/2, 8*cell + cell/2], [8*cell + cell/2, 9*cell + cell/2],
+      [8*cell + cell/2, 10*cell + cell/2], [8*cell + cell/2, 11*cell + cell/2],
+      [8*cell + cell/2, 12*cell + cell/2], [8*cell + cell/2, 13*cell + cell/2],
+      [8*cell + cell/2, 14*cell + cell/2], [7*cell + cell/2, 14*cell + cell/2],
+      [6*cell + cell/2, 14*cell + cell/2], [6*cell + cell/2, 13*cell + cell/2],
+      [6*cell + cell/2, 12*cell + cell/2], [6*cell + cell/2, 11*cell + cell/2],
+      [6*cell + cell/2, 10*cell + cell/2], [6*cell + cell/2, 9*cell + cell/2],
+      [5*cell + cell/2, 8*cell + cell/2], [4*cell + cell/2, 8*cell + cell/2],
+      [3*cell + cell/2, 8*cell + cell/2], [2*cell + cell/2, 8*cell + cell/2],
+      [1*cell + cell/2, 8*cell + cell/2], [0*cell + cell/2, 8*cell + cell/2],
+      [0*cell + cell/2, 7*cell + cell/2], [0*cell + cell/2, 6*cell + cell/2]
+    ];
+    
+    // Home paths for each color - FIXED RED/BLUE SWAP
+    const homePaths = [
+      [[1*cell + cell/2, 7*cell + cell/2], [2*cell + cell/2, 7*cell + cell/2],
+       [3*cell + cell/2, 7*cell + cell/2], [4*cell + cell/2, 7*cell + cell/2],
+       [5*cell + cell/2, 7*cell + cell/2], [7.5*cell, 7.5*cell]],           // Green (0) - left to center
+      [[7*cell + cell/2, 1*cell + cell/2], [7*cell + cell/2, 2*cell + cell/2],
+       [7*cell + cell/2, 3*cell + cell/2], [7*cell + cell/2, 4*cell + cell/2],
+       [7*cell + cell/2, 5*cell + cell/2], [7.5*cell, 7.5*cell]],           // Yellow (1) - top to center
+      [[13*cell + cell/2, 7*cell + cell/2], [12*cell + cell/2, 7*cell + cell/2],
+       [11*cell + cell/2, 7*cell + cell/2], [10*cell + cell/2, 7*cell + cell/2],
+       [9*cell + cell/2, 7*cell + cell/2], [7.5*cell, 7.5*cell]],           // Red (2) - right to center (FIXED)
+      [[7*cell + cell/2, 13*cell + cell/2], [7*cell + cell/2, 12*cell + cell/2],
+       [7*cell + cell/2, 11*cell + cell/2], [7*cell + cell/2, 10*cell + cell/2],
+       [7*cell + cell/2, 9*cell + cell/2], [7.5*cell, 7.5*cell]]            // Blue (3) - bottom to center (FIXED)
+    ];
+    
+    const startingPositions = [0, 13, 39, 26]; // CORRECTED: Green=0, Yellow=13, Red=39, Blue=26
+    const safeSpots = [0, 8, 13, 21, 26, 34, 39, 47];
+    const wellPositions = [0, 13, 26, 39, 50, 11, 24, 37];
+    
+    // Well questions with images - Updated to use Android asset paths
+    const wellQuestions = [
+      { emoji: '🌟', text: 'आदर्श आचार संहिता उल्लंघन की गुमनाम शिकायत हेतु कोनसा उचित एप है ?', image: 'file:///android_asset/images/wells/well1.png' },
+      { emoji: '🎯', text: 'दिव्यांग मतदाता हेतु बहुउपयोगी एप है ?', image: 'file:///android_asset/images/wells/well2.png' },
+      { emoji: '🍀', text: 'वोट बनवाने, संशोधित या स्थानांतरण हेतु कोनसा एप काम में लेंगे?', image: 'file:///android_asset/images/wells/well3.png' },
+      { emoji: '⚡', text: 'अपने बूथ की जानकारी लेने हेतु कोनसा एप उपयोगी नहीं है ?', image: 'file:///android_asset/images/wells/well4.png' },
+      { emoji: '🎨', text: 'दिव्यांग मतदाता किस एप की मदद से वोट देने हेतु वाहन की मांग दर्ज करवा सकते हैं?', image: 'file:///android_asset/images/wells/well5.png' },
+      { emoji: '🌈', text: 'किसी प्रत्याशी (उम्मीदवार) की जानकारी किस एप से प्राप्त कर सकते हैं ?', image: 'file:///android_asset/images/wells/well6.png' },
+      { emoji: '🔥', text: 'वोट बनवाने, संशोधित या स्थानांतरण हेतु कोनसा एप उपयोगी नहीं है?', image: 'file:///android_asset/images/wells/well7.png' },
+      { emoji: '🌊', text: 'वोटर हेल्प लाइन एप का निम्न में से कोनसा लोगो सही नहीं है ?', image: 'file:///android_asset/images/wells/well8.png' }
+    ];
+    
+    // Safe space images - Updated to use Android asset paths
+    const safeSpaceImages = [
+      'file:///android_asset/images/safespaces/safespace1.png',
+      'file:///android_asset/images/safespaces/safespace2.png',
+      'file:///android_asset/images/safespaces/safespace3.png',
+      'file:///android_asset/images/safespaces/safespace4.png',
+      'file:///android_asset/images/safespaces/safespace5.png',
+      'file:///android_asset/images/safespaces/safespace6.png',
+      'file:///android_asset/images/safespaces/safespace7.png',
+      'file:///android_asset/images/safespaces/safespace8.png'
+    ];
+    
+    // Safe space messages
+    const safeSpaceMessages = [
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है!' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है!' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' }
+    ];
+    
+    // Educational voting messages
+    const votingStatements = [
+      "🐕‍🦺 दृष्टिबाधित नागरिकों की सुविधा के लिए ईवीएम पर ब्रेल में लिखा होता है।",
+      "👩 महिलाओं के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।",
+      "🚻 महिलाओं के लिए मतदान केंद्र में अलग शौचालय की सुविधा होती है।",
+      "🏞️ आदिवासियों को मतदान की जानकारी देने के लिए भारत निर्वाचन आयोग विशेष जागरूकता अभियान चलाता है।",
+      "🛡️ संवेदनशील क्षेत्रों में मतदान केंद्र की सुरक्षा के लिए विशेष व्यवस्था की जाती है।",
+      "♿ विकलांग व वरिष्ठ नागरिकों के लिए मतदान केंद्रों में व्हील चेयर की सुविधा होती है।",
+      "📱 नो योर कैंडिडेट एप से अपने बूथ, बीएलओ और उम्मीदवार की जानकारी पाएं।",
+      "📄 विकलांग नागरिकों के लिए मतदान केंद्र में रैंप की सुविधा होती है।",
+      "📏 मतदान केंद्र अधिकतम 2 किलोमीटर की दूरी पर बनाये जाते हैं।",
+      "📲 वोटर हेल्प लाइन एप से मतदाता सूची में अपना नाम देखें और EPIC डाउनलोड करें।",
+      "📲 सक्षम एप पर दिव्यांग मतदाता वाहन हेतु मांग कर सकते है।",
+      "📲 सी विजिल एप पर आदर्श आचार संहिता के उल्लंघन की गुमनाम शिकायत की जा सकती है।"
+    ];
+    
+    const educationalPositions = [1, 5, 9, 15, 19, 25, 29, 33, 41, 45, 49, 51];
+    const positionMessages = {};
+    educationalPositions.forEach((pos, index) => {
+      positionMessages[pos] = votingStatements[index];
+    });
+    
+    // ===== GAME STATE VARIABLES =====
+    let selectedColor = -1;
+    let selectedDifficulty = 'easy';
+    let gameTokens = [];
+    let currentPlayerIndex = 0;
+    let diceValue = 0;
+    let canRoll = true;
+    let gameOver = false;
+    let gamePaused = false;
+    let consecutiveSixes = 0;
+    let turnStartPositions = {};
+    let animatingToken = null;
+    let moveHistory = [];
+    let gameStartTime = null;
+    let gameEndTime = null;
+    let currentQuestionToken = null;
+    let currentEducationalToken = null;
+    let currentSafeSpaceToken = null;
+    let educationalTimeout = null;
+    
+    // Enhanced settings - Background music enabled by default
+    let gameSettings = {
+      autoAI: false,
+      soundEffects: true,
+      fastMode: false,
+      hapticFeedback: true,
+      masterVolume: 0.7,
+      backgroundMusic: true // ENABLED BY DEFAULT
+    };
+    
+    // ===== ZOOM AND PAN SYSTEM =====
+    let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let lastTouchX = 0;
+    let lastTouchY = 0;
+    let initialDistance = 0;
+    let initialZoom = 1;
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 4;
+    const ZOOM_STEP = 0.25;
+    const DEFAULT_ZOOM = 1.3;
+    
+    function setupZoomAndPan() {
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (!canvasContainer || !gameInitialized) return;
+        
+        // Only enable zoom/pan if the game is initialized and not in a modal
+        if (modalManager.isModalActive('questionModal') || 
+            modalManager.isModalActive('safeSpaceModal') || 
+            modalManager.isModalActive('educationalModal') ||
+            modalManager.isModalActive('trophyModal')) {
+            return;
+        }
+        
+        // Mouse wheel zoom
+        canvasContainer.addEventListener('wheel', handleWheelZoom, { passive: false });
+        
+        // Only enable drag if zoomed in
+        canvasContainer.addEventListener('mousedown', (e) => {
+            if (zoomLevel > 1 && !gamePaused && !gameOver) {
+                startDrag(e);
+            }
+        });
+        
+        // Touch events for mobile
+        canvasContainer.addEventListener('touchstart', handleTouchStart, { passive: false });
+        canvasContainer.addEventListener('touchmove', handleTouchMove, { passive: false });
+        canvasContainer.addEventListener('touchend', handleTouchEnd, { passive: false });
+        
+        updateZoomControls();
+    }
+    
+    function handleWheelZoom(e) {
+        // Don't zoom if game is not active or if a modal is open
+        if (!gameInitialized || gameOver || gamePaused ||
+            modalManager.isModalActive('questionModal') || 
+            modalManager.isModalActive('safeSpaceModal') || 
+            modalManager.isModalActive('educationalModal') ||
+            modalManager.isModalActive('trophyModal')) {
+            return;
+        }
+        
+        e.preventDefault();
+        const rect = e.currentTarget.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const zoomIn = e.deltaY < 0;
+        const newZoom = zoomIn ?
+            Math.min(zoomLevel + ZOOM_STEP, MAX_ZOOM) :
+            Math.max(zoomLevel - ZOOM_STEP, MIN_ZOOM);
+        setZoom(newZoom, centerX, centerY);
+    }
+    
+    function handleTouchStart(e) {
+        e.preventDefault();
+        if (e.touches.length === 1) {
+            const touch = e.touches[0];
+            lastTouchX = touch.clientX;
+            lastTouchY = touch.clientY;
+            isDragging = true;
+            e.currentTarget.classList.add('dragging');
+        } else if (e.touches.length === 2) {
+            const touch1 = e.touches[0];
+            const touch2 = e.touches[1];
+            initialDistance = getDistance(touch1, touch2);
+            initialZoom = zoomLevel;
+            isDragging = false;
+        }
+    }
+    
+    function handleTouchMove(e) {
+        e.preventDefault();
+        if (e.touches.length === 1 && isDragging) {
+            const touch = e.touches[0];
+            const deltaX = touch.clientX - lastTouchX;
+            const deltaY = touch.clientY - lastTouchY;
+            setPan(panX + deltaX, panY + deltaY);
+            lastTouchX = touch.clientX;
+            lastTouchY = touch.clientY;
+        } else if (e.touches.length === 2) {
+            const touch1 = e.touches[0];
+            const touch2 = e.touches[1];
+            const distance = getDistance(touch1, touch2);
+            const scale = distance / initialDistance;
+            const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, initialZoom * scale));
+            const centerX = (touch1.clientX + touch2.clientX) / 2;
+            const centerY = (touch1.clientY + touch2.clientY) / 2;
+            setZoom(newZoom, centerX, centerY);
+        }
+    }
+    
+    function handleTouchEnd(e) {
+        e.preventDefault();
+        isDragging = false;
+        e.currentTarget.classList.remove('dragging');
+    }
+    
+    function startDrag(e) {
+        if (zoomLevel > 1) {
+            isDragging = true;
+            lastTouchX = e.clientX;
+            lastTouchY = e.clientY;
+            e.currentTarget.classList.add('dragging');
+            e.preventDefault();
+        }
+    }
+    
+    function drag(e) {
+        if (isDragging) {
+            const deltaX = e.clientX - lastTouchX;
+            const deltaY = e.clientY - lastTouchY;
+            setPan(panX + deltaX, panY + deltaY);
+            lastTouchX = e.clientX;
+            lastTouchY = e.clientY;
+        }
+    }
+    
+    function endDrag() {
+        isDragging = false;
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (canvasContainer) {
+            canvasContainer.classList.remove('dragging');
+        }
+    }
+    
+    function getDistance(touch1, touch2) {
+        const dx = touch1.clientX - touch2.clientX;
+        const dy = touch1.clientY - touch2.clientY;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+    
+    function zoomIn() {
+        const newZoom = Math.min(zoomLevel + ZOOM_STEP, MAX_ZOOM);
+        setZoom(newZoom);
+        audioManager.playSound('buttonClick');
+    }
+    
+    function zoomOut() {
+        const newZoom = Math.max(zoomLevel - ZOOM_STEP, MIN_ZOOM);
+        setZoom(newZoom);
+        audioManager.playSound('buttonClick');
+    }
+    
+    function resetZoom() {
+        setZoom(1);
+        setPan(0, 0);
+        audioManager.playSound('buttonClick');
+    }
+    
+    function setZoom(newZoom, centerX = null, centerY = null) {
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (!canvasContainer) return;
+        
+        const oldZoom = zoomLevel;
+        zoomLevel = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
+        
+        if (centerX !== null && centerY !== null) {
+            const rect = canvasContainer.getBoundingClientRect();
+            const containerCenterX = rect.left + rect.width / 2;
+            const containerCenterY = rect.top + rect.height / 2;
+            const zoomRatio = zoomLevel / oldZoom;
+            const offsetX = (centerX - containerCenterX) * (1 - zoomRatio);
+            const offsetY = (centerY - containerCenterY) * (1 - zoomRatio);
+            setPan(panX + offsetX, panY + offsetY);
+        } else {
+            constrainPan();
+        }
+        
+        updateTransform();
+        updateZoomControls();
+    }
+    
+    function setPan(newPanX, newPanY) {
+        panX = newPanX;
+        panY = newPanY;
+        constrainPan();
+        updateTransform();
+    }
+    
+    function constrainPan() {
+        if (zoomLevel <= 1) {
+            panX = 0;
+            panY = 0;
+            return;
+        }
+        
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (!canvasContainer) return;
+        
+        const containerRect = canvasContainer.parentElement.getBoundingClientRect();
+        const canvasRect = canvasContainer.getBoundingClientRect();
+        const scaledWidth = canvasRect.width * zoomLevel;
+        const scaledHeight = canvasRect.height * zoomLevel;
+        const maxPanX = Math.max(0, (scaledWidth - containerRect.width) / 2);
+        const maxPanY = Math.max(0, (scaledHeight - containerRect.height) / 2);
+        
+        panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+        panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    }
+    
+    function updateTransform() {
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (!canvasContainer) return;
+        
+        canvasContainer.style.transform = `scale(${zoomLevel}) translate(${panX / zoomLevel}px, ${panY / zoomLevel}px)`;
+    }
+    
+    function updateZoomControls() {
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const zoomIndicator = document.getElementById('zoomIndicator');
+        
+        if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= MAX_ZOOM;
+        if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= MIN_ZOOM;
+        if (zoomIndicator) zoomIndicator.textContent = Math.round(zoomLevel * 100) + '%';
+    }
+    
+    // ===== GESTURE CONTROLS =====
+    function setupGestureControls() {
+        const dice = document.getElementById('dice');
+        const canvas = document.getElementById('ludoBoard');
+        const gestureHint = document.getElementById('gestureHint');
+        if (!dice || !canvas || !gameInitialized) return;
+        
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartTime = 0;
+        let gestureHintTimeout = null;
+        
+        // Show gesture hint on first touch
+        const showGestureHint = () => {
+            if (gestureHint) {
+                gestureHint.classList.add('show');
+                safeClearTimeout('gestureHintTimeout');
+                safeSetTimeout(() => {
+                    gestureHint.classList.remove('show');
+                }, 2000, 'gestureHintTimeout');
+            }
+        };
+        
+        // Dice swipe gesture
+        dice.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchStartTime = Date.now();
+            showGestureHint();
+        }, { passive: true });
+        
+        dice.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const touchEndTime = Date.now();
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+            const deltaTime = touchEndTime - touchStartTime;
+            
+            // Check if it's a quick swipe
+            if (deltaTime < 500 && (Math.abs(deltaX) > 50 || Math.abs(deltaY) > 50)) {
+                e.preventDefault();
+                handleDiceClick();
+            }
+        }, { passive: false });
+        
+        // Token selection swipe
+        canvas.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchStartTime = Date.now();
+        }, { passive: true });
+        
+        canvas.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const touchEndTime = Date.now();
+            const deltaX = touchEndX - touchStartX;
+            const deltaY = touchEndY - touchStartY;
+            const deltaTime = touchEndTime - touchStartTime;
+            
+            // Check if it's a quick swipe
+            if (deltaTime < 500 && (Math.abs(deltaX) > 30 || Math.abs(deltaY) > 30)) {
+                e.preventDefault();
+                // Calculate which token was swiped
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                const canvasX = (touchEndX - rect.left) * scaleX;
+                const canvasY = (touchEndY - rect.top) * scaleY;
+                
+                // Find the closest token to the swipe end position
+                let closestToken = null;
+                let closestDistance = Infinity;
+                gameTokens.forEach(token => {
+                    if (token.player === currentPlayerIndex && token.position !== -1) {
+                        let tokenX, tokenY;
+                        if (token.inHome) {
+                            const coord = homePaths[token.config.colorIndex][token.homePosition];
+                            tokenX = coord[0];
+                            tokenY = coord[1];
+                        } else {
+                            const coord = pathCoordinates[token.position];
+                            tokenX = coord[0];
+                            tokenY = coord[1];
+                        }
+                        const distance = Math.sqrt(Math.pow(canvasX - tokenX, 2) + Math.pow(canvasY - tokenY, 2));
+                        if (distance < closestDistance && distance < 40) {
+                            closestDistance = distance;
+                            closestToken = token;
+                        }
+                    }
+                });
+                
+                // If we found a token and can roll dice, simulate dice roll
+                if (closestToken && canRoll && !gamePaused && !animatingToken) {
+                    rollDice();
+                }
+            }
+        }, { passive: false });
+    }
+    
+    // ===== ORIENTATION HANDLING =====
+    function setupOrientationHandling() {
+        const gameContainer = document.getElementById('gameContainer');
+        if (!gameContainer) return;
+        
+        // Add transition class for smooth orientation changes
+        gameContainer.classList.add('orientation-transition');
+        
+        // Handle orientation change
+        window.addEventListener('orientationchange', () => {
+            // Save game state before orientation change
+            if (gameInitialized && !gameOver) {
+                saveGameState();
+            }
+            
+            // Small delay to allow the browser to complete the orientation change
+            safeSetTimeout(() => {
+                adjustLayoutForOrientation();
+                // Restore game state if needed
+                if (gameInitialized && !gameOver) {
+                    restoreGameState();
+                }
+                // Redraw the game
+                if (gameInitialized && ctx) {
+                    drawGame();
+                }
+            }, 100, 'orientationChangeTimeout');
+        });
+        
+        // Also handle resize events (for desktop and when orientation doesn't trigger)
+        window.addEventListener('resize', () => {
+            if (!window.orientation || window.orientation === 0 || window.orientation === 180) {
+                // Portrait mode
+                adjustLayoutForOrientation();
+                // Redraw the game
+                if (gameInitialized && ctx) {
+                    drawGame();
+                }
+            }
+        });
+        
+        // Initial adjustment
+        adjustLayoutForOrientation();
+    }
+    
+    // Save and restore game state for orientation changes
+    function saveGameState() {
+        try {
+            const gameState = {
+                gameTokens: gameTokens,
+                currentPlayerIndex: currentPlayerIndex,
+                diceValue: diceValue,
+                consecutiveSixes: consecutiveSixes,
+                moveHistory: moveHistory,
+                gameSettings: gameSettings,
+                gameStartTime: gameStartTime,
+                selectedDifficulty: selectedDifficulty,
+                gameOver: gameOver,
+                gamePaused: gamePaused,
+                canRoll: canRoll,
+                animatingToken: animatingToken,
+                turnStartPositions: turnStartPositions,
+                currentQuestionToken: currentQuestionToken,
+                currentEducationalToken: currentEducationalToken,
+                currentSafeSpaceToken: currentSafeSpaceToken,
+                activePowerUps: activePowerUps
+            };
+            sessionStorage.setItem('ludoOrientationState', JSON.stringify(gameState));
+        } catch (error) {
+            console.error('Failed to save game state:', error);
+        }
+    }
+    
+    function restoreGameState() {
+        try {
+            const savedState = sessionStorage.getItem('ludoOrientationState');
+            if (savedState) {
+                const gameState = JSON.parse(savedState);
+                // Restore game state
+                gameTokens = gameState.gameTokens;
+                currentPlayerIndex = gameState.currentPlayerIndex;
+                diceValue = gameState.diceValue;
+                consecutiveSixes = gameState.consecutiveSixes;
+                moveHistory = gameState.moveHistory;
+                gameSettings = gameState.gameSettings;
+                gameStartTime = gameState.gameStartTime;
+                selectedDifficulty = gameState.selectedDifficulty;
+                gameOver = gameState.gameOver;
+                gamePaused = gameState.gamePaused;
+                canRoll = gameState.canRoll;
+                animatingToken = gameState.animatingToken;
+                turnStartPositions = gameState.turnStartPositions;
+                currentQuestionToken = gameState.currentQuestionToken;
+                currentEducationalToken = gameState.currentEducationalToken;
+                currentSafeSpaceToken = gameState.currentSafeSpaceToken;
+                activePowerUps = gameState.activePowerUps;
+                
+                // Update UI
+                updateProgressBar();
+                updateMoveHistory();
+                
+                // Clear saved state
+                sessionStorage.removeItem('ludoOrientationState');
+            }
+        } catch (error) {
+            console.error('Failed to restore game state:', error);
+        }
+    }
+    
+    function adjustLayoutForOrientation() {
+        const gameContainer = document.getElementById('gameContainer');
+        const boardSection = document.querySelector('.board-section');
+        const canvas = document.getElementById('ludoBoard');
+        if (!gameContainer || !boardSection || !canvas) return;
+        
+        const isPortrait = window.innerHeight > window.innerWidth;
+        const isLandscape = !isPortrait;
+        
+        if (isLandscape) {
+            // Adjust layout for landscape
+            gameContainer.style.flexDirection = 'row';
+            boardSection.style.flex = '1';
+            canvas.style.maxWidth = '45vh';
+            canvas.style.maxHeight = '45vh';
+        } else {
+            // Reset to portrait layout
+            gameContainer.style.flexDirection = 'column';
+            boardSection.style.flex = '1';
+            canvas.style.maxWidth = '85vmin';
+            canvas.style.maxHeight = '85vmin';
+        }
+        
+        // Adjust zoom level based on orientation
+        if (isLandscape) {
+            setZoom(0.8);
+        } else {
+            setZoom(1);
+        }
+    }
+    
+    // ===== 3D EFFECTS =====
+    function apply3DEffects() {
+        const canvas = document.getElementById('ludoBoard');
+        const dice = document.getElementById('dice');
+        const canvasContainer = document.getElementById('canvasContainer');
+        if (!canvas || !dice || !canvasContainer) return;
+        
+        // Apply 3D transform to canvas
+        canvas.style.transform = 'perspective(1000px) rotateX(5deg)';
+        
+        // Apply 3D transform to dice
+        dice.style.transformStyle = 'preserve-3d';
+        
+        // Add subtle animation to dice
+        safeSetInterval(() => {
+            if (!dice.classList.contains('rolling')) {
+                const rotateY = Math.sin(Date.now() * 0.001) * 5;
+                dice.style.transform = `perspective(1000px) rotateY(${rotateY}deg)`;
+            }
+        }, 50, 'diceAnimationInterval');
+        
+        // Add 3D effect to canvas container
+        canvasContainer.style.transformStyle = 'preserve-3d';
+        canvasContainer.style.perspective = '1000px';
+    }
+    
+    // ===== POWER-UPS SYSTEM =====
+    const powerUpTypes = [
+        { type: 'extraRoll', emoji: '🎲', color: '#4CAF50', effect: 'Get an extra roll' },
+        { type: 'shield', emoji: '🛡️', color: '#2196F3', effect: 'Protection from capture' },
+        { type: 'speedBoost', emoji: '⚡', color: '#FF9800', effect: 'Move extra spaces' },
+        { type: 'swap', emoji: '🔄', color: '#9C27B0', effect: 'Swap with opponent' },
+        { type: 'awareVoter', emoji: '🗳️', color: '#FFD700', effect: 'Special trophy' }
+    ];
+    
+    let activePowerUps = [];
+    let powerUpElements = [];
+    
+    function spawnPowerUp() {
+        if (gameOver || gamePaused || !gameInitialized) return;
+        
+        // Random chance to spawn a power-up
+        if (Math.random() < 0.1) { // 10% chance
+            const powerUpType = powerUpTypes[Math.floor(Math.random() * powerUpTypes.length)];
+            const boardSection = document.querySelector('.board-section');
+            if (!boardSection) return;
+            
+            // Create power-up element
+            const powerUpElement = document.createElement('div');
+            powerUpElement.className = 'power-up';
+            powerUpElement.style.backgroundColor = powerUpType.color;
+            powerUpElement.textContent = powerUpType.emoji;
+            powerUpElement.dataset.type = powerUpType.type;
+            
+            // Random position on the board
+            const maxLeft = boardSection.offsetWidth - 30;
+            const maxTop = boardSection.offsetHeight - 30;
+            const left = Math.random() * maxLeft;
+            const top = Math.random() * maxTop;
+            powerUpElement.style.left = `${left}px`;
+            powerUpElement.style.top = `${top}px`;
+            
+            // Add click handler
+            powerUpElement.addEventListener('click', () => collectPowerUp(powerUpType, powerUpElement));
+            
+            // Add to board
+            boardSection.appendChild(powerUpElement);
+            powerUpElements.push(powerUpElement);
+            
+            // Auto-remove after 10 seconds
+            safeSetTimeout(() => {
+                if (powerUpElement.parentNode) {
+                    powerUpElement.remove();
+                    const index = powerUpElements.indexOf(powerUpElement);
+                    if (index > -1) {
+                        powerUpElements.splice(index, 1);
+                    }
+                }
+            }, 10000, `powerUpRemove_${Date.now()}`);
+        }
+    }
+    
+    function collectPowerUp(powerUpType, element) {
+        // Remove element
+        element.remove();
+        const index = powerUpElements.indexOf(element);
+        if (index > -1) {
+            powerUpElements.splice(index, 1);
+        }
+        
+        // Add to active power-ups
+        activePowerUps.push(powerUpType);
+        
+        // Show notification
+        showNotification(`Power-up collected: ${powerUpType.emoji} ${powerUpType.effect}`, 'success');
+        
+        // Apply effect immediately
+        applyPowerUpEffect(powerUpType);
+        
+        // Play sound
+        audioManager.playSound('tokenMove');
+        triggerHapticSafely('medium');
+    }
+    
+    function applyPowerUpEffect(powerUpType) {
+        const currentToken = gameTokens[currentPlayerIndex];
+        
+        switch (powerUpType.type) {
+            case 'extraRoll':
+                // Give an extra roll
+                canRoll = true;
+                const statusElement = document.getElementById('gameStatus');
+                if (statusElement) {
+                    statusElement.textContent = `${currentToken.config.name} gets an extra roll!`;
+                    statusElement.className = 'game-status success';
+                }
+                break;
+            case 'shield':
+                // Protect from next capture
+                currentToken.shielded = true;
+                showNotification(`${currentToken.config.name} is protected from capture!`, 'info');
+                break;
+            case 'speedBoost':
+                // Move extra spaces on next roll
+                currentToken.speedBoost = true;
+                showNotification(`${currentToken.config.name} will move extra spaces!`, 'info');
+                break;
+            case 'swap':
+                // Swap with a random opponent
+                const opponents = gameTokens.filter(token =>
+                    token.player !== currentPlayerIndex && token.position !== -1 && !token.inHome
+                );
+                if (opponents.length > 0) {
+                    const randomOpponent = opponents[Math.floor(Math.random() * opponents.length)];
+                    const tempPosition = currentToken.position;
+                    const tempInHome = currentToken.inHome;
+                    const tempHomePosition = currentToken.homePosition;
+                    
+                    currentToken.position = randomOpponent.position;
+                    currentToken.inHome = randomOpponent.inHome;
+                    currentToken.homePosition = randomOpponent.homePosition;
+                    
+                    randomOpponent.position = tempPosition;
+                    randomOpponent.inHome = tempInHome;
+                    randomOpponent.homePosition = tempHomePosition;
+                    
+                    drawGame();
+                    showNotification(`${currentToken.config.name} swapped with ${randomOpponent.config.name}!`, 'warning');
+                }
+                break;
+            case 'awareVoter':
+                // Show trophy
+                showTrophyModal();
+                break;
+        }
+    }
+    
+    function showTrophyModal() {
+        modalManager.showModal('trophyModal', () => {
+            audioManager.playSound('win');
+            triggerHapticSafely('success');
+        });
+    }
+    
+    function closeTrophyModal() {
+        modalManager.hideModal('trophyModal', () => {
+            audioManager.playSound('buttonClick');
+        });
+    }
+    
+    // ===== REPLAY SYSTEM =====
+    let replayMode = false;
+    let replayData = [];
+    let replayIndex = 0;
+    let replayInterval = null;
+    let replayPlaying = false;
+    
+    function startReplayMode() {
+        if (replayData.length === 0) {
+            showNotification('No replay data available', 'warning');
+            return;
+        }
+        
+        replayMode = true;
+        replayIndex = 0;
+        replayPlaying = false;
+        
+        // Show replay controls
+        const replayControls = document.getElementById('replayControls');
+        const replayTimeline = document.getElementById('replayTimeline');
+        const replayModeBtn = document.getElementById('replayModeBtn');
+        
+        if (replayControls) {
+            replayControls.classList.add('visible');
+        }
+        if (replayTimeline) {
+            replayTimeline.classList.add('visible');
+        }
+        if (replayModeBtn) replayModeBtn.textContent = 'Exit Replay';
+        
+        // Reset game state to beginning
+        resetGameToInitialState();
+        
+        // Update UI
+        showNotification('Replay mode started', 'info');
+    }
+    
+    function exitReplayMode() {
+        replayMode = false;
+        replayPlaying = false;
+        
+        // Hide replay controls
+        const replayControls = document.getElementById('replayControls');
+        const replayTimeline = document.getElementById('replayTimeline');
+        const replayModeBtn = document.getElementById('replayModeBtn');
+        const replayPlayBtn = document.getElementById('replayPlayBtn');
+        
+        if (replayControls) {
+            replayControls.classList.remove('visible');
+        }
+        if (replayTimeline) {
+            replayTimeline.classList.remove('visible');
+        }
+        if (replayModeBtn) replayModeBtn.textContent = '🔄 Replay';
+        if (replayPlayBtn) replayPlayBtn.textContent = '▶️';
+        
+        // Stop replay interval
+        if (replayInterval) {
+            clearInterval(replayInterval);
+            replayInterval = null;
+        }
+        
+        // Update UI
+        showNotification('Replay mode exited', 'info');
+        
+        // Redraw game
+        drawGame();
+    }
+    
+    function toggleReplay() {
+        if (!replayMode) return;
+        
+        const replayPlayBtn = document.getElementById('replayPlayBtn');
+        
+        if (replayPlaying) {
+            // Pause replay
+            replayPlaying = false;
+            if (replayInterval) {
+                clearInterval(replayInterval);
+                replayInterval = null;
+            }
+            if (replayPlayBtn) replayPlayBtn.textContent = '▶️';
+        } else {
+            // Start/restart replay
+            replayPlaying = true;
+            
+            if (replayIndex >= replayData.length - 1) {
+                // If at the end, restart from beginning
+                replayIndex = 0;
+                resetGameToInitialState();
+            }
+            
+            // Start replay interval
+            const speed = gameSettings.fastMode ? 100 : 300;
+            replayInterval = setInterval(() => {
+                if (replayIndex < replayData.length - 1) {
+                    replayIndex++;
+                    applyReplayFrame(replayData[replayIndex]);
+                    updateReplayProgress();
+                } else {
+                    // End of replay
+                    replayPlaying = false;
+                    if (replayInterval) {
+                        clearInterval(replayInterval);
+                        replayInterval = null;
+                    }
+                    if (replayPlayBtn) replayPlayBtn.textContent = '▶️';
+                    showNotification('Replay completed', 'info');
+                }
+            }, speed);
+            
+            if (replayPlayBtn) replayPlayBtn.textContent = '⏸️';
+        }
+    }
+    
+    function stopReplay() {
+        if (!replayMode) return;
+        
+        // Reset to beginning
+        replayIndex = 0;
+        replayPlaying = false;
+        
+        if (replayInterval) {
+            clearInterval(replayInterval);
+            replayInterval = null;
+        }
+        
+        const replayPlayBtn = document.getElementById('replayPlayBtn');
+        if (replayPlayBtn) replayPlayBtn.textContent = '▶️';
+        
+        resetGameToInitialState();
+        updateReplayProgress();
+        showNotification('Replay stopped', 'info');
+    }
+    
+    
+    function saveReplay() {
+        if (!replayMode || replayData.length === 0) {
+            showNotification('No replay data to save', 'warning');
+            return;
+        }
+        
+        try {
+            const replayJson = JSON.stringify(replayData);
+            const blob = new Blob([replayJson], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ludo-replay-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showNotification('Replay saved successfully', 'success');
+        } catch (error) {
+            console.error('Failed to save replay:', error);
+            showNotification('Failed to save replay', 'error');
+        }
+    }
+    
+    function recordGameAction(action) {
+        if (replayMode || gameOver || !gameInitialized) return;
+        
+        const frame = {
+            timestamp: Date.now(),
+            gameState: {
+                gameTokens: gameTokens.map(token => ({
+                    player: token.player,
+                    position: token.position,
+                    inHome: token.inHome,
+                    homePosition: token.homePosition,
+                    config: {
+                        name: token.config.name,
+                        color: token.config.color,
+                        colorIndex: token.config.colorIndex
+                    }
+                })),
+                currentPlayerIndex: currentPlayerIndex,
+                diceValue: diceValue,
+                canRoll: canRoll,
+                gameOver: gameOver
+            },
+            action: action
+        };
+        
+        replayData.push(frame);
+    }
+    
+    function resetGameToInitialState() {
+        // Reset tokens to initial state
+        gameTokens.forEach(token => {
+            token.position = -1;
+            token.inHome = false;
+            token.homePosition = -1;
+            token.shielded = false;
+            token.speedBoost = false;
+        });
+        
+        // Reset game state
+        currentPlayerIndex = 0;
+        diceValue = 0;
+        canRoll = true;
+        gameOver = false;
+        gamePaused = false;
+        consecutiveSixes = 0;
+        animatingToken = null;
+        
+        // Update UI
+        const player = gameTokens[currentPlayerIndex].config;
+        const currentPlayerElement = document.getElementById('currentPlayer');
+        const gameStatusElement = document.getElementById('gameStatus');
+        const diceElement = document.getElementById('dice');
+        
+        if (currentPlayerElement) {
+            currentPlayerElement.textContent = `${player.name}'s Turn`;
+            currentPlayerElement.style.background = `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+        }
+        
+        if (gameStatusElement) {
+            gameStatusElement.textContent = t('rollToStart');
+            gameStatusElement.className = 'game-status';
+        }
+        
+        if (diceElement) {
+            diceElement.textContent = '🎲';
+            diceElement.classList.remove('rolling');
+        }
+        
+        updateProgressBar();
+    }
+    
+    function applyReplayFrame(frame) {
+        // Apply game state
+        if (frame.gameState) {
+            // Update tokens
+            frame.gameState.gameTokens.forEach((tokenData, index) => {
+                if (index < gameTokens.length) {
+                    gameTokens[index].position = tokenData.position;
+                    gameTokens[index].inHome = tokenData.inHome;
+                    gameTokens[index].homePosition = tokenData.homePosition;
+                }
+            });
+            
+            // Update game state
+            currentPlayerIndex = frame.gameState.currentPlayerIndex;
+            diceValue = frame.gameState.diceValue;
+            canRoll = frame.gameState.canRoll;
+            gameOver = frame.gameState.gameOver;
+            
+            // Update UI
+            const player = gameTokens[currentPlayerIndex].config;
+            const currentPlayerElement = document.getElementById('currentPlayer');
+            const gameStatusElement = document.getElementById('gameStatus');
+            const diceElement = document.getElementById('dice');
+            
+            if (currentPlayerElement) {
+                currentPlayerElement.textContent = `${player.name}'s Turn`;
+                currentPlayerElement.style.background = `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+            }
+            
+            if (gameStatusElement) {
+                gameStatusElement.textContent = `${player.name}'s Turn`;
+                gameStatusElement.className = 'game-status';
+            }
+            
+            if (diceElement) {
+                diceElement.textContent = diceValue > 0 ? getDiceEmoji(diceValue) : '🎲';
+            }
+            
+            updateProgressBar();
+        }
+        
+        // Redraw game
+        drawGame();
+    }
+    
+    function updateReplayProgress() {
+        if (!replayMode) return;
+        
+        const replayProgress = document.getElementById('replayProgress');
+        if (replayProgress) {
+            const progress = (replayIndex / (replayData.length - 1)) * 100;
+            replayProgress.style.width = `${progress}%`;
+        }
+    }
+    
+    // ===== BACK BUTTON HANDLING =====
+    function setupBackButtonHandling() {
+        window.addEventListener('popstate', function(event) {
+            const settingsSheet = document.getElementById('settingsSheet');
+            const tutorialOverlay = document.getElementById('tutorialOverlay');
+            const trophyModal = document.getElementById('trophyModal');
+            const languageScreen = document.getElementById('languageScreen');
+            
+            if (settingsSheet && settingsSheet.classList.contains('show')) {
+                closeBottomSheet();
+                history.pushState(null, null, location.href);
+                event.preventDefault();
+            } else if (tutorialOverlay && tutorialOverlay.style.display === 'flex') {
+                skipTutorial();
+                history.pushState(null, null, location.href);
+                event.preventDefault();
+            } else if (trophyModal && trophyModal.style.display === 'flex') {
+                closeTrophyModal();
+                history.pushState(null, null, location.href);
+                event.preventDefault();
+            } else if (languageScreen && languageScreen.style.display === 'flex') {
+                continueToTutorial();
+                history.pushState(null, null, location.href);
+                event.preventDefault();
+            } else if (replayMode) {
+                exitReplayMode();
+                history.pushState(null, null, location.href);
+                event.preventDefault();
+            }
+        });
+        
+        history.pushState(null, null, location.href);
+    }
+    
+    // ===== HAPTIC FEEDBACK =====
+    function triggerHapticSafely(type = 'light') {
+        if (!gameSettings.hapticFeedback) return;
+        
+        try {
+            if (navigator.vibrate) {
+                switch(type) {
+                    case 'light':
+                        navigator.vibrate(10);
+                        break;
+                    case 'medium':
+                        navigator.vibrate(25);
+                        break;
+                    case 'heavy':
+                        navigator.vibrate([50, 30, 50]);
+                        break;
+                    case 'success':
+                        navigator.vibrate([100, 50, 100]);
+                        break;
+                    case 'error':
+                        navigator.vibrate([200, 100, 200, 100, 200]);
+                        break;
+                }
+            }
+        } catch (error) {
+            console.log('Haptic feedback failed:', error);
+        }
+    }
+    
+    // ===== NOTIFICATION SYSTEM =====
+    function showNotification(message, type = 'success') {
+        const notification = document.getElementById('notification');
+        if (!notification) return;
+        
+        notification.textContent = message;
+        notification.className = `notification ${type} show`;
+        
+        safeSetTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000, 'notificationTimeout');
+    }
+    
+    // ===== GAME CONTROL FUNCTIONS =====
+    function handleDiceClick() {
+        if (!canRoll || gameOver || gamePaused || animatingToken || !gameInitialized) return;
+        
+        triggerHapticSafely('medium');
+        rollDice();
+    }
+    
+    function rollDice() {
+        if (!canRoll || gameOver || gamePaused) return;
+        
+        const diceElement = document.getElementById('dice');
+        if (!diceElement) return;
+        
+        diceElement.classList.add('rolling');
+        canRoll = false;
+        audioManager.playSound('diceRoll');
+        
+        let rollCount = 0;
+        const rollDuration = gameSettings.fastMode ? 5 : 8;
+        
+        // Use safe timeout with ID
+        const rollIntervalId = `diceRollInterval_${Date.now()}`;
+        
+        const rollFunction = () => {
+            diceValue = Math.floor(Math.random() * 6) + 1;
+            diceElement.textContent = getDiceEmoji(diceValue);
+            rollCount++;
+            
+            if (rollCount >= rollDuration) {
+                safeClearTimeout(rollIntervalId);
+                diceElement.classList.remove('rolling');
+                handleDiceRoll();
+            } else {
+                // Schedule next roll
+                safeSetTimeout(rollFunction, 100, rollIntervalId);
+            }
+        };
+        
+        // Start the first roll
+        safeSetTimeout(rollFunction, 100, rollIntervalId);
+    }
+    
+    function getDiceEmoji(value) {
+        const diceEmojis = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        return diceEmojis[value] || '🎲';
+    }
+    
+    function handleDiceRoll() {
+        const token = gameTokens[currentPlayerIndex];
+        const player = token.config;
+        const statusElement = document.getElementById('gameStatus');
+        
+        if (consecutiveSixes === 0) {
+            turnStartPositions[currentPlayerIndex] = {
+                position: token.position,
+                inHome: token.inHome,
+                homePosition: token.homePosition
+            };
+        }
+        
+        // Apply speed boost if active
+        let actualDiceValue = diceValue;
+        if (token.speedBoost && diceValue > 1) {
+            actualDiceValue += 1;
+            token.speedBoost = false;
+            showNotification(`${player.name} moves an extra space!`, 'success');
+        }
+        
+        if (diceValue === 6) {
+            consecutiveSixes++;
+            if (consecutiveSixes === 3) {
+                const startPos = turnStartPositions[currentPlayerIndex];
+                token.position = startPos.position;
+                token.inHome = startPos.inHome;
+                token.homePosition = startPos.homePosition;
+                
+                if (statusElement) {
+                    statusElement.textContent = t('tripleSix', { name: player.name });
+                    statusElement.className = 'game-status danger';
+                }
+                
+                addMoveToHistory(player, 'Triple 6 - moves reverted!', '⚠️');
+                audioManager.playSound('capture');
+                triggerHapticSafely('error');
+                drawGame();
+                
+                safeSetTimeout(() => {
+                    nextTurn();
+                }, 2500, 'tripleSixTimeout');
+                return;
+            }
+        } else {
+            consecutiveSixes = 0;
+        }
+        
+        if (token.position === -1) {
+            if (diceValue === 6) {
+                const startPos = startingPositions[token.config.colorIndex];
+                animateTokenMovement(token, startPos, false, -1, () => {
+                    token.position = startPos;
+                    
+                    if (statusElement) {
+                        statusElement.textContent = t('entersBoard', { name: player.name });
+                        statusElement.className = 'game-status success';
+                    }
+                    
+                    addMoveToHistory(player, 'Entered the board', '🎯');
+                    audioManager.playSound('tokenMove');
+                    triggerHapticSafely('success');
+                    drawGame();
+                    
+                    recordGameAction({ type: 'tokenEnter', player: currentPlayerIndex, position: startPos });
+                    handlePostMoveActions(token, player);
+                });
+            } else {
+                if (statusElement) {
+                    statusElement.textContent = t('rollToStart');
+                    statusElement.className = 'game-status warning';
+                }
+                
+                safeSetTimeout(() => {
+                    nextTurn();
+                }, 1500, 'rollToStartTimeout');
+            }
+        } else {
+            if (canMoveToken(token, actualDiceValue)) {
+                const targetState = calculateTargetState(token, actualDiceValue);
+                
+                animateTokenMovement(token, targetState.position, targetState.inHome, targetState.homePosition, () => {
+                    token.position = targetState.position;
+                    token.inHome = targetState.inHome;
+                    token.homePosition = targetState.homePosition;
+                    
+                    if (statusElement) {
+                        statusElement.textContent = t('moved', { name: player.name, steps: actualDiceValue });
+                        statusElement.className = 'game-status';
+                    }
+                    
+                    addMoveToHistory(player, `Moved ${actualDiceValue} steps`, targetState.inHome ? '🏠' : '🎲');
+                    audioManager.playSound('tokenMove');
+                    triggerHapticSafely('light');
+                    
+                    recordGameAction({
+                        type: 'tokenMove',
+                        player: currentPlayerIndex,
+                        from: turnStartPositions[currentPlayerIndex].position,
+                        to: targetState.position,
+                        inHome: targetState.inHome,
+                        homePosition: targetState.homePosition
+                    });
+                    
+                    checkForCaptures(token);
+                    
+                    if (!token.inHome) {
+                        if (educationalPositions.includes(token.position)) {
+                            safeSetTimeout(() => {
+                                showEducationalMessage(token.position);
+                            }, 1000, 'educationalMessageTimeout');
+                            return;
+                        }
+                        
+                        if (safeSpots.includes(token.position)) {
+                            safeSetTimeout(() => {
+                                showSafeSpaceMessage(token.position);
+                            }, 1000, 'safeSpaceMessageTimeout');
+                            return;
+                        }
+                        
+                        if (wellPositions.includes(token.position)) {
+                            safeSetTimeout(() => {
+                                handleWellPosition(token);
+                            }, 1500, 'wellPositionTimeout');
+                            return;
+                        }
+                    }
+                    
+                    drawGame();
+                    handlePostMoveActions(token, player);
+                });
+            } else {
+                if (statusElement) {
+                    statusElement.textContent = t('cannotMove', { name: player.name });
+                    statusElement.className = 'game-status warning';
+                }
+                
+                safeSetTimeout(() => {
+                    nextTurn();
+                }, 1500, 'cannotMoveTimeout');
+            }
+        }
+    }
+    
+    // ===== GAME LOGIC FUNCTIONS =====
+    function checkForCaptures(token) {
+        if (!token.inHome) {
+            gameTokens.forEach((otherToken, index) => {
+                if (index !== currentPlayerIndex &&
+                    otherToken.position === token.position &&
+                    !otherToken.inHome &&
+                    !safeSpots.includes(token.position) &&
+                    !otherToken.shielded) {
+                    
+                    otherToken.position = -1;
+                    otherToken.inHome = false;
+                    otherToken.homePosition = -1;
+                    otherToken.shielded = false;
+                    
+                    addMoveToHistory(token.config, `Captured ${otherToken.config.name}!`, '💥');
+                    audioManager.playSound('capture');
+                    triggerHapticSafely('heavy');
+                    
+                    recordGameAction({
+                        type: 'tokenCapture',
+                        player: currentPlayerIndex,
+                        capturedPlayer: index
+                    });
+                    
+                    safeSetTimeout(() => {
+                        const statusElement = document.getElementById('gameStatus');
+                        if (statusElement) {
+                            statusElement.textContent = t('captured', { name: token.config.name, captured: otherToken.config.name });
+                        }
+                        showNotification(t('captured', { name: otherToken.config.name }), 'warning');
+                    }, 500, 'captureNotificationTimeout');
+                }
+            });
+        }
+    }
+    
+    function handlePostMoveActions(token, player) {
+        if (token.inHome && token.homePosition === 5) {
+            gameOver = true;
+            gameEndTime = Date.now();
+            
+            const statusElement = document.getElementById('gameStatus');
+            if (statusElement) {
+                statusElement.textContent = t('playerWins', { name: player.name });
+                statusElement.classList.add('winner');
+            }
+            
+            addMoveToHistory(player, 'WON THE GAME!', '🏆');
+            audioManager.playSound('win');
+            triggerHapticSafely('success');
+            updateWinStatistics(player);
+            showNotification(t('youWin'), 'success');
+            
+            recordGameAction({ type: 'gameEnd', winner: currentPlayerIndex });
+            
+            // Stop background music on game end
+            audioManager.stopBackgroundMusic();
+            return;
+        }
+        
+        if (diceValue !== 6) {
+            consecutiveSixes = 0;
+            safeSetTimeout(() => {
+                nextTurn();
+            }, gameSettings.fastMode ? 800 : 1500, 'postMoveTimeout');
+        } else {
+            canRoll = true;
+            const diceElement = document.getElementById('dice');
+            if (diceElement) {
+                diceElement.textContent = '🎲';
+            }
+            
+            const statusElement = document.getElementById('gameStatus');
+            if (statusElement) {
+                if (consecutiveSixes === 1) {
+                    statusElement.textContent = t('rolledSix', { name: player.name });
+                    statusElement.className = 'game-status success';
+                } else if (consecutiveSixes === 2) {
+                    statusElement.textContent = t('tripleSixWarning', { name: player.name });
+                    statusElement.className = 'game-status warning';
+                }
+                
+                if (player.isAI && !gameSettings.autoAI) {
+                    statusElement.textContent = t('clickToRoll', { name: player.name });
+                    statusElement.className = 'game-status';
+                }
+            }
+            
+            if (player.isAI && gameSettings.autoAI) {
+                safeSetTimeout(() => {
+                    if (canRoll && !gamePaused) {
+                        rollDice();
+                    }
+                }, gameSettings.fastMode ? 800 : 1500, 'aiRollTimeout');
+            }
+        }
+    }
+    
+    function nextTurn() {
+        if (gameOver) return;
+        
+        consecutiveSixes = 0;
+        currentPlayerIndex = (currentPlayerIndex + 1) % gameTokens.length;
+        const player = gameTokens[currentPlayerIndex].config;
+        
+        const currentPlayerElement = document.getElementById('currentPlayer');
+        if (currentPlayerElement) {
+            currentPlayerElement.textContent = `${player.name}'s Turn${player.isAI ? ' (AI)' : ''}`;
+            currentPlayerElement.style.background =
+                `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+        }
+        
+        canRoll = true;
+        const statusElement = document.getElementById('gameStatus');
+        const diceElement = document.getElementById('dice');
+        
+        if (player.isAI && gameSettings.autoAI) {
+            if (statusElement) {
+                statusElement.textContent = t('aiThinking', { name: player.name });
+            }
+            if (diceElement) {
+                diceElement.style.opacity = '0.7';
+            }
+            aiTurn();
+        } else {
+            if (statusElement) {
+                statusElement.textContent = player.isAI ?
+                    t('clickToRoll', { name: player.name }) : t('rollDice');
+                statusElement.className = 'game-status';
+            }
+            if (diceElement) {
+                diceElement.style.opacity = '1';
+            }
+        }
+        
+        diceValue = 0;
+        if (diceElement) {
+            diceElement.textContent = '🎲';
+        }
+        
+        drawGame();
+        recordGameAction({ type: 'turnChange', player: currentPlayerIndex });
+    }
+    
+    function aiTurn() {
+        if (gamePaused || gameOver) return;
+        
+        const token = gameTokens[currentPlayerIndex];
+        if (!token.config.isAI) return;
+        
+        const baseDelay = gameSettings.fastMode ? 500 : 1200;
+        const difficultyMultiplier = {
+            'easy': 0.8,
+            'medium': 1.0,
+            'hard': 1.5
+        };
+        const delay = baseDelay * difficultyMultiplier[token.config.difficulty];
+        
+        const statusElement = document.getElementById('gameStatus');
+        let dots = '';
+        
+        const thinkingIntervalId = `aiThinking_${Date.now()}`;
+        const thinkingFunction = () => {
+            dots = dots.length >= 3 ? '' : dots + '.';
+            if (statusElement) {
+                statusElement.textContent = `${token.config.name} is thinking${dots}`;
+            }
+        };
+        
+        const thinkingInterval = safeSetInterval(thinkingFunction, 200, thinkingIntervalId);
+        
+        safeSetTimeout(() => {
+            safeClearTimeout(thinkingIntervalId);
+            if (canRoll && !gamePaused) {
+                rollDice();
+            }
+        }, delay, 'aiTurnTimeout');
+    }
+    
+    function makeAIDecision(token) {
+        const difficulty = token.config.difficulty;
+        const baseRisk = {
+            'easy': 0.3,
+            'medium': 0.6,
+            'hard': 0.8
+        };
+        let riskLevel = Math.random();
+        let caution = baseRisk[difficulty];
+        
+        if (token.inHome || token.position > 45) {
+            caution += 0.2;
+        }
+        
+        const tokensOut = gameTokens.filter(t =>
+            t.config.colorIndex === token.config.colorIndex && t.position !== -1).length;
+        if (tokensOut === 1) {
+            caution += 0.15;
+        }
+        
+        if (difficulty === 'hard') {
+            const nearbyOpponents = gameTokens.filter(t =>
+                t.config.colorIndex !== token.config.colorIndex &&
+                Math.abs(t.position - token.position) < 6).length;
+            if (nearbyOpponents > 0) {
+                caution += 0.1;
+            }
+        }
+        
+        return riskLevel > caution;
+    }
+    
+    function calculateTargetState(token, steps) {
+        if (token.inHome) {
+            const newHomePos = Math.min(token.homePosition + steps, 5);
+            return {
+                position: token.position,
+                inHome: true,
+                homePosition: newHomePos,
+                isValid: true
+            };
+        }
+        
+        // FIXED HOME ENTRY LOGIC WITH CORRECT COLOR ORDER
+        // Home entry positions: Green=51, Yellow=12, Red=38, Blue=25
+        const homeEntryPositions = [51, 12, 38, 25]; // Matches corrected startingPositions [0,13,39,26]
+        const homeEntry = homeEntryPositions[token.config.colorIndex];
+        const currentPos = token.position;
+        
+        // Calculate steps needed to reach home entry - FULL CIRCUIT REQUIRED
+        let stepsToHome;
+        if (currentPos <= homeEntry) {
+            stepsToHome = homeEntry - currentPos;
+        } else {
+            stepsToHome = (52 - currentPos) + homeEntry;
+        }
+        
+        // Player must complete at least 51 steps total before entering home
+        const totalStepsFromStart = getTotalStepsFromStart(token);
+        const newTotalSteps = totalStepsFromStart + steps;
+        
+        // If we have enough steps to reach home entry AND completed at least 51 steps, enter home
+        if (steps > stepsToHome && newTotalSteps >= 51) {
+            const remainingSteps = steps - stepsToHome - 1; // -1 because we need one step to enter home
+            const finalHomePos = Math.min(remainingSteps, 5);
+            return {
+                position: homeEntry,
+                inHome: true,
+                homePosition: finalHomePos,
+                isValid: true
+            };
+        } else {
+            // Normal movement on the board
+            const newPosition = (currentPos + steps) % 52;
+            return {
+                position: newPosition,
+                inHome: false,
+                homePosition: -1,
+                isValid: true
+            };
+        }
+    }
+    
+    // Helper function to calculate total steps from start
+    function getTotalStepsFromStart(token) {
+        const startPos = startingPositions[token.config.colorIndex];
+        if (token.position === -1) return 0;
+        if (token.inHome) {
+            return 51 + token.homePosition; // 51 steps around board + home steps
+        }
+        if (token.position >= startPos) {
+            return token.position - startPos;
+        } else {
+            return (52 - startPos) + token.position;
+        }
+    }
+    
+    function canMoveToken(token, steps) {
+        if (token.inHome) {
+            return token.homePosition + steps <= 5;
+        }
+        return true;
+    }
+    
+    function animateTokenMovement(token, targetPosition, targetInHome, targetHomePosition, callback) {
+        try {
+            const path = calculateMovementPath(token, targetPosition, targetInHome, targetHomePosition);
+            
+            // Slower animation speed - increased from 80/150 to 200/300
+            const animationSpeed = gameSettings.fastMode ? 200 : 300;
+            animatingToken = token;
+            let step = 0;
+            
+            const animationFrame = () => {
+                try {
+                    if (step >= path.length || !animatingToken) {
+                        animatingToken = null;
+                        if (callback) callback();
+                        return;
+                    }
+                    
+                    // Clear only the dirty regions
+                    if (dirtyRenderer) {
+                        dirtyRenderer.render();
+                    } else {
+                        drawBoard();
+                        drawTokens();
+                    }
+                    
+                    const coord = path[step];
+                    drawTokenAt(coord, token.config.color, true, token.config.name.charAt(0));
+                    step++;
+                    
+                    // Continue animation
+                    requestAnimationFrame(animationFrame);
+                } catch (error) {
+                    console.error('Animation step failed:', error);
+                    animatingToken = null;
+                    if (callback) callback();
+                }
+            };
+            
+            // Start animation
+            requestAnimationFrame(animationFrame);
+        } catch (error) {
+            console.error('Animation failed:', error);
+            animatingToken = null;
+            if (callback) callback();
+        }
+    }
+    
+    function calculateMovementPath(token, targetPosition, targetInHome, targetHomePosition) {
+        const path = [];
+        
+        try {
+            if (token.position === -1) {
+                const zones = [
+                    { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+                    { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+                ];
+                const zone = zones[token.config.colorIndex];
+                path.push([zone.x + 3 * cell, zone.y + 3 * cell]);
+                path.push(pathCoordinates[targetPosition]);
+                return path;
+            }
+            
+            if (token.inHome && targetInHome) {
+                for (let i = token.homePosition + 1; i <= targetHomePosition; i++) {
+                    path.push(homePaths[token.config.colorIndex][i]);
+                }
+                return path;
+            }
+            
+            if (!token.inHome && targetInHome) {
+                const homeEntry = (startingPositions[token.config.colorIndex] + 51) % 52;
+                for (let i = token.position + 1; i <= homeEntry; i++) {
+                    path.push(pathCoordinates[i % 52]);
+                }
+                for (let i = 0; i <= targetHomePosition; i++) {
+                    path.push(homePaths[token.config.colorIndex][i]);
+                }
+                return path;
+            }
+            
+            if (!token.inHome && !targetInHome) {
+                for (let i = 1; i <= diceValue; i++) {
+                    const pos = (token.position + i) % 52;
+                    path.push(pathCoordinates[pos]);
+                }
+                return path;
+            }
+        } catch (error) {
+            console.error('Path calculation failed:', error);
+            if (targetPosition !== undefined && pathCoordinates[targetPosition]) {
+                path.push(pathCoordinates[targetPosition]);
+            }
+        }
+        
+        return path;
+    }
+    
+    // ===== WELL & MODAL SYSTEMS =====
+    function handleWellPosition(token) {
+        const player = token.config;
+        
+        if (player.isAI) {
+            const aiChoice = makeAIDecision(token);
+            const statusElement = document.getElementById('gameStatus');
+            
+            if (statusElement) {
+                if (aiChoice) {
+                    statusElement.textContent = t('wellSuccess', { name: player.name });
+                    statusElement.className = 'game-status success';
+                } else {
+                    statusElement.textContent = t('wellFailed', { name: player.name });
+                    statusElement.className = 'game-status danger';
+                }
+            }
+            
+            // Show prominent notification for AI decision
+            const decisionMessage = aiChoice ?
+                t('wellSuccess', { name: player.name }) :
+                t('wellFailed', { name: player.name });
+            showNotification(decisionMessage, aiChoice ? 'success' : 'error');
+            addMoveToHistory(player, `Well challenge - ${aiChoice ? 'SUCCESS' : 'FAILED'}!`, aiChoice ? '✨' : '💀');
+            
+            safeSetTimeout(() => {
+                handleWellChoice(token, aiChoice);
+            }, 2500, 'wellChoiceTimeout'); // Longer delay to show the message clearly
+        } else {
+            showWellQuestion(token);
+        }
+    }
+    
+    function showWellQuestion(token) {
+        const questionIndex = Math.floor(Math.random() * wellQuestions.length);
+        const question = wellQuestions[questionIndex];
+        const questionTextElement = document.getElementById('questionText');
+        const questionEmojiElement = document.getElementById('questionEmoji');
+        const questionImageElement = document.getElementById('questionImage');
+        
+        if (questionTextElement) questionTextElement.textContent = question.text;
+        if (questionEmojiElement) questionEmojiElement.textContent = question.emoji;
+        
+        // Enhanced image loading with better error handling
+        if (questionImageElement && question.image) {
+            console.log(`Attempting to load well image: ${question.image}`);
+            
+            // Reset image display
+            questionImageElement.style.backgroundImage = 'none';
+            if (questionEmojiElement) {
+                questionEmojiElement.style.display = 'block';
+                questionEmojiElement.textContent = question.emoji;
+            }
+            
+            const img = new Image();
+            img.onload = () => {
+                console.log(`Successfully loaded well image: ${question.image}`);
+                questionImageElement.style.backgroundImage = `url('${question.image}')`;
+                questionImageElement.style.backgroundSize = 'contain';
+                questionImageElement.style.backgroundRepeat = 'no-repeat';
+                questionImageElement.style.backgroundPosition = 'center';
+                if (questionEmojiElement) {
+                    questionEmojiElement.style.display = 'none';
+                }
+            };
+            
+            img.onerror = () => {
+                console.error(`Failed to load well image: ${question.image}`);
+                questionImageElement.style.backgroundImage = 'none';
+                if (questionEmojiElement) {
+                    questionEmojiElement.style.display = 'block';
+                    questionEmojiElement.textContent = question.emoji;
+                }
+            };
+            
+            // Set a timeout for image loading
+            safeSetTimeout(() => {
+                if (!img.complete || img.naturalHeight === 0) {
+                    console.log(`Image loading timeout for: ${question.image}`);
+                    img.onerror();
+                }
+            }, 3000, 'wellImageLoadTimeout');
+            
+            img.src = question.image;
+        } else {
+            // Fallback to emoji if no image
+            if (questionImageElement) {
+                questionImageElement.style.backgroundImage = 'none';
+            }
+            if (questionEmojiElement) {
+                questionEmojiElement.style.display = 'block';
+                questionEmojiElement.textContent = question.emoji;
+            }
+        }
+        
+        modalManager.showModal('questionModal', () => {
+            currentQuestionToken = token;
+            triggerHapticSafely('medium');
+        });
+    }
+    
+    function handleImageClick(event) {
+        if (!currentQuestionToken) return;
+        
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('light');
+        
+        const rect = event.target.getBoundingClientRect();
+        const clickX = event.clientX - rect.left;
+        const isLeftSide = clickX < rect.width / 2;
+        const token = currentQuestionToken;
+        
+        modalManager.hideModal('questionModal', () => {
+            currentQuestionToken = null;
+            
+            // CORRECTED: Right side = good choice, Left side = bad choice
+            handleWellChoice(token, !isLeftSide); // Reversed logic
+        });
+    }
+    
+    function handleWellChoice(token, isGoodChoice) {
+        const statusElement = document.getElementById('gameStatus');
+        
+        if (isGoodChoice) {
+            // CRITICAL FIX: Check if bonus step should enter home path
+            const homeEntryPositions = [51, 12, 38, 25]; // Green, Yellow, Red, Blue
+            const homeEntry = homeEntryPositions[token.config.colorIndex];
+            const totalStepsFromStart = getTotalStepsFromStart(token);
+            
+            // If at home entry position and completed 51+ steps, enter home instead of regular path
+            if (token.position === homeEntry && totalStepsFromStart >= 51) {
+                animateTokenMovement(token, homeEntry, true, 0, () => {
+                    token.position = homeEntry;
+                    token.inHome = true;
+                    token.homePosition = 0;
+                    
+                    if (statusElement) {
+                        statusElement.textContent = t('wellSuccessHome', { name: token.config.name });
+                        statusElement.className = 'game-status success';
+                    }
+                    
+                    addMoveToHistory(token.config, 'Well challenge - Success! Entered home!', '🏠');
+                    audioManager.playSound('tokenMove');
+                    triggerHapticSafely('success');
+                    drawGame();
+                    
+                    safeSetTimeout(() => {
+                        nextTurn();
+                    }, 2000, 'wellHomeSuccessTimeout');
+                });
+            } else {
+                // Normal bonus step forward on regular path
+                const newPos = (token.position + 1) % 52;
+                animateTokenMovement(token, newPos, false, -1, () => {
+                    token.position = newPos;
+                    
+                    if (statusElement) {
+                        statusElement.textContent = t('wellSuccessHuman', { name: token.config.name });
+                        statusElement.className = 'game-status success';
+                    }
+                    
+                    addMoveToHistory(token.config, 'Well challenge - Success!', '✨');
+                    audioManager.playSound('tokenMove');
+                    triggerHapticSafely('success');
+                    drawGame();
+                    
+                    safeSetTimeout(() => {
+                        nextTurn();
+                    }, 2000, 'wellSuccessTimeout');
+                });
+            }
+        } else {
+            animateTokenMovement(token, -1, false, -1, () => {
+                token.position = -1;
+                token.inHome = false;
+                token.homePosition = -1;
+                
+                if (statusElement) {
+                    statusElement.textContent = t('wellFailedHuman', { name: token.config.name });
+                    statusElement.className = 'game-status danger';
+                }
+                
+                addMoveToHistory(token.config, 'Well challenge - Failed!', '💀');
+                audioManager.playSound('capture');
+                triggerHapticSafely('error');
+                drawGame();
+                
+                safeSetTimeout(() => {
+                    nextTurn();
+                }, 2000, 'wellFailedTimeout');
+            });
+        }
+    }
+    
+    function showSafeSpaceMessage(position) {
+        const safeIndex = safeSpots.indexOf(position);
+        const message = safeSpaceMessages[safeIndex % safeSpaceMessages.length];
+        const safeSpaceTextElement = document.getElementById('safeSpaceText');
+        const safeSpaceImageElement = document.getElementById('safeSpaceImage');
+        const safeSpaceEmojiElement = document.getElementById('safeSpaceEmoji');
+        
+        if (safeSpaceTextElement) safeSpaceTextElement.textContent = message.text;
+        
+        // NOW ACTUALLY USE THE SAFE SPACE IMAGES!
+        const imageIndex = safeIndex % safeSpaceImages.length;
+        const imagePath = safeSpaceImages[imageIndex];
+        console.log(`Attempting to load safe space image: ${imagePath}`);
+        
+        if (safeSpaceImageElement && imagePath) {
+            // Reset image display
+            safeSpaceImageElement.style.backgroundImage = 'none';
+            if (safeSpaceEmojiElement) {
+                safeSpaceEmojiElement.style.display = 'block';
+                safeSpaceEmojiElement.textContent = '⭐';
+            }
+            
+            const img = new Image();
+            img.onload = () => {
+                console.log(`Successfully loaded safe space image: ${imagePath}`);
+                safeSpaceImageElement.style.backgroundImage = `url('${imagePath}')`;
+                safeSpaceImageElement.style.backgroundSize = 'contain';
+                safeSpaceImageElement.style.backgroundRepeat = 'no-repeat';
+                safeSpaceImageElement.style.backgroundPosition = 'center';
+                if (safeSpaceEmojiElement) {
+                    safeSpaceEmojiElement.style.display = 'none';
+                }
+            };
+            
+            img.onerror = () => {
+                console.error(`Failed to load safe space image: ${imagePath}`);
+                safeSpaceImageElement.style.backgroundImage = 'none';
+                if (safeSpaceEmojiElement) {
+                    safeSpaceEmojiElement.style.display = 'block';
+                    safeSpaceEmojiElement.textContent = '⭐';
+                }
+            };
+            
+            // Set timeout for image loading
+            safeSetTimeout(() => {
+                if (!img.complete || img.naturalHeight === 0) {
+                    console.log(`Safe space image loading timeout for: ${imagePath}`);
+                    img.onerror();
+                }
+            }, 3000, 'safeSpaceImageLoadTimeout');
+            
+            img.src = imagePath;
+        }
+        
+        modalManager.showModal('safeSpaceModal', () => {
+            currentSafeSpaceToken = gameTokens[currentPlayerIndex];
+            addMoveToHistory(gameTokens[currentPlayerIndex].config, 'Entered safe zone!', '🛡️');
+            showNotification('Safe zone reached!', 'success');
+            triggerHapticSafely('light');
+            
+            // Auto-close for AI players after 12 seconds (increased from 6 seconds)
+            if (gameTokens[currentPlayerIndex].config.isAI) {
+                safeSetTimeout(() => {
+                    if (currentSafeSpaceToken) {
+                        closeSafeSpaceModal();
+                    }
+                }, 12000, 'safeSpaceAutoCloseTimeout'); // Increased timeout for better readability
+            }
+        });
+    }
+    
+    function closeSafeSpaceModal() {
+        audioManager.playSound('buttonClick');
+        
+        modalManager.hideModal('safeSpaceModal', () => {
+            if (currentSafeSpaceToken) {
+                const token = currentSafeSpaceToken;
+                const player = token.config;
+                currentSafeSpaceToken = null;
+                
+                const statusElement = document.getElementById('gameStatus');
+                if (statusElement) {
+                    statusElement.textContent = t('safeZone', { name: player.name });
+                    statusElement.className = 'game-status success';
+                }
+                
+                drawGame();
+                
+                safeSetTimeout(() => {
+                    handlePostMoveActions(token, player);
+                }, 1500, 'safeSpaceCloseTimeout');
+            }
+        });
+    }
+    
+    function showEducationalMessage(position) {
+        const message = positionMessages[position];
+        if (!message) return;
+        
+        const educationalTextElement = document.getElementById('educationalText');
+        const educationalTimerElement = document.getElementById('educationalTimer');
+        
+        if (educationalTextElement) educationalTextElement.innerHTML = message;
+        
+        modalManager.showModal('educationalModal', () => {
+            currentEducationalToken = gameTokens[currentPlayerIndex];
+            addMoveToHistory(gameTokens[currentPlayerIndex].config, 'Learned about voting!', '📚');
+            showNotification('Election information learned!', 'info');
+            triggerHapticSafely('light');
+            
+            // Set up 45-second timeout with countdown
+            let timeLeft = 45;
+            const updateTimer = () => {
+                if (educationalTimerElement) {
+                    educationalTimerElement.textContent = t('autoClose', { seconds: timeLeft });
+                }
+            };
+            
+            updateTimer();
+            
+            const countdownIntervalId = `educationalCountdown_${Date.now()}`;
+            const countdownFunction = () => {
+                timeLeft--;
+                updateTimer();
+                if (timeLeft <= 0) {
+                    safeClearTimeout(countdownIntervalId);
+                    if (currentEducationalToken) {
+                        closeEducationalModal();
+                    }
+                }
+            };
+            
+            const countdownInterval = safeSetInterval(countdownFunction, 1000, countdownIntervalId);
+            
+            // Store timeout reference to clear it if user manually closes
+            educationalTimeout = {
+                interval: countdownInterval,
+                timeLeft: timeLeft
+            };
+            
+            // Auto-close for AI players after 12 seconds (increased from 6 seconds for better readability)
+            if (gameTokens[currentPlayerIndex].config.isAI) {
+                safeSetTimeout(() => {
+                    if (currentEducationalToken) {
+                        if (educationalTimeout) {
+                            clearInterval(educationalTimeout.interval);
+                            educationalTimeout = null;
+                        }
+                        closeEducationalModal();
+                    }
+                }, 12000, 'educationalAutoCloseTimeout'); // Increased timeout for better readability
+            }
+        });
+    }
+    
+    function closeEducationalModal() {
+        audioManager.playSound('buttonClick');
+        
+        // Clear timeout if exists
+        if (educationalTimeout) {
+            clearInterval(educationalTimeout.interval);
+            educationalTimeout = null;
+        }
+        
+        modalManager.hideModal('educationalModal', () => {
+            if (currentEducationalToken) {
+                const token = currentEducationalToken;
+                const player = token.config;
+                currentEducationalToken = null;
+                
+                const statusElement = document.getElementById('gameStatus');
+                if (statusElement) {
+                    statusElement.textContent = t('learnedVoting', { name: player.name });
+                    statusElement.className = 'game-status success';
+                }
+                
+                drawGame();
+                
+                safeSetTimeout(() => {
+                    handlePostMoveActions(token, player);
+                }, 1500, 'educationalCloseTimeout');
+            }
+        });
+    }
+    
+    // ===== GAME CONTROL FUNCTIONS =====
+    function pauseGame() {
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('light');
+        
+        gamePaused = !gamePaused;
+        const pauseBtn = document.getElementById('pauseBtn');
+        
+        if (gamePaused) {
+            if (pauseBtn) {
+                pauseBtn.innerHTML = '▶️ Resume';
+            }
+            showNotification(t('gamePaused'), 'warning');
+            audioManager.stopBackgroundMusic();
+        } else {
+            if (pauseBtn) {
+                pauseBtn.innerHTML = '⏸️ Pause';
+            }
+            showNotification(t('gameResumed'), 'success');
+            
+            if (gameSettings.backgroundMusic) {
+                audioManager.playBackgroundMusic();
+            }
+            
+            if (gameTokens[currentPlayerIndex] && gameTokens[currentPlayerIndex].config.isAI && gameSettings.autoAI) {
+                safeSetTimeout(() => aiTurn(), 1000, 'resumeAITurnTimeout');
+            }
+        }
+    }
+    
+    function saveGame() {
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('light');
+        
+        try {
+            const gameState = {
+                gameTokens: gameTokens,
+                currentPlayerIndex: currentPlayerIndex,
+                diceValue: diceValue,
+                consecutiveSixes: consecutiveSixes,
+                moveHistory: moveHistory,
+                gameSettings: gameSettings,
+                gameStartTime: gameStartTime,
+                selectedDifficulty: selectedDifficulty
+            };
+            
+            storage.setItem('ludoGameSave', JSON.stringify(gameState));
+            showNotification(t('gameSaved'), 'success');
+        } catch (error) {
+            console.log('Failed to save game:', error);
+            showNotification(t('saveFailed'), 'error');
+        }
+    }
+    
+    function quitGame() {
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('medium');
+        
+        if (confirm(t('quitConfirm'))) {
+            if (gameStartTime && !gameOver) {
+                try {
+                    const stats = loadGameStatsSafely();
+                    stats.totalGames += 1;
+                    saveGameStatsSafely(stats);
+                } catch (error) {
+                    console.log('Failed to update stats on quit:', error);
+                }
+            }
+            
+            audioManager.stopBackgroundMusic();
+            document.getElementById('gameContainer').style.display = 'none';
+            document.getElementById('setupScreen').style.display = 'flex';
+            showNotification(t('gameEnded'), 'info');
+            updateGameStatsDisplay(loadGameStatsSafely());
+        }
+    }
+    
+    function showStats() {
+        audioManager.playSound('buttonClick');
+        
+        const stats = loadGameStatsSafely();
+        let message = `${t('statsTitle')}:\n\n`;
+        message += `${t('gamesPlayed')}: ${stats.totalGames}\n`;
+        message += `${t('wins')}: ${stats.totalWins}\n`;
+        message += `${t('winRate')}: ${stats.totalGames > 0 ? Math.round((stats.totalWins / stats.totalGames) * 100) : 0}%\n`;
+        message += `${t('bestTime')}: ${stats.bestTime ? formatTime(stats.bestTime) : 'N/A'}\n`;
+        message += `${t('winStreak')}: ${stats.currentWinStreak}`;
+        
+        alert(message);
+    }
+    
+    function showSettings() {
+        audioManager.playSound('buttonClick');
+        
+        const settingsElements = {
+            settingsAutoAI: document.getElementById('settingsAutoAI'),
+            settingsSoundEffects: document.getElementById('settingsSoundEffects'),
+            settingsFastMode: document.getElementById('settingsFastMode'),
+            settingsHapticFeedback: document.getElementById('settingsHapticFeedback'),
+            settingsBackgroundMusic: document.getElementById('settingsBackgroundMusic'),
+            masterVolume: document.getElementById('masterVolume'),
+            volumeValue: document.getElementById('volumeValue')
+        };
+        
+        if (settingsElements.settingsAutoAI) settingsElements.settingsAutoAI.checked = gameSettings.autoAI;
+        if (settingsElements.settingsSoundEffects) settingsElements.settingsSoundEffects.checked = gameSettings.soundEffects;
+        if (settingsElements.settingsFastMode) settingsElements.settingsFastMode.checked = gameSettings.fastMode;
+        if (settingsElements.settingsHapticFeedback) settingsElements.settingsHapticFeedback.checked = gameSettings.hapticFeedback;
+        if (settingsElements.settingsBackgroundMusic) settingsElements.settingsBackgroundMusic.checked = gameSettings.backgroundMusic;
+        if (settingsElements.masterVolume) settingsElements.masterVolume.value = gameSettings.masterVolume * 100;
+        if (settingsElements.volumeValue) settingsElements.volumeValue.textContent = (gameSettings.masterVolume * 100) + '%';
+        
+        const settingsSheet = document.getElementById('settingsSheet');
+        if (settingsSheet) {
+            settingsSheet.classList.add('show');
+            history.pushState({settingsOpen: true}, null, location.href);
+        }
+    }
+    
+    function closeBottomSheet() {
+        audioManager.playSound('buttonClick');
+        
+        try {
+            const settingsElements = {
+                settingsAutoAI: document.getElementById('settingsAutoAI'),
+                settingsSoundEffects: document.getElementById('settingsSoundEffects'),
+                settingsFastMode: document.getElementById('settingsFastMode'),
+                settingsHapticFeedback: document.getElementById('settingsHapticFeedback'),
+                settingsBackgroundMusic: document.getElementById('settingsBackgroundMusic')
+            };
+            
+            if (settingsElements.settingsAutoAI) gameSettings.autoAI = settingsElements.settingsAutoAI.checked;
+            if (settingsElements.settingsSoundEffects) gameSettings.soundEffects = settingsElements.settingsSoundEffects.checked;
+            if (settingsElements.settingsFastMode) gameSettings.fastMode = settingsElements.settingsFastMode.checked;
+            if (settingsElements.settingsHapticFeedback) gameSettings.hapticFeedback = settingsElements.settingsHapticFeedback.checked;
+            if (settingsElements.settingsBackgroundMusic) gameSettings.backgroundMusic = settingsElements.settingsBackgroundMusic.checked;
+            
+            storage.setItem('ludoGameSettings', JSON.stringify(gameSettings));
+        } catch (error) {
+            console.log('Failed to save settings:', error);
+        }
+        
+        const settingsSheet = document.getElementById('settingsSheet');
+        if (settingsSheet) {
+            settingsSheet.classList.remove('show');
+        }
+        
+        if (window.history.state && window.history.state.settingsOpen) {
+            window.history.back();
+        }
+        
+        showNotification('Settings updated!', 'success');
+    }
+    
+    // ===== UI UPDATE FUNCTIONS =====
+    function updateProgressBar() {
+        const progressTrack = document.getElementById('progressTrack');
+        if (!progressTrack || !gameTokens.length) return;
+        
+        progressTrack.innerHTML = '';
+        gameTokens.forEach((token) => {
+            const player = token.config;
+            let progressText = '';
+            let progressClass = '';
+            
+            if (token.position === -1) {
+                progressText = 'HOME';
+                progressClass = 'home';
+            } else if (token.inHome) {
+                if (token.homePosition === 5) {
+                    progressText = 'WON!';
+                    progressClass = 'winner';
+                } else {
+                    progressText = `FINISH-${token.homePosition + 1}/6`;
+                    progressClass = 'finish';
+                }
+            } else {
+                const startPos = startingPositions[token.config.colorIndex];
+                let actualProgress = token.position - startPos;
+                if (actualProgress < 0) actualProgress += 52;
+                progressText = `${actualProgress}/51`;
+                progressClass = 'progress';
+            }
+            
+            const progressDiv = document.createElement('div');
+            progressDiv.className = `player-progress ${progressClass}`;
+            progressDiv.style.backgroundColor = player.color;
+            progressDiv.textContent = `${colorOptions[token.config.colorIndex].emoji} ${player.name.split(' ')[0]}: ${progressText}`;
+            progressTrack.appendChild(progressDiv);
+        });
+    }
+    
+    function updateMoveHistory() {
+        const historyElement = document.getElementById('moveHistory');
+        if (!historyElement) return;
+        
+        let historyHTML = `<div style="font-weight: bold; text-align: center; margin-bottom: 8px; color: white; font-size: 14px;">${t('recentMoves')}</div>`;
+        moveHistory.slice(-4).reverse().forEach(move => {
+            historyHTML += `
+                <div class="move-entry" style="color: white; font-size: 13px;">
+                    <strong>${move.player}:</strong> ${move.action} ${move.details}
+                </div>
+            `;
+        });
+        historyElement.innerHTML = historyHTML;
+    }
+    
+    function addMoveToHistory(player, action, details = '') {
+        const move = {
+            player: player.name,
+            action: action,
+            details: details,
+            timestamp: new Date().toLocaleTimeString()
+        };
+        moveHistory.push(move);
+        if (moveHistory.length > 8) {
+            moveHistory.shift();
+        }
+        updateMoveHistory();
+    }
+    
+    function updateWinStatistics(winner) {
+        try {
+            const stats = loadGameStatsSafely();
+            const gameDuration = Math.floor((gameEndTime - gameStartTime) / 1000);
+            
+            stats.totalGames += 1;
+            if (!winner.isAI) {
+                stats.totalWins += 1;
+                stats.currentWinStreak += 1;
+                stats.longestWinStreak = Math.max(stats.longestWinStreak, stats.currentWinStreak);
+                
+                if (!stats.bestTime || gameDuration < stats.bestTime) {
+                    stats.bestTime = gameDuration;
+                }
+            } else {
+                stats.currentWinStreak = 0;
+            }
+            
+            saveGameStatsSafely(stats);
+        } catch (error) {
+            console.log('Failed to update win statistics:', error);
+        }
+    }
+    
+    function loadGameStatsSafely() {
+        try {
+            const stats = JSON.parse(storage.getItem('ludoGameStats') || '{}');
+            const defaultStats = {
+                totalGames: 0,
+                totalWins: 0,
+                bestTime: null,
+                averageTime: 0,
+                longestWinStreak: 0,
+                currentWinStreak: 0
+            };
+            return { ...defaultStats, ...stats };
+        } catch (error) {
+            console.log('Failed to load stats:', error);
+            return {
+                totalGames: 0,
+                totalWins: 0,
+                bestTime: null,
+                averageTime: 0,
+                longestWinStreak: 0,
+                currentWinStreak: 0
+            };
+        }
+    }
+    
+    function saveGameStatsSafely(stats) {
+        try {
+            storage.setItem('ludoGameStats', JSON.stringify(stats));
+            updateGameStatsDisplay(stats);
+        } catch (error) {
+            console.log('Failed to save stats:', error);
+        }
+    }
+    
+    function updateGameStatsDisplay(stats) {
+        const elements = {
+            totalGames: document.getElementById('totalGames'),
+            totalWins: document.getElementById('totalWins'),
+            winPercentage: document.getElementById('winPercentage'),
+            bestTime: document.getElementById('bestTime')
+        };
+        
+        if (elements.totalGames) elements.totalGames.textContent = stats.totalGames;
+        if (elements.totalWins) elements.totalWins.textContent = stats.totalWins;
+        if (elements.winPercentage) {
+            const percentage = stats.totalGames > 0 ? Math.round((stats.totalWins / stats.totalGames) * 100) : 0;
+            elements.winPercentage.textContent = percentage + '%';
+        }
+        if (elements.bestTime) {
+            elements.bestTime.textContent = stats.bestTime ? formatTime(stats.bestTime) : '--';
+        }
+    }
+    
+    function formatTime(seconds) {
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+    
+    function shadeColor(color, percent) {
+        try {
+            const num = parseInt(color.replace("#","),16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+                (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+        } catch (error) {
+            return color;
+        }
+    }
+    
+    // ===== DRAWING FUNCTIONS =====
+    function drawBoard() {
+        safeDraw((ctx) => {
+            ctx.clearRect(0, 0, size, size);
+            
+            const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+            gradient.addColorStop(0, '#f8f9fa');
+            gradient.addColorStop(1, '#e9ecef');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Draw colored quadrants
+            ctx.fillStyle = '#4CAF50';
+            ctx.fillRect(0, 0, 6 * cell, 6 * cell);
+            ctx.strokeStyle = '#2E7D32';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, 0, 6 * cell, 6 * cell);
+            
+            ctx.fillStyle = '#FFEB3B';
+            ctx.fillRect(9 * cell, 0, 6 * cell, 6 * cell);
+            ctx.strokeStyle = '#F57F17';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(9 * cell, 0, 6 * cell, 6 * cell);
+            
+            ctx.fillStyle = '#F44336';
+            ctx.fillRect(0, 9 * cell, 6 * cell, 6 * cell);
+            ctx.strokeStyle = '#C62828';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, 9 * cell, 6 * cell, 6 * cell);
+            
+            ctx.fillStyle = '#2196F3';
+            ctx.fillRect(9 * cell, 9 * cell, 6 * cell, 6 * cell);
+            ctx.strokeStyle = '#1565C0';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(9 * cell, 9 * cell, 6 * cell, 6 * cell);
+            
+            // Gray central areas
+            ctx.fillStyle = '#e0e0e0';
+            ctx.fillRect(6 * cell, 0, 3 * cell, 6 * cell);
+            ctx.fillRect(0, 6 * cell, 6 * cell, 3 * cell);
+            ctx.fillRect(9 * cell, 6 * cell, 6 * cell, 3 * cell);
+            ctx.fillRect(6 * cell, 9 * cell, 3 * cell, 6 * cell);
+            
+            drawGridLines();
+            drawCenterArea();
+            drawHomePaths();
+            drawSpecialSpots();
+        });
+    }
+    
+    function drawGridLines() {
+        safeDraw((ctx) => {
+            ctx.strokeStyle = '#bbb';
+            ctx.lineWidth = 1;
+            
+            for (let i = 0; i < 16; i++) {
+                ctx.beginPath();
+                ctx.moveTo(i * cell, 0);
+                ctx.lineTo(i * cell, size);
+                ctx.stroke();
+                
+                ctx.beginPath();
+                ctx.moveTo(0, i * cell);
+                ctx.lineTo(size, i * cell);
+                ctx.stroke();
+            }
+        });
+    }
+    
+    function drawCenterArea() {
+        safeDraw((ctx) => {
+            ctx.fillStyle = '#f0f0f0';
+            ctx.fillRect(6 * cell, 6 * cell, 3 * cell, 3 * cell);
+            
+            drawTriangle('#4CAF50', [[6 * cell, 6 * cell], [9 * cell, 6 * cell], [7.5 * cell, 7.5 * cell]]);
+            drawTriangle('#FFEB3B', [[9 * cell, 6 * cell], [9 * cell, 9 * cell], [7.5 * cell, 7.5 * cell]]);
+            drawTriangle('#2196F3', [[9 * cell, 9 * cell], [6 * cell, 9 * cell], [7.5 * cell, 7.5 * cell]]);
+            drawTriangle('#F44336', [[6 * cell, 9 * cell], [6 * cell, 6 * cell], [7.5 * cell, 7.5 * cell]]);
+            
+            drawLogo(3 * cell, 3 * cell, cell * 0.6);
+            drawLogo(12 * cell, 3 * cell, cell * 0.6);
+            drawLogo(3 * cell, 12 * cell, cell * 0.6);
+            drawLogo(12 * cell, 12 * cell, cell * 0.6);
+        });
+    }
+    
+    function drawLogo(x, y, size) {
+        safeDraw((ctx) => {
+            ctx.save();
+            ctx.fillStyle = '#DAA520';
+            ctx.beginPath();
+            ctx.ellipse(x, y, size * 0.3, size * 0.25, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#8B4513';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(x - size * 0.08, y - size * 0.05, size * 0.06, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(x - size * 0.08, y - size * 0.05, size * 0.03, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#654321';
+            ctx.beginPath();
+            ctx.arc(x, y + size * 0.05, size * 0.03, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        });
+    }
+    
+    function drawHomePaths() {
+        safeDraw((ctx) => {
+            homePaths.forEach((path, playerIndex) => {
+                path.forEach((coord, index) => {
+                    if (index < path.length - 1) {
+                        const cellSize = cell * 0.8;
+                        ctx.fillStyle = homePathColors[playerIndex];
+                        ctx.fillRect(coord[0] - cellSize/2, coord[1] - cellSize/2, cellSize, cellSize);
+                        ctx.strokeStyle = 'white';
+                        ctx.lineWidth = 2;
+                        ctx.strokeRect(coord[0] - cellSize/2, coord[1] - cellSize/2, cellSize, cellSize);
+                    }
+                });
+            });
+        });
+    }
+    
+    function drawSpecialSpots() {
+        safeDraw((ctx) => {
+            safeSpots.forEach(spotIndex => {
+                const coord = pathCoordinates[spotIndex];
+                drawSafeSpot(coord[0], coord[1]);
+            });
+            
+            wellPositions.forEach(wellIndex => {
+                const coord = pathCoordinates[wellIndex];
+                drawWell(coord[0], coord[1]);
+            });
+            
+            educationalPositions.forEach(eduIndex => {
+                const coord = pathCoordinates[eduIndex];
+                drawEducationalCell(coord[0], coord[1]);
+            });
+        });
+    }
+    
+    function drawSafeSpot(x, y) {
+        safeDraw((ctx) => {
+            ctx.beginPath();
+            ctx.arc(x, y, cell * 0.3, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFD700';
+            ctx.fill();
+            ctx.strokeStyle = '#FF8C00';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            drawStar(x, y, 5, cell * 0.15, cell * 0.08, '#FF8C00', '#FF6347');
+        });
+    }
+    
+    function drawWell(x, y) {
+        safeDraw((ctx) => {
+            // Simple brown round well
+            ctx.beginPath();
+            ctx.arc(x, y, cell * 0.35, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#8B4513'; // Simple brown color
+            ctx.fill();
+            ctx.strokeStyle = '#654321'; // Darker brown border
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        });
+    }
+    
+    function drawEducationalCell(x, y) {
+        safeDraw((ctx) => {
+            const cellSize = cell * 0.8;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+            ctx.strokeStyle = '#4A90E2';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+            ctx.font = `bold ${cell * 0.2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#4A90E2';
+            ctx.fillText('📚', x, y);
+        });
+    }
+    
+    function drawStar(cx, cy, spikes, outerRadius, innerRadius, fill, stroke) {
+        safeDraw((ctx) => {
+            let rot = Math.PI / 2 * 3;
+            const step = Math.PI / spikes;
+            
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            
+            for (let i = 0; i < spikes; i++) {
+                const x1 = cx + Math.cos(rot) * outerRadius;
+                const y1 = cy + Math.sin(rot) * outerRadius;
+                ctx.lineTo(x1, y1);
+                rot += step;
+                
+                const x2 = cx + Math.cos(rot) * innerRadius;
+                const y2 = cy + Math.sin(rot) * innerRadius;
+                ctx.lineTo(x2, y2);
+                rot += step;
+            }
+            
+            ctx.lineTo(cx, cy - outerRadius);
+            ctx.closePath();
+            
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+    }
+    
+    function drawTriangle(color, points) {
+        safeDraw((ctx) => {
+            ctx.beginPath();
+            ctx.moveTo(...points[0]);
+            ctx.lineTo(...points[1]);
+            ctx.lineTo(...points[2]);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+        });
+    }
+    
+    function drawTokens() {
+        safeDraw((ctx) => {
+            gameTokens.forEach((token, index) => {
+                const player = token.config;
+                const zones = [
+                    { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+                    { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+                ];
+                
+                if (token.position === -1) {
+                    const zone = zones[token.config.colorIndex];
+                    const x = zone.x + 3 * cell;
+                    const y = zone.y + 3 * cell;
+                    drawToken(x, y, player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+                } else if (!token.inHome) {
+                    const coord = pathCoordinates[token.position];
+                    drawToken(coord[0], coord[1], player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+                } else {
+                    const coord = homePaths[token.config.colorIndex][token.homePosition];
+                    drawToken(coord[0], coord[1], player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+                }
+                
+                drawFanTokens(token.config.colorIndex, index === currentPlayerIndex);
+            });
+        });
+    }
+    
+    function drawToken(x, y, color, isActive, initial, tokenIndex) {
+        safeDraw((ctx) => {
+            ctx.save();
+            
+            if (isActive) {
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 20;
+                ctx.shadowOffsetX = 0;
+                ctx.shadowOffsetY = 0;
+                
+                const pulse = Math.sin(Date.now() * 0.005) * 0.1 + 1;
+                ctx.scale(pulse, pulse);
+                x /= pulse;
+                y /= pulse;
+            }
+            
+            const radius = cell * 0.35;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = isActive ? '#000' : '#333';
+            ctx.lineWidth = isActive ? 4 : 3;
+            ctx.stroke();
+            
+            // Draw shield if active
+            if (gameTokens[tokenIndex] && gameTokens[tokenIndex].shielded) {
+                ctx.beginPath();
+                ctx.arc(x, y, radius + 5, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = '#2196F3';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            }
+            
+            ctx.beginPath();
+            ctx.arc(x - cell * 0.08, y - cell * 0.08, cell * 0.12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fill();
+            
+            ctx.fillStyle = '#333';
+            ctx.font = `bold ${cell * 0.2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(initial, x, y);
+            
+            ctx.restore();
+        });
+    }
+    
+    function drawTokenAt(coord, color, isActive, initial) {
+        safeDraw((ctx) => {
+            if (!coord) return;
+            
+            ctx.save();
+            
+            if (isActive) {
+                ctx.shadowColor = color;
+                ctx.shadowBlur = 15;
+                const bounce = Math.sin(Date.now() * 0.01) * 3;
+                coord[1] -= bounce;
+            }
+            
+            const radius = cell * 0.35;
+            ctx.beginPath();
+            ctx.arc(coord[0], coord[1], radius, 0, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.arc(coord[0] - cell * 0.08, coord[1] - cell * 0.08, cell * 0.12, 0, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.fill();
+            
+            ctx.fillStyle = '#333';
+            ctx.font = `bold ${cell * 0.2}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(initial, coord[0], coord[1]);
+            
+            ctx.restore();
+        });
+    }
+    
+    function drawFanTokens(colorIndex, isActive) {
+        safeDraw((ctx) => {
+            const zones = [
+                { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+                { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+            ];
+            const zone = zones[colorIndex];
+            const color = colorOptions[colorIndex].color;
+            
+            const fanPositions = [
+                [zone.x + 1.5 * cell, zone.y + 1.5 * cell],
+                [zone.x + 4.5 * cell, zone.y + 1.5 * cell],
+                [zone.x + 1.5 * cell, zone.y + 4.5 * cell]
+            ];
+            
+            fanPositions.forEach((pos, index) => {
+                ctx.save();
+                
+                if (isActive) {
+                    const time = Date.now() * 0.005;
+                    const bounce = Math.sin(time + index * 1.5) * 3;
+                    pos[1] += bounce;
+                }
+                
+                ctx.beginPath();
+                ctx.arc(pos[0], pos[1], cell * 0.12, 0, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+                
+                if (isActive) {
+                    const cheerTexts = ['GO!', 'WIN!', 'YES!'];
+                    ctx.font = `bold ${cell * 0.08}px Arial`;
+                    ctx.fillStyle = '#333';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(cheerTexts[index], pos[0], pos[1] - cell * 0.25);
+                }
+                
+                ctx.restore();
+            });
+        });
+    }
+    
+    // ===== START GAME =====
+    function startGame() {
+        if (!gameInitialized) {
+            showNotification(t('gameStillLoading'), 'warning');
+            return;
+        }
+        
+        const playerName = document.getElementById('playerName').value.trim();
+        if (!playerName) {
+            showNotification(t('playerNameRequired'), 'error');
+            triggerHapticSafely('error');
+            return;
+        }
+        
+        if (selectedColor === -1) {
+            showNotification(t('colorRequired'), 'error');
+            triggerHapticSafely('error');
+            return;
+        }
+        
+        audioManager.playSound('buttonClick');
+        triggerHapticSafely('success');
+        
+        try {
+            gameSettings.autoAI = document.getElementById('autoAI')?.checked || false;
+            gameSettings.soundEffects = document.getElementById('soundEffects')?.checked || true;
+            gameSettings.fastMode = document.getElementById('fastMode')?.checked || false;
+            gameSettings.hapticFeedback = document.getElementById('hapticFeedback')?.checked || true;
+            gameSettings.backgroundMusic = document.getElementById('settingsBackgroundMusic')?.checked !== false;
+            
+            storage.setItem('ludoGameSettings', JSON.stringify(gameSettings));
+        } catch (error) {
+            console.log('Failed to save settings:', error);
+        }
+        
+        const fixedCycleOrder = [1, 3, 2, 0];
+        const humanPositionInCycle = fixedCycleOrder.indexOf(selectedColor);
+        const playerOrder = [
+            selectedColor,
+            ...fixedCycleOrder.slice(humanPositionInCycle + 1),
+            ...fixedCycleOrder.slice(0, humanPositionInCycle)
+        ].filter((colorIndex, index, self) => self.indexOf(colorIndex) === index);
+        
+        const players = [];
+        playerOrder.forEach(colorIndex => {
+            if (colorIndex === selectedColor) {
+                players.push({
+                    name: playerName,
+                    isAI: false,
+                    colorIndex: colorIndex,
+                    color: colorOptions[colorIndex].color,
+                    colorName: colorOptions[colorIndex].name,
+                    difficulty: 'human'
+                });
+            } else {
+                const aiName = aiNames[colorIndex][Math.floor(Math.random() * aiNames[colorIndex].length)];
+                players.push({
+                    name: aiName,
+                    isAI: true,
+                    colorIndex: colorIndex,
+                    color: colorOptions[colorIndex].color,
+                    colorName: colorOptions[colorIndex].name,
+                    difficulty: selectedDifficulty
+                });
+            }
+        });
+        
+        gameTokens = players.map((player, index) => ({
+            player: index,
+            position: -1,
+            inHome: false,
+            homePosition: -1,
+            config: player,
+            shielded: false,
+            speedBoost: false
+        }));
+        
+        currentPlayerIndex = 0;
+        gameOver = false;
+        gamePaused = false;
+        consecutiveSixes = 0;
+        canRoll = true;
+        diceValue = 0;
+        animatingToken = null;
+        moveHistory = [];
+        gameStartTime = Date.now();
+        gameEndTime = null;
+        replayData = []; // Reset replay data
+        
+        // Record initial state
+        recordGameAction({ type: 'gameStart', players: players.map(p => ({ name: p.name, color: p.color })) });
+        
+        document.getElementById('setupScreen').style.display = 'none';
+        document.getElementById('gameContainer').style.display = 'flex';
+        initGameDisplay();
+        showNotification(t('gameStarted'), 'success');
+        
+        // Start background music if enabled
+        if (gameSettings.backgroundMusic) {
+            audioManager.playBackgroundMusic();
+        }
+    }
+    
+    function initGameDisplay() {
+        try {
+            if (!ctx) {
+                if (!initializeCanvas()) {
+                    throw new Error('Canvas context not available');
+                }
+            }
+            
+            const player = gameTokens[currentPlayerIndex].config;
+            const currentPlayerElement = document.getElementById('currentPlayer');
+            const gameStatusElement = document.getElementById('gameStatus');
+            
+            if (currentPlayerElement) {
+                currentPlayerElement.textContent = `${player.name}'s Turn`;
+                currentPlayerElement.style.background =
+                    `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+            }
+            
+            if (gameStatusElement) {
+                gameStatusElement.textContent = t('rollToStart');
+            }
+            
+            drawGame();
+        } catch (error) {
+            console.error('Failed to initialize game display:', error);
+            showNotification('Display initialization failed', 'error');
+        }
+    }
+    
+    function drawGame() {
+        if (!gameInitialized || !ctx) return;
+        
+        try {
+            requestAnimationFrame(() => {
+                if (dirtyRenderer) {
+                    dirtyRenderer.render();
+                } else {
+                    drawBoard();
+                    drawTokens();
+                }
+                updateProgressBar();
+            });
+        } catch (error) {
+            console.error('Game drawing failed:', error);
+        }
+    }
+    
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', async function() {
+        console.log('DOM loaded, initializing game...');
+        
+        // Initialize the game first
+        if (!await initializeGame()) {
+            console.error('Game failed to initialize:', initializationError);
+            showErrorMessage('Game failed to initialize. Please refresh the page.');
+            return;
+        }
+        
+        console.log('Game initialized successfully');
+    });
+    
+    // Auto-save game state periodically
+    safeSetInterval(() => {
+        try {
+            if (gameTokens.length > 0 && !gameOver && gameInitialized) {
+                saveGame();
+            }
+        } catch (error) {
+            console.log('Auto-save failed:', error);
+        }
+    }, 60000, 'autoSaveInterval');
+    
+    // Global error handlers
+    window.addEventListener('error', (e) => {
+        console.error('Game error:', e.error);
+        if (!gameInitialized) {
+            showErrorMessage('Game failed to load. Please refresh the page.');
+        }
+    });
+    
+    window.addEventListener('unhandledrejection', (e) => {
+        console.warn('Unhandled promise rejection:', e.reason);
+        e.preventDefault();
+    });
+    
+    // Dirty Rectangle Renderer
+    class DirtyRectangleRenderer {
+        constructor(canvas, ctx) {
+            this.canvas = canvas;
+            this.ctx = ctx;
+            this.dirtyRegions = new Set();
+            this.lastFrameTokens = new Map();
+        }
+        
+        markDirty(x, y, width, height) {
+            const key = `${x},${y},${width},${height}`;
+            this.dirtyRegions.add(key);
+        }
+        
+        markTokenDirty(token) {
+            const coord = this.getTokenCoordinate(token);
+            if (coord) {
+                this.markDirty(coord[0] - 20, coord[1] - 20, 40, 40);
+            }
+        }
+        
+        getTokenCoordinate(token) {
+            if (token.position === -1) {
+                const zones = [
+                    { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+                    { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+                ];
+                const zone = zones[token.config.colorIndex];
+                return [zone.x + 3 * cell, zone.y + 3 * cell];
+            } else if (!token.inHome) {
+                return pathCoordinates[token.position];
+            } else {
+                return homePaths[token.config.colorIndex][token.homePosition];
+            }
+        }
+        
+        render() {
+            // Clear the entire canvas first
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+            
+            // Always redraw the entire board for simplicity
+            drawBoard();
+            
+            // Check for token changes
+            const currentTokens = new Map();
+            gameTokens.forEach((token, index) => {
+                const key = `${token.position}-${token.inHome}-${token.homePosition}-${token.config.colorIndex}`;
+                currentTokens.set(key, token);
+                
+                if (!this.lastFrameTokens.has(key)) {
+                    // New or moved token
+                    this.markTokenDirty(token);
+                }
+            });
+            
+            // Check for removed tokens
+            this.lastFrameTokens.forEach((token, key) => {
+                if (!currentTokens.has(key)) {
+                    this.markTokenDirty(token);
+                }
+            });
+            
+            // Update last frame tokens
+            this.lastFrameTokens = currentTokens;
+            
+            // Draw tokens
+            drawTokens();
+            
+            // Clear dirty regions
+            this.dirtyRegions.clear();
+        }
+    }
+</script>
+</body>
+</html>

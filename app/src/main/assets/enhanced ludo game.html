@@ -1,0 +1,4032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Enhanced Ludo Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#667eea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ludo Game">
+  <meta name="mobile-web-app-capable" content="yes">
+  
+  <style>
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --success-color: #4CAF50;
+      --warning-color: #FF9800;
+      --error-color: #F44336;
+      --info-color: #2196F3;
+      --safe-zone: #FFD700;
+      --well-color: #8B4513;
+      --educational-color: #4A90E2;
+      --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+      --glass: rgba(255, 255, 255, 0.25);
+      --border-radius: 16px;
+      --animation-speed: 0.3s;
+    }
+    
+    html {
+      font-size: 16px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    
+    *:focus {
+      outline: 3px solid #FFD700;
+      outline-offset: 2px;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-text-size-adjust: 100%;
+      -moz-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    
+    .splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .splash-logo {
+      width: 120px;
+      height: 120px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      margin-bottom: 30px;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: var(--shadow);
+    }
+    
+    .splash-text {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .splash-loading {
+      width: 200px;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    
+    .splash-progress {
+      height: 100%;
+      background: white;
+      border-radius: 2px;
+      animation: loading 2s ease-in-out;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    @keyframes loading {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    
+    .setup-screen, .game-container {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      width: 100%;
+      max-width: 100%;
+      max-height: 100vh;
+      max-height: 100dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    .setup-screen {
+      display: none;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    
+    .logo-container {
+      width: 80px;
+      height: 80px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    
+    .setup-screen h1 {
+      color: #1a237e;
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: 800;
+      text-shadow: none;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+      width: 100%;
+      text-align: left;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      font-size: 16px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 18px 20px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      font-size: 18px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      backdrop-filter: blur(8px);
+      transition: all var(--animation-speed) ease;
+      min-height: 56px;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: white;
+      background: rgba(255,255,255,0.2);
+      transform: scale(1.02);
+    }
+    
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.6);
+      font-size: 16px;
+    }
+    
+    .settings-group {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      width: 100%;
+    }
+    
+    .settings-group h3 {
+      margin-bottom: 16px;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    
+    .checkbox-group {
+      display: grid;
+      gap: 14px;
+    }
+    
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      transition: all var(--animation-speed) ease;
+      min-height: 56px;
+      cursor: pointer;
+    }
+    
+    .checkbox-item:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    
+    .checkbox-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      accent-color: white;
+      cursor: pointer;
+    }
+    
+    .checkbox-item label {
+      color: white;
+      font-size: 16px;
+      margin: 0;
+      flex: 1;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    
+    .color-picker {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    
+    .color-option {
+      padding: 24px 20px;
+      border: 3px solid transparent;
+      border-radius: 20px;
+      cursor: pointer;
+      text-align: center;
+      font-weight: bold;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+      transition: all var(--animation-speed) ease;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      position: relative;
+    }
+    
+    .color-option:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow);
+    }
+    
+    .color-option.selected {
+      border-color: white;
+      transform: scale(1.1);
+      box-shadow: 0 0 30px rgba(255,255,255,0.5);
+    }
+    
+    .start-btn {
+      background: linear-gradient(45deg, var(--success-color), #45a049);
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      font-size: 20px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all var(--animation-speed) ease;
+      margin-top: 30px;
+      width: 100%;
+      max-width: 350px;
+      min-height: 64px;
+      box-shadow: var(--shadow);
+    }
+    
+    .start-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    }
+    
+    .start-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    button:focus, .control-btn:focus, .start-btn:focus {
+      box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.5);
+    }
+    
+    .game-container {
+      display: none;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      padding: 8px;
+      gap: 8px;
+    }
+    
+    .game-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+      order: 1;
+    }
+    
+    .progress-bar, .status-bar {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 8px 10px;
+      min-height: 45px;
+      border: 2px solid rgba(0,0,0,0.1);
+    }
+    
+    .progress-track {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: stretch;
+    }
+    
+    .player-progress {
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      color: white;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+      white-space: nowrap;
+      text-align: center;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .status-bar {
+      font-size: 13px;
+      color: #1a237e;
+      font-weight: 600;
+      overflow-y: auto;
+      max-height: 120px;
+      line-height: 1.4;
+    }
+    
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex-shrink: 0;
+      order: 2;
+    }
+    
+    .control-btn {
+      padding: 10px 14px;
+      background: rgba(26, 35, 126, 0.9);
+      color: white;
+      border: 2px solid #1a237e;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all var(--animation-speed) ease;
+      backdrop-filter: blur(8px);
+      min-height: 38px;
+      min-width: 65px;
+      text-shadow: none;
+    }
+    
+    .control-btn:hover {
+      background: rgba(26, 35, 126, 1);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    
+    .control-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .game-board-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+      order: 3;
+      margin: 8px 0;
+      overflow: hidden;
+      touch-action: none;
+    }
+    
+    .zoom-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 10;
+    }
+    
+    .zoom-btn {
+      width: 40px;
+      height: 40px;
+      background: rgba(26, 35, 126, 0.9);
+      color: white;
+      border: 2px solid #1a237e;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    
+    .zoom-btn:hover {
+      background: rgba(26, 35, 126, 1);
+      transform: scale(1.1);
+    }
+    
+    .zoom-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .zoom-indicator {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(26, 35, 126, 0.9);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    .canvas-container {
+      position: relative;
+      transition: transform 0.3s ease;
+      transform-origin: center center;
+      cursor: grab;
+    }
+    
+    .canvas-container.dragging {
+      cursor: grabbing;
+    }
+    
+    canvas {
+      width: min(85vmin, 420px);
+      height: min(85vmin, 420px);
+      background: #fff;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 16px;
+      touch-action: none;
+      box-shadow: var(--shadow);
+      transition: none;
+      display: block;
+    }
+    
+    .game-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      flex-shrink: 0;
+      order: 4;
+      margin-top: 8px;
+    }
+    
+    .current-player {
+      font-size: 18px;
+      font-weight: 800;
+      padding: 12px 20px;
+      border-radius: 20px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+      transition: all var(--animation-speed) ease;
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 90%;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+    
+    .dice-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    
+    .dice {
+      width: 85px;
+      height: 85px;
+      background: white;
+      border: 5px solid #1a237e;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+      min-height: 85px;
+    }
+    
+    .dice:hover:not(:disabled) {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+    }
+    
+    .dice:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+    
+    .dice:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .dice.rolling {
+      animation: rollDice 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    
+    @keyframes rollDice {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(90deg) scale(1.3); }
+      50% { transform: rotate(180deg) scale(1) translateY(-20px); }
+      75% { transform: rotate(270deg) scale(1.3); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    
+    .game-status {
+      font-size: 16px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border: 2px solid #1a237e;
+      text-align: center;
+      transition: all var(--animation-speed) ease;
+      max-width: 90%;
+      color: #1a237e;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .game-status.warning {
+      background: rgba(255, 193, 7, 0.95);
+      border-color: #e65100;
+      color: #e65100;
+    }
+    
+    .game-status.danger {
+      background: rgba(255, 235, 238, 0.95);
+      border-color: #c62828;
+      color: #c62828;
+    }
+    
+    .game-status.success {
+      background: rgba(232, 245, 233, 0.95);
+      border-color: #2e7d32;
+      color: #2e7d32;
+    }
+    
+    .winner {
+      background: linear-gradient(45deg, #FFD700, #FFA500) !important;
+      color: #333 !important;
+      font-weight: bold;
+      animation: celebration 1s ease-in-out infinite alternate;
+      box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+    }
+    
+    @keyframes celebration {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+    
+    .question-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    
+    .question-content {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 90%;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow);
+    }
+    
+    @keyframes modalSlideIn {
+      from { 
+        transform: scale(0.7) translateY(-50px);
+        opacity: 0;
+      }
+      to { 
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    .question-content h3 {
+      color: white;
+      margin-bottom: 24px;
+      font-size: 22px;
+    }
+    
+    .question-image, .safe-space-image {
+      width: 100%;
+      height: 220px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 70px;
+      color: white;
+      margin-bottom: 24px;
+      cursor: pointer;
+      position: relative;
+      transition: all var(--animation-speed) ease;
+      overflow: hidden;
+    }
+    
+    .question-image {
+      background: linear-gradient(90deg, var(--success-color) 0%, var(--success-color) 48%, transparent 48%, transparent 52%, var(--error-color) 52%, var(--error-color) 100%);
+    }
+    
+    .safe-space-image {
+      background: linear-gradient(135deg, var(--info-color), var(--educational-color));
+    }
+    
+    .question-image:hover, .safe-space-image:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow);
+    }
+    
+    .question-image::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255,255,255,0.5);
+    }
+    
+    .question-text {
+      font-size: 18px;
+      margin-bottom: 24px;
+      color: white;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    
+    .choice-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      font-weight: 500;
+    }
+    
+    .move-history {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      padding: 8px;
+      max-height: 60px;
+      overflow-y: auto;
+      font-size: 10px;
+      color: white;
+      width: 100%;
+      order: 5;
+    }
+    
+    .move-entry {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      line-height: 1.4;
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      top: calc(20px + env(safe-area-inset-top));
+      right: 20px;
+      right: calc(20px + env(safe-area-inset-right));
+      padding: 16px 24px;
+      background: var(--success-color);
+      color: white;
+      border-radius: 16px;
+      transform: translateX(400px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 2000;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      max-width: 320px;
+      word-wrap: break-word;
+      font-size: 16px;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.error {
+      background: var(--error-color);
+    }
+    
+    .notification.warning {
+      background: var(--warning-color);
+    }
+    
+    .notification.info {
+      background: var(--info-color);
+    }
+    
+    .bottom-sheet {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 24px;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 1500;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-bottom: none;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    .bottom-sheet.show {
+      transform: translateY(0);
+    }
+    
+    .bottom-sheet-handle {
+      width: 48px;
+      height: 4px;
+      background: rgba(255,255,255,0.4);
+      border-radius: 2px;
+      margin: 0 auto 24px auto;
+    }
+    
+    .difficulty-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    
+    .difficulty-option {
+      padding: 16px 12px;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      color: white;
+      cursor: pointer;
+      transition: all var(--animation-speed) ease;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .difficulty-option.selected {
+      border-color: white;
+      background: rgba(255,255,255,0.2);
+    }
+    
+    .difficulty-option:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    
+    .stats-container {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      color: white;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+    }
+    
+    .stat-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--safe-zone);
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+    
+    .safe-space-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    
+    .safe-space-content {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 90%;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+      animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow);
+    }
+    
+    /* Error display */
+    .error-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--error-color);
+      color: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      z-index: 10000;
+      text-align: center;
+      max-width: 90%;
+    }
+    
+    /* Loading indicator */
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      html {
+        font-size: 14px;
+      }
+      
+      .game-container {
+        padding: 6px;
+        gap: 6px;
+      }
+      
+      .game-header {
+        gap: 4px;
+      }
+      
+      .progress-bar, .status-bar {
+        padding: 4px 6px;
+        min-height: 36px;
+      }
+      
+      .player-progress {
+        font-size: 8px;
+        padding: 2px 4px;
+      }
+      
+      .status-bar {
+        font-size: 9px;
+        max-height: 60px;
+      }
+      
+      .controls {
+        gap: 4px;
+      }
+      
+      .control-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+        min-height: 32px;
+        min-width: 50px;
+      }
+      
+      canvas {
+        width: min(80vmin, 380px);
+        height: min(80vmin, 380px);
+        border-width: 3px;
+      }
+      
+      .current-player {
+        font-size: 14px;
+        padding: 8px 14px;
+        min-height: 36px;
+      }
+      
+      .dice {
+        width: 65px;
+        height: 65px;
+        font-size: 2.6rem;
+        min-height: 65px;
+      }
+      
+      .game-status {
+        font-size: 13px;
+        padding: 8px 14px;
+        min-height: 36px;
+      }
+      
+      .move-history {
+        max-height: 50px;
+        padding: 6px;
+        font-size: 9px;
+      }
+      
+      .setup-screen {
+        padding: 12px;
+        padding-bottom: 40px;
+      }
+      
+      .setup-screen h1 {
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+      
+      .form-group {
+        margin-bottom: 12px;
+      }
+      
+      .form-group input {
+        padding: 12px 16px;
+        font-size: 16px;
+        min-height: 48px;
+      }
+      
+      .color-option {
+        padding: 16px 12px;
+        min-height: 64px;
+        font-size: 16px;
+      }
+      
+      .start-btn {
+        padding: 14px 28px;
+        font-size: 16px;
+        min-height: 52px;
+        margin-top: 16px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      html {
+        font-size: 12px;
+      }
+      
+      .game-container {
+        padding: 4px;
+        gap: 4px;
+      }
+      
+      .game-header {
+        gap: 3px;
+      }
+      
+      .progress-bar, .status-bar {
+        padding: 3px 4px;
+        min-height: 32px;
+      }
+      
+      .player-progress {
+        font-size: 7px;
+        padding: 2px 3px;
+      }
+      
+      .status-bar {
+        font-size: 8px;
+        max-height: 50px;
+      }
+      
+      .controls {
+        gap: 3px;
+      }
+      
+      .control-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+        min-height: 28px;
+        min-width: 45px;
+      }
+      
+      canvas {
+        width: min(75vmin, 340px);
+        height: min(75vmin, 340px);
+        border-width: 2px;
+      }
+      
+      .current-player {
+        font-size: 12px;
+        padding: 6px 10px;
+        min-height: 32px;
+      }
+      
+      .dice {
+        width: 55px;
+        height: 55px;
+        font-size: 2.2rem;
+        min-height: 55px;
+      }
+      
+      .game-status {
+        font-size: 12px;
+        padding: 6px 10px;
+        min-height: 32px;
+      }
+      
+      .move-history {
+        max-height: 40px;
+        padding: 4px;
+        font-size: 8px;
+      }
+      
+      .setup-screen {
+        padding: 8px;
+        padding-bottom: 60px;
+      }
+      
+      .color-picker {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .color-option {
+        padding: 12px 10px;
+        min-height: 56px;
+        font-size: 14px;
+      }
+      
+      .start-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+        min-height: 48px;
+        margin-top: 12px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .difficulty-selector {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+    
+    @media (max-height: 700px) {
+      .setup-screen {
+        justify-content: flex-start;
+        padding-top: 10px;
+      }
+      
+      .settings-group {
+        margin: 8px 0;
+        padding: 12px;
+      }
+      
+      .stats-container {
+        margin: 8px 0;
+        padding: 12px;
+      }
+      
+      .game-container {
+        padding: 4px;
+      }
+      
+      .move-history {
+        max-height: 40px;
+      }
+    }
+    
+    @media (orientation: landscape) and (max-height: 500px) {
+      .game-container {
+        flex-direction: row;
+        padding: 4px;
+        gap: 4px;
+      }
+      
+      .game-board-container {
+        flex: 0 0 auto;
+        margin: 0;
+        order: 2;
+      }
+      
+      .left-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 4px;
+        order: 1;
+      }
+      
+      .right-panel {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 4px;
+        order: 3;
+      }
+      
+      .game-header {
+        order: 1;
+      }
+      
+      .controls {
+        order: 2;
+      }
+      
+      .game-info {
+        order: 1;
+        margin-top: 0;
+      }
+      
+      .move-history {
+        order: 2;
+        max-height: 80px;
+      }
+      
+      canvas {
+        width: min(65vh, 320px);
+        height: min(65vh, 320px);
+      }
+      
+      .dice {
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+        border-width: 3px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PWA Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">🎲</div>
+    <div class="splash-text">Enhanced Ludo</div>
+    <div class="splash-loading">
+      <div class="splash-progress"></div>
+    </div>
+  </div>
+  
+  <!-- Notification -->
+  <div class="notification" id="notification" role="alert" aria-live="polite"></div>
+  
+  <!-- Setup Screen -->
+  <div class="setup-screen" id="setupScreen" role="main">
+    <div class="logo-container">🎯</div>
+    <h1>Enhanced Ludo Game</h1>
+    
+    <div class="form-group">
+      <label for="playerName">Enter Your Name:</label>
+      <input type="text" id="playerName" placeholder="Your name here..." maxlength="15" autocomplete="name">
+    </div>
+    
+    <div class="form-group">
+      <label>Choose Your Token Color:</label>
+      <div class="color-picker">
+        <div class="color-option" style="background-color: #4CAF50" data-color="0" onclick="selectPlayerColor(0)">
+          🟢 Green
+        </div>
+        <div class="color-option" style="background-color: #FFEB3B; color: #333;" data-color="1" onclick="selectPlayerColor(1)">
+          🟡 Yellow
+        </div>
+        <div class="color-option" style="background-color: #F44336" data-color="2" onclick="selectPlayerColor(2)">
+          🔴 Red
+        </div>
+        <div class="color-option" style="background-color: #2196F3" data-color="3" onclick="selectPlayerColor(3)">
+          🔵 Blue
+        </div>
+      </div>
+    </div>
+    
+    <div class="main-content">
+      <div class="left-column">
+        <div class="settings-group">
+          <h3>AI Difficulty</h3>
+          <div class="difficulty-selector">
+            <div class="difficulty-option selected" data-difficulty="easy" onclick="selectDifficulty('easy')">
+              😊 Easy
+            </div>
+            <div class="difficulty-option" data-difficulty="medium" onclick="selectDifficulty('medium')">
+              🤔 Medium
+            </div>
+            <div class="difficulty-option" data-difficulty="hard" onclick="selectDifficulty('hard')">
+              😈 Hard
+            </div>
+          </div>
+        </div>
+        
+        <div class="settings-group">
+          <h3>Game Settings</h3>
+          <div class="checkbox-group">
+            <div class="checkbox-item" onclick="toggleCheckbox('autoAI')">
+              <input type="checkbox" id="autoAI">
+              <label for="autoAI">Auto AI turns</label>
+            </div>
+            <div class="checkbox-item" onclick="toggleCheckbox('soundEffects')">
+              <input type="checkbox" id="soundEffects" checked>
+              <label for="soundEffects">Sound effects</label>
+            </div>
+            <div class="checkbox-item" onclick="toggleCheckbox('fastMode')">
+              <input type="checkbox" id="fastMode">
+              <label for="fastMode">Fast mode</label>
+            </div>
+            <div class="checkbox-item" onclick="toggleCheckbox('hapticFeedback')">
+              <input type="checkbox" id="hapticFeedback" checked>
+              <label for="hapticFeedback">Haptic feedback</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="right-column">
+        <div class="stats-container">
+          <h3>Your Statistics</h3>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="totalGames">0</div>
+              <div class="stat-label">Games</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="totalWins">0</div>
+              <div class="stat-label">Wins</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="winPercentage">0%</div>
+              <div class="stat-label">Win Rate</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="bestTime">--</div>
+              <div class="stat-label">Best Time</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div id="aiPlayersPreview">
+        <strong>AI Opponents:</strong>
+        <div id="aiList">Select your color to see AI players</div>
+      </div>
+    </div>
+    
+    <button class="start-btn" onclick="startGame()">🚀 Start Game</button>
+  </div>
+  
+  <!-- Game Screen -->
+  <div class="game-container" id="gameContainer">
+    <div class="left-panel">
+      <div class="game-header">
+        <div class="progress-bar">
+          <div class="progress-track" id="progressTrack"></div>
+        </div>
+        <div class="status-bar">
+          <div id="statusBar"></div>
+        </div>
+      </div>
+      
+      <div class="controls">
+        <button class="control-btn" onclick="pauseGame()" id="pauseBtn">⏸️ Pause</button>
+        <button class="control-btn" onclick="saveGame()">💾 Save</button>
+        <button class="control-btn" onclick="showStats()">📊 Stats</button>
+        <button class="control-btn" onclick="showSettings()">⚙️ Settings</button>
+        <button class="control-btn" onclick="quitGame()">❌ Quit</button>
+      </div>
+    </div>
+    
+    <div class="game-board-container">
+      <div class="zoom-controls">
+        <button class="zoom-btn" id="zoomInBtn" onclick="zoomIn()" title="Zoom In">+</button>
+        <button class="zoom-btn" id="resetZoomBtn" onclick="resetZoom()" title="Reset Zoom">⌂</button>
+        <button class="zoom-btn" id="zoomOutBtn" onclick="zoomOut()" title="Zoom Out">-</button>
+      </div>
+      
+      <div class="zoom-indicator" id="zoomIndicator">100%</div>
+      
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="ludoBoard" width="600" height="600"></canvas>
+      </div>
+    </div>
+    
+    <div class="right-panel">
+      <div class="game-info">
+        <div class="current-player" id="currentPlayer">Your Turn</div>
+        
+        <div class="dice-container">
+          <div class="dice" id="dice" onclick="handleDiceClick()" tabindex="0">🎲</div>
+          <div class="game-status" id="gameStatus">Roll the dice to start!</div>
+        </div>
+      </div>
+      
+      <div class="move-history" id="moveHistory">
+        <div style="font-weight: bold; text-align: center; margin-bottom: 4px; color: white; font-size: 10px;">Recent Moves</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Well Challenge Modal -->
+  <div class="question-modal" id="questionModal">
+    <div class="question-content">
+      <h3>Well Challenge! 🏺</h3>
+      <div class="question-image" id="questionImage" onclick="handleImageClick(event)">
+        <span id="questionEmoji">🤔</span>
+      </div>
+      <div class="question-text" id="questionText">Choose wisely!</div>
+      <div class="choice-labels">
+        <span>✨ Good Choice</span>
+        <span>💀 Bad Choice</span>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Safe Space Modal -->
+  <div class="safe-space-modal" id="safeSpaceModal">
+    <div class="safe-space-content">
+      <h3>Safe Space Message! 🛡️</h3>
+      <div class="safe-space-image" id="safeSpaceImage" onclick="closeSafeSpaceModal()">
+        <span id="safeSpaceEmoji">⭐</span>
+      </div>
+      <div class="question-text" id="safeSpaceText">You're in a safe zone!</div>
+      <button onclick="closeSafeSpaceModal()" style="
+        background: var(--success-color);
+        color: white;
+        border: none;
+        padding: 16px 32px;
+        border-radius: 28px;
+        cursor: pointer;
+        margin-top: 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        min-height: 56px;
+      ">Continue Game ✅</button>
+    </div>
+  </div>
+  
+  <!-- Educational Message Modal -->
+  <div class="question-modal" id="educationalModal">
+    <div class="question-content">
+      <h3>📚 Election Information</h3>
+      <div style="padding: 24px; background: linear-gradient(135deg, #4A90E2, #357ABD); border-radius: 20px; margin: 20px 0;">
+        <div style="font-size: 56px; text-align: center; margin-bottom: 12px;">🗳️</div>
+        <div style="color: white; font-size: 16px; text-align: center; font-weight: bold;">भारत निर्वाचन आयोग</div>
+      </div>
+      <div id="educationalText" style="font-size: 16px; line-height: 1.6; color: white; padding: 16px; background: rgba(255,255,255,0.1); border-radius: 12px; text-align: left; backdrop-filter: blur(8px);">
+        Educational message will appear here
+      </div>
+      <button id="eduModalCloseBtn" style="
+        background: #4A90E2; 
+        color: white; 
+        border: none; 
+        padding: 16px 32px; 
+        border-radius: 28px; 
+        cursor: pointer; 
+        margin-top: 24px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(8px);
+        min-height: 56px;
+      " onclick="closeEducationalModal()">समझ गया / Got It! ✅</button>
+    </div>
+  </div>
+  
+  <!-- Bottom Sheet for Settings -->
+  <div class="bottom-sheet" id="settingsSheet">
+    <div class="bottom-sheet-handle" onclick="closeBottomSheet()"></div>
+    <h3 style="color: white; text-align: center; margin-bottom: 24px;">⚙️ Game Settings</h3>
+    <div class="checkbox-group">
+      <div class="checkbox-item" onclick="toggleSettingsCheckbox('settingsAutoAI')">
+        <input type="checkbox" id="settingsAutoAI">
+        <label for="settingsAutoAI">Auto AI turns</label>
+      </div>
+      <div class="checkbox-item" onclick="toggleSettingsCheckbox('settingsSoundEffects')">
+        <input type="checkbox" id="settingsSoundEffects">
+        <label for="settingsSoundEffects">Sound effects</label>
+      </div>
+      <div class="checkbox-item" onclick="toggleSettingsCheckbox('settingsFastMode')">
+        <input type="checkbox" id="settingsFastMode">
+        <label for="settingsFastMode">Fast mode</label>
+      </div>
+      <div class="checkbox-item" onclick="toggleSettingsCheckbox('settingsHapticFeedback')">
+        <input type="checkbox" id="settingsHapticFeedback">
+        <label for="settingsHapticFeedback">Haptic feedback</label>
+      </div>
+    </div>
+    <div style="margin-top: 24px;">
+      <h4 style="color: white; margin-bottom: 12px;">🎵 Audio Settings</h4>
+      <div style="display: flex; align-items: center; gap: 16px; color: white;">
+        <label for="masterVolume">Master Volume:</label>
+        <input type="range" id="masterVolume" min="0" max="100" value="70" style="flex: 1;">
+        <span id="volumeValue">70%</span>
+      </div>
+    </div>
+    <button onclick="closeBottomSheet()" style="
+      width: 100%;
+      background: var(--success-color);
+      color: white;
+      border: none;
+      padding: 20px;
+      border-radius: 20px;
+      margin-top: 24px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 56px;
+    ">Close Settings</button>
+  </div>
+  
+  <script>
+    // ===== ZOOM AND PAN SYSTEM =====
+    let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let lastTouchX = 0;
+    let lastTouchY = 0;
+    let initialDistance = 0;
+    let initialZoom = 1;
+    
+    const MIN_ZOOM = 0.5;
+    const MAX_ZOOM = 4;
+    const ZOOM_STEP = 0.25;
+    
+    function setupZoomAndPan() {
+      const canvasContainer = document.getElementById('canvasContainer');
+      const gameBoardContainer = document.getElementById('game-board-container');
+      
+      if (!canvasContainer) return;
+      
+      // Mouse wheel zoom
+      canvasContainer.addEventListener('wheel', handleWheelZoom, { passive: false });
+      
+      // Mouse drag for panning
+      canvasContainer.addEventListener('mousedown', startDrag);
+      document.addEventListener('mousemove', drag);
+      document.addEventListener('mouseup', endDrag);
+      
+      // Touch events for mobile
+      canvasContainer.addEventListener('touchstart', handleTouchStart, { passive: false });
+      canvasContainer.addEventListener('touchmove', handleTouchMove, { passive: false });
+      canvasContainer.addEventListener('touchend', handleTouchEnd, { passive: false });
+      
+      updateZoomControls();
+    }
+    
+    function handleWheelZoom(e) {
+      e.preventDefault();
+      
+      const rect = e.currentTarget.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      
+      const zoomIn = e.deltaY < 0;
+      const newZoom = zoomIn ? 
+        Math.min(zoomLevel + ZOOM_STEP, MAX_ZOOM) : 
+        Math.max(zoomLevel - ZOOM_STEP, MIN_ZOOM);
+      
+      setZoom(newZoom, centerX, centerY);
+    }
+    
+    function handleTouchStart(e) {
+      e.preventDefault();
+      
+      if (e.touches.length === 1) {
+        // Single touch - start panning
+        const touch = e.touches[0];
+        lastTouchX = touch.clientX;
+        lastTouchY = touch.clientY;
+        isDragging = true;
+        e.currentTarget.classList.add('dragging');
+      } else if (e.touches.length === 2) {
+        // Two touches - start pinch zoom
+        const touch1 = e.touches[0];
+        const touch2 = e.touches[1];
+        initialDistance = getDistance(touch1, touch2);
+        initialZoom = zoomLevel;
+        isDragging = false;
+      }
+    }
+    
+    function handleTouchMove(e) {
+      e.preventDefault();
+      
+      if (e.touches.length === 1 && isDragging) {
+        // Single touch - pan
+        const touch = e.touches[0];
+        const deltaX = touch.clientX - lastTouchX;
+        const deltaY = touch.clientY - lastTouchY;
+        
+        setPan(panX + deltaX, panY + deltaY);
+        
+        lastTouchX = touch.clientX;
+        lastTouchY = touch.clientY;
+      } else if (e.touches.length === 2) {
+        // Two touches - pinch zoom
+        const touch1 = e.touches[0];
+        const touch2 = e.touches[1];
+        const distance = getDistance(touch1, touch2);
+        
+        const scale = distance / initialDistance;
+        const newZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, initialZoom * scale));
+        
+        const centerX = (touch1.clientX + touch2.clientX) / 2;
+        const centerY = (touch1.clientY + touch2.clientY) / 2;
+        
+        setZoom(newZoom, centerX, centerY);
+      }
+    }
+    
+    function handleTouchEnd(e) {
+      e.preventDefault();
+      isDragging = false;
+      e.currentTarget.classList.remove('dragging');
+    }
+    
+    function startDrag(e) {
+      if (zoomLevel > 1) {
+        isDragging = true;
+        lastTouchX = e.clientX;
+        lastTouchY = e.clientY;
+        e.currentTarget.classList.add('dragging');
+        e.preventDefault();
+      }
+    }
+    
+    function drag(e) {
+      if (isDragging) {
+        const deltaX = e.clientX - lastTouchX;
+        const deltaY = e.clientY - lastTouchY;
+        
+        setPan(panX + deltaX, panY + deltaY);
+        
+        lastTouchX = e.clientX;
+        lastTouchY = e.clientY;
+      }
+    }
+    
+    function endDrag() {
+      isDragging = false;
+      const canvasContainer = document.getElementById('canvasContainer');
+      if (canvasContainer) {
+        canvasContainer.classList.remove('dragging');
+      }
+    }
+    
+    function getDistance(touch1, touch2) {
+      const dx = touch1.clientX - touch2.clientX;
+      const dy = touch1.clientY - touch2.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+    
+    function zoomIn() {
+      const newZoom = Math.min(zoomLevel + ZOOM_STEP, MAX_ZOOM);
+      setZoom(newZoom);
+      playSoundSafely('button_click');
+    }
+    
+    function zoomOut() {
+      const newZoom = Math.max(zoomLevel - ZOOM_STEP, MIN_ZOOM);
+      setZoom(newZoom);
+      playSoundSafely('button_click');
+    }
+    
+    function resetZoom() {
+      setZoom(1);
+      setPan(0, 0);
+      playSoundSafely('button_click');
+    }
+    
+    function setZoom(newZoom, centerX = null, centerY = null) {
+      const canvasContainer = document.getElementById('canvasContainer');
+      if (!canvasContainer) return;
+      
+      const oldZoom = zoomLevel;
+      zoomLevel = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, newZoom));
+      
+      // Adjust pan to zoom towards center point
+      if (centerX !== null && centerY !== null) {
+        const rect = canvasContainer.getBoundingClientRect();
+        const containerCenterX = rect.left + rect.width / 2;
+        const containerCenterY = rect.top + rect.height / 2;
+        
+        const zoomRatio = zoomLevel / oldZoom;
+        const offsetX = (centerX - containerCenterX) * (1 - zoomRatio);
+        const offsetY = (centerY - containerCenterY) * (1 - zoomRatio);
+        
+        setPan(panX + offsetX, panY + offsetY);
+      } else {
+        // Constrain pan when zooming with buttons
+        constrainPan();
+      }
+      
+      updateTransform();
+      updateZoomControls();
+    }
+    
+    function setPan(newPanX, newPanY) {
+      panX = newPanX;
+      panY = newPanY;
+      constrainPan();
+      updateTransform();
+    }
+    
+    function constrainPan() {
+      if (zoomLevel <= 1) {
+        panX = 0;
+        panY = 0;
+        return;
+      }
+      
+      const canvasContainer = document.getElementById('canvasContainer');
+      if (!canvasContainer) return;
+      
+      const containerRect = canvasContainer.parentElement.getBoundingClientRect();
+      const canvasRect = canvasContainer.getBoundingClientRect();
+      
+      const scaledWidth = canvasRect.width * zoomLevel;
+      const scaledHeight = canvasRect.height * zoomLevel;
+      
+      const maxPanX = Math.max(0, (scaledWidth - containerRect.width) / 2);
+      const maxPanY = Math.max(0, (scaledHeight - containerRect.height) / 2);
+      
+      panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+      panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+    }
+    
+    function updateTransform() {
+      const canvasContainer = document.getElementById('canvasContainer');
+      if (!canvasContainer) return;
+      
+      canvasContainer.style.transform = `scale(${zoomLevel}) translate(${panX / zoomLevel}px, ${panY / zoomLevel}px)`;
+    }
+    
+    function updateZoomControls() {
+      const zoomInBtn = document.getElementById('zoomInBtn');
+      const zoomOutBtn = document.getElementById('zoomOutBtn');
+      const zoomIndicator = document.getElementById('zoomIndicator');
+      
+      if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= MAX_ZOOM;
+      if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= MIN_ZOOM;
+      if (zoomIndicator) zoomIndicator.textContent = Math.round(zoomLevel * 100) + '%';
+    }
+    
+    const canvas = document.getElementById('ludoBoard');
+    let ctx = null;
+    const size = 600;
+    const cell = size / 15;
+    
+    const colorOptions = [
+      { name: 'Green', color: '#4CAF50', emoji: '🟢' },
+      { name: 'Yellow', color: '#FFEB3B', emoji: '🟡' },
+      { name: 'Red', color: '#F44336', emoji: '🔴' },
+      { name: 'Blue', color: '#2196F3', emoji: '🔵' }
+    ];
+    
+    const homePathColors = ['#2E7D32', '#F57F17', '#1565C0', '#C62828'];
+    
+    const aiNames = [
+      ['RoboGreen', 'GreenBot', 'EmeraldAI', 'VerdantBot'],
+      ['YellowBot', 'GoldenAI', 'SunBot', 'AmberAI'],
+      ['RedBot', 'CrimsonAI', 'RubyBot', 'ScarletAI'],
+      ['BlueBot', 'AzureAI', 'SapphireBot', 'CyanAI']
+    ];
+    
+    // Path coordinates (52 positions around the board)
+    const pathCoordinates = [
+      [1*cell + cell/2, 6*cell + cell/2], [2*cell + cell/2, 6*cell + cell/2], 
+      [3*cell + cell/2, 6*cell + cell/2], [4*cell + cell/2, 6*cell + cell/2], 
+      [5*cell + cell/2, 6*cell + cell/2], [6*cell + cell/2, 5*cell + cell/2],
+      [6*cell + cell/2, 4*cell + cell/2], [6*cell + cell/2, 3*cell + cell/2], 
+      [6*cell + cell/2, 2*cell + cell/2], [6*cell + cell/2, 1*cell + cell/2], 
+      [6*cell + cell/2, 0*cell + cell/2], [7*cell + cell/2, 0*cell + cell/2], 
+      [8*cell + cell/2, 0*cell + cell/2], [8*cell + cell/2, 1*cell + cell/2],
+      [8*cell + cell/2, 2*cell + cell/2], [8*cell + cell/2, 3*cell + cell/2], 
+      [8*cell + cell/2, 4*cell + cell/2], [8*cell + cell/2, 5*cell + cell/2], 
+      [9*cell + cell/2, 6*cell + cell/2], [10*cell + cell/2, 6*cell + cell/2],
+      [11*cell + cell/2, 6*cell + cell/2], [12*cell + cell/2, 6*cell + cell/2], 
+      [13*cell + cell/2, 6*cell + cell/2], [14*cell + cell/2, 6*cell + cell/2], 
+      [14*cell + cell/2, 7*cell + cell/2], [14*cell + cell/2, 8*cell + cell/2],
+      [13*cell + cell/2, 8*cell + cell/2], [12*cell + cell/2, 8*cell + cell/2], 
+      [11*cell + cell/2, 8*cell + cell/2], [10*cell + cell/2, 8*cell + cell/2], 
+      [9*cell + cell/2, 8*cell + cell/2], [8*cell + cell/2, 9*cell + cell/2],
+      [8*cell + cell/2, 10*cell + cell/2], [8*cell + cell/2, 11*cell + cell/2], 
+      [8*cell + cell/2, 12*cell + cell/2], [8*cell + cell/2, 13*cell + cell/2], 
+      [8*cell + cell/2, 14*cell + cell/2], [7*cell + cell/2, 14*cell + cell/2],
+      [6*cell + cell/2, 14*cell + cell/2], [6*cell + cell/2, 13*cell + cell/2], 
+      [6*cell + cell/2, 12*cell + cell/2], [6*cell + cell/2, 11*cell + cell/2], 
+      [6*cell + cell/2, 10*cell + cell/2], [6*cell + cell/2, 9*cell + cell/2],
+      [5*cell + cell/2, 8*cell + cell/2], [4*cell + cell/2, 8*cell + cell/2], 
+      [3*cell + cell/2, 8*cell + cell/2], [2*cell + cell/2, 8*cell + cell/2], 
+      [1*cell + cell/2, 8*cell + cell/2], [0*cell + cell/2, 8*cell + cell/2],
+      [0*cell + cell/2, 7*cell + cell/2], [0*cell + cell/2, 6*cell + cell/2]
+    ];
+    
+    // Home paths for each color
+    const homePaths = [
+      [[1*cell + cell/2, 7*cell + cell/2], [2*cell + cell/2, 7*cell + cell/2], 
+       [3*cell + cell/2, 7*cell + cell/2], [4*cell + cell/2, 7*cell + cell/2], 
+       [5*cell + cell/2, 7*cell + cell/2], [7.5*cell, 7.5*cell]],
+      [[7*cell + cell/2, 1*cell + cell/2], [7*cell + cell/2, 2*cell + cell/2], 
+       [7*cell + cell/2, 3*cell + cell/2], [7*cell + cell/2, 4*cell + cell/2], 
+       [7*cell + cell/2, 5*cell + cell/2], [7.5*cell, 7.5*cell]],
+      [[7*cell + cell/2, 13*cell + cell/2], [7*cell + cell/2, 12*cell + cell/2], 
+       [7*cell + cell/2, 11*cell + cell/2], [7*cell + cell/2, 10*cell + cell/2], 
+       [7*cell + cell/2, 9*cell + cell/2], [7.5*cell, 7.5*cell]],
+      [[13*cell + cell/2, 7*cell + cell/2], [12*cell + cell/2, 7*cell + cell/2], 
+       [11*cell + cell/2, 7*cell + cell/2], [10*cell + cell/2, 7*cell + cell/2], 
+       [9*cell + cell/2, 7*cell + cell/2], [7.5*cell, 7.5*cell]]
+    ];
+    
+    const startingPositions = [0, 13, 39, 26];
+    const safeSpots = [0, 8, 13, 21, 26, 34, 39, 47];
+    const wellPositions = [0, 13, 26, 39, 50, 11, 24, 37];
+    
+    // Well questions (simplified for compatibility)
+    const wellQuestions = [
+      { emoji: '🌟', text: 'आदर्श आचार संहिता उल्लंघन की गुमनाम शिकायत हेतु कोनसा उचित एप है ?' },
+      { emoji: '🎯', text: 'दिव्यांग मतदाता हेतु बहुउपयोगी एप है ?' },
+      { emoji: '🍀', text: 'वोट बनवाने, संशोधित या स्थानांतरण हेतु कोनसा एप काम में लेंगे?' },
+      { emoji: '⚡', text: 'अपने बूथ की जानकारी लेने हेतु कोनसा एप उपयोगी नहीं है ?' },
+      { emoji: '🎨', text: 'दिव्यांग मतदाता किस एप की मदद से वोट देने हेतु वाहन की मांग दर्ज करवा सकते हैं?' },
+      { emoji: '🌈', text: 'किसी प्रत्याशी (उम्मीदवार) की जानकारी किस एप से प्राप्त कर सकते हैं ?' },
+      { emoji: '🔥', text: 'वोट बनवाने, संशोधित या स्थानांतरण हेतु कोनसा एप उपयोगी नहीं है?' },
+      { emoji: '🌊', text: 'वोटर हेल्प लाइन एप का निम्न में से कोनसा लोगो सही नहीं है ?' }
+    ];
+    
+    // Safe space messages (simplified)
+    const safeSpaceMessages = [
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है!' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है!' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' },
+      { text: 'यहाँ आप सुरक्षित है.' }
+    ];
+    
+    // Educational voting messages
+    const votingStatements = [
+      "🐕‍🦺 दृष्टिबाधित नागरिकों की सुविधा के लिए ईवीएम पर ब्रेल में लिखा होता है।",
+      "👩 महिलाओं के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।",
+      "🚻 महिलाओं के लिए मतदान केंद्र में अलग शौचालय की सुविधा होती है।",
+      "🏞️ आदिवासियों को मतदान की जानकारी देने के लिए भारत निर्वाचन आयोग विशेष जागरूकता अभियान चलाता है।",
+      "🛡️ संवेदनशील क्षेत्रों में मतदान केंद्र की सुरक्षा के लिए विशेष व्यवस्था की जाती है।",
+      "♿ विकलांग व वरिष्ठ नागरिकों के लिए मतदान केंद्रों में व्हील चेयर की सुविधा होती है।",
+      "📱 नो योर कैंडिडेट एप से अपने बूथ, बीएलओ और उम्मीदवार की जानकारी पाएं।",
+      "📄 विकलांग नागरिकों के लिए मतदान केंद्र में रैंप की सुविधा होती है।",
+      "📏 मतदान केंद्र अधिकतम 2 किलोमीटर की दूरी पर बनाये जाते हैं।",
+      "📲 वोटर हेल्प लाइन एप से मतदाता सूची में अपना नाम देखें और EPIC डाउनलोड करें।",
+      "📲 सक्षम एप पर दिव्यांग मतदाता वाहन हेतु मांग कर सकते है।",
+      "📲 सी विजिल एप पर आदर्श आचार संहिता के उल्लंघन की गुमनाम शिकायत की जा सकती है।"
+    ];
+    
+    const educationalPositions = [1, 5, 9, 15, 19, 25, 29, 33, 41, 45, 49, 51];
+    const positionMessages = {};
+    educationalPositions.forEach((pos, index) => {
+      positionMessages[pos] = votingStatements[index];
+    });
+    
+    // ===== GAME STATE VARIABLES =====
+    let selectedColor = -1;
+    let selectedDifficulty = 'easy';
+    let gameTokens = [];
+    let currentPlayerIndex = 0;
+    let diceValue = 0;
+    let canRoll = true;
+    let gameOver = false;
+    let gamePaused = false;
+    let consecutiveSixes = 0;
+    let turnStartPositions = {};
+    let animatingToken = null;
+    let moveHistory = [];
+    let gameStartTime = null;
+    let gameEndTime = null;
+    let currentQuestionToken = null;
+    let currentEducationalToken = null;
+    let currentSafeSpaceToken = null;
+    
+    // Enhanced settings
+    let gameSettings = {
+      autoAI: false,
+      soundEffects: true,
+      fastMode: false,
+      hapticFeedback: true,
+      masterVolume: 0.7,
+      backgroundMusic: false
+    };
+    
+    // Audio system
+    let audioContext = null;
+    let soundsEnabled = false;
+    
+    // ===== SAFE INITIALIZATION SYSTEM =====
+    function safeInitialize() {
+      try {
+        // Initialize canvas context safely
+        if (canvas) {
+          ctx = canvas.getContext('2d');
+          if (!ctx) {
+            throw new Error('Failed to get canvas context');
+          }
+        } else {
+          throw new Error('Canvas element not found');
+        }
+        
+        // Initialize localStorage safely
+        try {
+          const testKey = '__test__';
+          sessionStorage.setItem(testKey, 'test');
+          sessionStorage.removeItem(testKey);
+        } catch (e) {
+          console.warn('localStorage not available, using memory storage');
+        }
+        
+        // Initialize audio safely (non-blocking)
+        initializeAudioSafely();
+        
+        // Load saved settings safely
+        loadGameStatsSafely();
+        
+        gameInitialized = true;
+        return true;
+      } catch (error) {
+        console.error('Game initialization failed:', error);
+        initializationError = error;
+        return false;
+      }
+    }
+    
+    function initializeAudioSafely() {
+      try {
+        // Non-blocking audio initialization
+        document.addEventListener('touchstart', function initAudioContext() {
+          try {
+            if (!audioContext) {
+              audioContext = new (window.AudioContext || window.webkitAudioContext)();
+              if (audioContext.state === 'suspended') {
+                audioContext.resume().then(() => {
+                  soundsEnabled = true;
+                }).catch(() => {
+                  console.log('Audio resume failed, continuing without sound');
+                });
+              } else {
+                soundsEnabled = true;
+              }
+            }
+          } catch (error) {
+            console.log('Audio context creation failed, continuing without sound:', error);
+          }
+          document.removeEventListener('touchstart', initAudioContext);
+        }, { once: true });
+        
+        // Setup volume control
+        const volumeControl = document.getElementById('masterVolume');
+        if (volumeControl) {
+          volumeControl.addEventListener('input', (e) => {
+            gameSettings.masterVolume = e.target.value / 100;
+            const volumeValue = document.getElementById('volumeValue');
+            if (volumeValue) {
+              volumeValue.textContent = e.target.value + '%';
+            }
+          });
+        }
+      } catch (error) {
+        console.log('Audio system failed to initialize:', error);
+      }
+    }
+    
+    function loadGameStatsSafely() {
+      try {
+        const stats = JSON.parse(localStorage.getItem('ludoGameStats') || '{}');
+        const defaultStats = {
+          totalGames: 0,
+          totalWins: 0,
+          bestTime: null,
+          averageTime: 0,
+          longestWinStreak: 0,
+          currentWinStreak: 0
+        };
+        
+        const mergedStats = { ...defaultStats, ...stats };
+        updateGameStatsDisplay(mergedStats);
+        
+        // Load settings
+        const savedSettings = JSON.parse(localStorage.getItem('ludoGameSettings') || '{}');
+        gameSettings = { ...gameSettings, ...savedSettings };
+        updateSettingsDisplay();
+        
+      } catch (error) {
+        console.log('Failed to load saved data, using defaults:', error);
+        updateGameStatsDisplay({
+          totalGames: 0,
+          totalWins: 0,
+          bestTime: null,
+          averageTime: 0,
+          longestWinStreak: 0,
+          currentWinStreak: 0
+        });
+      }
+    }
+    
+    function updateGameStatsDisplay(stats) {
+      const elements = {
+        totalGames: document.getElementById('totalGames'),
+        totalWins: document.getElementById('totalWins'),
+        winPercentage: document.getElementById('winPercentage'),
+        bestTime: document.getElementById('bestTime')
+      };
+      
+      if (elements.totalGames) elements.totalGames.textContent = stats.totalGames;
+      if (elements.totalWins) elements.totalWins.textContent = stats.totalWins;
+      if (elements.winPercentage) {
+        const percentage = stats.totalGames > 0 ? Math.round((stats.totalWins / stats.totalGames) * 100) : 0;
+        elements.winPercentage.textContent = percentage + '%';
+      }
+      if (elements.bestTime) {
+        elements.bestTime.textContent = stats.bestTime ? formatTime(stats.bestTime) : '--';
+      }
+    }
+    
+    function updateSettingsDisplay() {
+      const checkboxes = {
+        autoAI: document.getElementById('autoAI'),
+        soundEffects: document.getElementById('soundEffects'),
+        fastMode: document.getElementById('fastMode'),
+        hapticFeedback: document.getElementById('hapticFeedback')
+      };
+      
+      Object.keys(checkboxes).forEach(key => {
+        if (checkboxes[key]) {
+          checkboxes[key].checked = gameSettings[key];
+        }
+      });
+      
+      const volumeControl = document.getElementById('masterVolume');
+      const volumeValue = document.getElementById('volumeValue');
+      if (volumeControl && volumeValue) {
+        volumeControl.value = gameSettings.masterVolume * 100;
+        volumeValue.textContent = Math.round(gameSettings.masterVolume * 100) + '%';
+      }
+    }
+    
+    function showSplashScreen() {
+      const splashScreen = document.getElementById('splashScreen');
+      const setupScreen = document.getElementById('setupScreen');
+      
+      // Force initial display states
+      if (splashScreen) splashScreen.style.display = 'flex';
+      if (setupScreen) setupScreen.style.display = 'none';
+      
+      // Use a more reliable timing system
+      let splashTimer = 0;
+      const splashInterval = setInterval(() => {
+        splashTimer += 100;
+        
+        if (splashTimer >= 2000) { // Reduced from 2500ms to 2000ms
+          clearInterval(splashInterval);
+          hideSplashScreen();
+        }
+      }, 100);
+      
+      // Fallback timeout in case interval fails
+      setTimeout(() => {
+        clearInterval(splashInterval);
+        hideSplashScreen();
+      }, 3000);
+    }
+    
+    function hideSplashScreen() {
+      const splashScreen = document.getElementById('splashScreen');
+      const setupScreen = document.getElementById('setupScreen');
+      
+      if (splashScreen) {
+        splashScreen.style.opacity = '0';
+        setTimeout(() => {
+          splashScreen.style.display = 'none';
+          if (setupScreen) {
+            setupScreen.style.display = 'flex';
+            updateAIPreview();
+            showNotification('Welcome! Enter your name to start.', 'info');
+          }
+        }, 500);
+      } else if (setupScreen) {
+        // Direct fallback if splash screen element is missing
+        setupScreen.style.display = 'flex';
+        updateAIPreview();
+      }
+    }
+    
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM loaded, initializing game...');
+      
+      // Safe initialization with error handling
+      if (!safeInitialize()) {
+        console.error('Game failed to initialize:', initializationError);
+        showErrorMessage('Game failed to initialize. Please refresh the page.');
+        return;
+      }
+      
+      console.log('Game initialized successfully');
+      
+      // Show splash screen
+      showSplashScreen();
+      
+      // Setup mobile controls
+      setupMobileControlsSafely();
+    });
+    
+    function showErrorMessage(message) {
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'error-message';
+      errorDiv.innerHTML = `
+        <h3>Error</h3>
+        <p>${message}</p>
+        <button onclick="location.reload()" style="
+          background: white;
+          color: var(--error-color);
+          border: none;
+          padding: 12px 24px;
+          border-radius: 20px;
+          margin-top: 16px;
+          cursor: pointer;
+          font-weight: 600;
+        ">Refresh Page</button>
+      `;
+      document.body.appendChild(errorDiv);
+    }
+    
+    function setupMobileControlsSafely() {
+      try {
+        const dice = document.getElementById('dice');
+        
+        if (dice) {
+          // Prevent double-tap zoom on dice
+          dice.addEventListener('touchend', (e) => {
+            e.preventDefault();
+          });
+          
+          // Add keyboard support
+          dice.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleDiceClick();
+            }
+          });
+        }
+        
+        if (canvas) {
+          // Enhanced touch handling for Android
+          let startX = 0, startY = 0;
+          
+          canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            const touch = e.touches[0];
+            startX = touch.clientX;
+            startY = touch.clientY;
+            
+            triggerHapticSafely('light');
+          }, { passive: false });
+          
+          canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+          }, { passive: false });
+          
+          canvas.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            handleDiceClick();
+          });
+        }
+        
+        // Handle device orientation changes
+        window.addEventListener('orientationchange', () => {
+          setTimeout(() => {
+            if (gameInitialized && ctx) {
+              drawGame();
+            }
+          }, 100);
+        });
+        
+        // Handle visibility change for pausing
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && !gamePaused) {
+            pauseGame();
+          }
+        });
+        
+      } catch (error) {
+        console.log('Mobile controls setup failed:', error);
+      }
+    }
+    
+    // ===== SAFE UTILITY FUNCTIONS =====
+    function triggerHapticSafely(type = 'light') {
+      if (!gameSettings.hapticFeedback) return;
+      
+      try {
+        if (navigator.vibrate) {
+          switch(type) {
+            case 'light':
+              navigator.vibrate(10);
+              break;
+            case 'medium':
+              navigator.vibrate(25);
+              break;
+            case 'heavy':
+              navigator.vibrate([50, 30, 50]);
+              break;
+            case 'success':
+              navigator.vibrate([100, 50, 100]);
+              break;
+            case 'error':
+              navigator.vibrate([200, 100, 200, 100, 200]);
+              break;
+          }
+        }
+      } catch (error) {
+        console.log('Haptic feedback failed:', error);
+      }
+    }
+    
+    function playSoundSafely(type) {
+      if (!gameSettings.soundEffects || !soundsEnabled || !audioContext) return;
+      
+      try {
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        gainNode.gain.setValueAtTime(0.3 * gameSettings.masterVolume, audioContext.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+        
+        switch(type) {
+          case 'dice_roll':
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(400, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.2);
+            break;
+          case 'token_move':
+            oscillator.frequency.setValueAtTime(600, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 0.1);
+            break;
+          case 'capture':
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(400, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(150, audioContext.currentTime + 0.2);
+            break;
+          case 'win':
+            oscillator.frequency.setValueAtTime(523, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(659, audioContext.currentTime + 0.2);
+            oscillator.frequency.setValueAtTime(784, audioContext.currentTime + 0.4);
+            oscillator.frequency.setValueAtTime(1047, audioContext.currentTime + 0.6);
+            break;
+          case 'button_click':
+            oscillator.frequency.setValueAtTime(1200, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 0.05);
+            break;
+        }
+        
+        oscillator.start(audioContext.currentTime);
+        oscillator.stop(audioContext.currentTime + 0.5);
+      } catch (error) {
+        console.log('Audio playback failed:', error);
+      }
+    }
+    
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      if (!notification) return;
+      
+      notification.textContent = message;
+      notification.className = `notification ${type} show`;
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    // ===== SETUP FUNCTIONS =====
+    function toggleCheckbox(checkboxId) {
+      const checkbox = document.getElementById(checkboxId);
+      if (checkbox) {
+        checkbox.checked = !checkbox.checked;
+        playSoundSafely('button_click');
+        triggerHapticSafely('light');
+      }
+    }
+    
+    function toggleSettingsCheckbox(checkboxId) {
+      const checkbox = document.getElementById(checkboxId);
+      if (checkbox) {
+        checkbox.checked = !checkbox.checked;
+        playSoundSafely('button_click');
+      }
+    }
+    
+    function selectPlayerColor(colorIndex) {
+      playSoundSafely('button_click');
+      triggerHapticSafely('light');
+      
+      // Update visual selection
+      document.querySelectorAll('.color-option').forEach(el => el.classList.remove('selected'));
+      const selectedOption = document.querySelector(`[data-color="${colorIndex}"]`);
+      if (selectedOption) {
+        selectedOption.classList.add('selected');
+      }
+      
+      selectedColor = colorIndex;
+      updateAIPreview();
+    }
+    
+    function selectDifficulty(difficulty) {
+      playSoundSafely('button_click');
+      triggerHapticSafely('light');
+      
+      // Update visual selection
+      document.querySelectorAll('.difficulty-option').forEach(el => el.classList.remove('selected'));
+      const selectedOption = document.querySelector(`[data-difficulty="${difficulty}"]`);
+      if (selectedOption) {
+        selectedOption.classList.add('selected');
+      }
+      
+      selectedDifficulty = difficulty;
+    }
+    
+    function updateAIPreview() {
+      const aiList = document.getElementById('aiList');
+      if (!aiList) return;
+      
+      if (selectedColor === -1) {
+        aiList.innerHTML = '<span style="opacity: 0.7;">Select your color to see AI players</span>';
+        return;
+      }
+      
+      let aiHTML = '';
+      colorOptions.forEach((color, index) => {
+        if (index !== selectedColor) {
+          const aiName = aiNames[index][Math.floor(Math.random() * aiNames[index].length)];
+          const difficultyEmoji = selectedDifficulty === 'easy' ? '😊' : 
+                                 selectedDifficulty === 'medium' ? '🤔' : '😈';
+          aiHTML += `<div style="margin: 6px 0; color: ${color.color}; font-weight: 600; font-size: 14px;">
+            ${color.emoji} ${aiName} (${difficultyEmoji} ${selectedDifficulty})
+          </div>`;
+        }
+      });
+      
+      aiList.innerHTML = aiHTML;
+    }
+    
+    function startGame() {
+      if (!gameInitialized) {
+        showNotification('Game is still loading, please wait...', 'warning');
+        return;
+      }
+      
+      const playerName = document.getElementById('playerName').value.trim();
+      
+      if (!playerName) {
+        showNotification('Please enter your name!', 'error');
+        triggerHapticSafely('error');
+        return;
+      }
+      
+      if (selectedColor === -1) {
+        showNotification('Please select your token color!', 'error');
+        triggerHapticSafely('error');
+        return;
+      }
+      
+      playSoundSafely('button_click');
+      triggerHapticSafely('success');
+      
+      // Get settings safely
+      try {
+        gameSettings.autoAI = document.getElementById('autoAI')?.checked || false;
+        gameSettings.soundEffects = document.getElementById('soundEffects')?.checked || true;
+        gameSettings.fastMode = document.getElementById('fastMode')?.checked || false;
+        gameSettings.hapticFeedback = document.getElementById('hapticFeedback')?.checked || true;
+        
+        // Save settings
+        localStorage.setItem('ludoGameSettings', JSON.stringify(gameSettings));
+      } catch (error) {
+        console.log('Failed to save settings:', error);
+      }
+      
+      // Create players
+      const fixedCycleOrder = [2, 0, 1, 3];
+      const humanPositionInCycle = fixedCycleOrder.indexOf(selectedColor);
+      const playerOrder = [
+        selectedColor,
+        ...fixedCycleOrder.slice(humanPositionInCycle + 1),
+        ...fixedCycleOrder.slice(0, humanPositionInCycle)
+      ].filter((colorIndex, index, self) => self.indexOf(colorIndex) === index);
+      
+      const players = [];
+      playerOrder.forEach(colorIndex => {
+        if (colorIndex === selectedColor) {
+          players.push({
+            name: playerName,
+            isAI: false,
+            colorIndex: colorIndex,
+            color: colorOptions[colorIndex].color,
+            colorName: colorOptions[colorIndex].name,
+            difficulty: 'human'
+          });
+        } else {
+          const aiName = aiNames[colorIndex][Math.floor(Math.random() * aiNames[colorIndex].length)];
+          players.push({
+            name: aiName,
+            isAI: true,
+            colorIndex: colorIndex,
+            color: colorOptions[colorIndex].color,
+            colorName: colorOptions[colorIndex].name,
+            difficulty: selectedDifficulty
+          });
+        }
+      });
+      
+      // Initialize game state
+      gameTokens = players.map((player, index) => ({
+        player: index,
+        position: -1,
+        inHome: false,
+        homePosition: -1,
+        config: player
+      }));
+      
+      currentPlayerIndex = 0;
+      gameOver = false;
+      gamePaused = false;
+      consecutiveSixes = 0;
+      canRoll = true;
+      diceValue = 0;
+      animatingToken = null;
+      moveHistory = [];
+      gameStartTime = Date.now();
+      gameEndTime = null;
+      
+      // Show game screen
+      document.getElementById('setupScreen').style.display = 'none';
+      document.getElementById('gameContainer').style.display = 'flex';
+      
+      initGameDisplay();
+      showNotification('Game started! Have fun!', 'success');
+    }
+    
+    function initGameDisplay() {
+      try {
+        if (!ctx) {
+          ctx = canvas.getContext('2d');
+          if (!ctx) {
+            throw new Error('Canvas context not available');
+          }
+        }
+        
+        const player = gameTokens[currentPlayerIndex].config;
+        const currentPlayerElement = document.getElementById('currentPlayer');
+        const gameStatusElement = document.getElementById('gameStatus');
+        
+        if (currentPlayerElement) {
+          currentPlayerElement.textContent = `${player.name}'s Turn`;
+          currentPlayerElement.style.background = 
+            `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+        }
+        
+        if (gameStatusElement) {
+          gameStatusElement.textContent = `Welcome ${player.name}! Roll to start!`;
+        }
+        
+        drawGame();
+      } catch (error) {
+        console.error('Failed to initialize game display:', error);
+        showNotification('Display initialization failed', 'error');
+      }
+    }
+    
+    // ===== GAME CONTROLS =====
+    function handleDiceClick() {
+      if (!canRoll || gameOver || gamePaused || animatingToken || !gameInitialized) return;
+      
+      triggerHapticSafely('medium');
+      rollDice();
+    }
+    
+    function rollDice() {
+      if (!canRoll || gameOver || gamePaused) return;
+      
+      const diceElement = document.getElementById('dice');
+      if (!diceElement) return;
+      
+      diceElement.classList.add('rolling');
+      canRoll = false;
+      
+      playSoundSafely('dice_roll');
+      
+      let rollCount = 0;
+      const rollDuration = gameSettings.fastMode ? 5 : 8;
+      const rollInterval = setInterval(() => {
+        diceValue = Math.floor(Math.random() * 6) + 1;
+        diceElement.textContent = getDiceEmoji(diceValue);
+        rollCount++;
+        
+        if (rollCount >= rollDuration) {
+          clearInterval(rollInterval);
+          diceElement.classList.remove('rolling');
+          
+          const token = gameTokens[currentPlayerIndex];
+          addMoveToHistory(token.config, `Rolled ${diceValue}`, getDiceEmoji(diceValue));
+          
+          handleDiceRoll();
+        }
+      }, 100);
+    }
+    
+    function getDiceEmoji(value) {
+      const diceEmojis = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+      return diceEmojis[value] || '🎲';
+    }
+    
+    function handleDiceRoll() {
+      const token = gameTokens[currentPlayerIndex];
+      const player = token.config;
+      const statusElement = document.getElementById('gameStatus');
+      
+      if (consecutiveSixes === 0) {
+        turnStartPositions[currentPlayerIndex] = {
+          position: token.position,
+          inHome: token.inHome,
+          homePosition: token.homePosition
+        };
+      }
+      
+      if (diceValue === 6) {
+        consecutiveSixes++;
+        
+        if (consecutiveSixes === 3) {
+          const startPos = turnStartPositions[currentPlayerIndex];
+          token.position = startPos.position;
+          token.inHome = startPos.inHome;
+          token.homePosition = startPos.homePosition;
+          
+          if (statusElement) {
+            statusElement.textContent = `${player.name} rolled 3 sixes! All moves reverted!`;
+            statusElement.className = 'game-status danger';
+          }
+          
+          addMoveToHistory(player, 'Triple 6 - moves reverted!', '⚠️');
+          playSoundSafely('capture');
+          triggerHapticSafely('error');
+          
+          drawGame();
+          
+          setTimeout(() => {
+            nextTurn();
+          }, 2500);
+          return;
+        }
+      } else {
+        consecutiveSixes = 0;
+      }
+      
+      // Handle movement
+      if (token.position === -1) {
+        if (diceValue === 6) {
+          const startPos = startingPositions[token.config.colorIndex];
+          animateTokenMovement(token, startPos, false, -1, () => {
+            token.position = startPos;
+            if (statusElement) {
+              statusElement.textContent = `${player.name} enters the board!`;
+              statusElement.className = 'game-status success';
+            }
+            addMoveToHistory(player, 'Entered the board', '🎯');
+            playSoundSafely('token_move');
+            triggerHapticSafely('success');
+            drawGame();
+            
+            handlePostMoveActions(token, player);
+          });
+        } else {
+          if (statusElement) {
+            statusElement.textContent = `${player.name} needs a 6 to start!`;
+            statusElement.className = 'game-status warning';
+          }
+          setTimeout(() => {
+            nextTurn();
+          }, 1500);
+        }
+      } else {
+        if (canMoveToken(token, diceValue)) {
+          const targetState = calculateTargetState(token, diceValue);
+          
+          animateTokenMovement(token, targetState.position, targetState.inHome, targetState.homePosition, () => {
+            token.position = targetState.position;
+            token.inHome = targetState.inHome;
+            token.homePosition = targetState.homePosition;
+            
+            if (statusElement) {
+              statusElement.textContent = `${player.name} moves ${diceValue} steps!`;
+              statusElement.className = 'game-status';
+            }
+            
+            addMoveToHistory(player, `Moved ${diceValue} steps`, targetState.inHome ? '🏠' : '🎲');
+            playSoundSafely('token_move');
+            triggerHapticSafely('light');
+            
+            checkForCaptures(token);
+            
+            if (!token.inHome) {
+              if (educationalPositions.includes(token.position)) {
+                setTimeout(() => {
+                  showEducationalMessage(token.position);
+                }, 1000);
+                return;
+              }
+              
+              if (safeSpots.includes(token.position)) {
+                setTimeout(() => {
+                  showSafeSpaceMessage(token.position);
+                }, 1000);
+                return;
+              }
+              
+              if (wellPositions.includes(token.position)) {
+                setTimeout(() => {
+                  handleWellPosition(token);
+                }, 1500);
+                return;
+              }
+            }
+            
+            drawGame();
+            handlePostMoveActions(token, player);
+          });
+        } else {
+          if (statusElement) {
+            statusElement.textContent = `${player.name} cannot move!`;
+            statusElement.className = 'game-status warning';
+          }
+          setTimeout(() => {
+            nextTurn();
+          }, 1500);
+        }
+      }
+    }
+    
+    // ===== GAME LOGIC FUNCTIONS =====
+    function checkForCaptures(token) {
+      if (!token.inHome) {
+        gameTokens.forEach((otherToken, index) => {
+          if (index !== currentPlayerIndex && 
+              otherToken.position === token.position && 
+              !otherToken.inHome &&
+              !safeSpots.includes(token.position)) {
+            otherToken.position = -1;
+            otherToken.inHome = false;
+            otherToken.homePosition = -1;
+            
+            addMoveToHistory(token.config, `Captured ${otherToken.config.name}!`, '💥');
+            playSoundSafely('capture');
+            triggerHapticSafely('heavy');
+            
+            setTimeout(() => {
+              const statusElement = document.getElementById('gameStatus');
+              if (statusElement) {
+                statusElement.textContent = `${token.config.name} captured ${otherToken.config.name}!`;
+              }
+              showNotification(`${otherToken.config.name} was captured!`, 'warning');
+            }, 500);
+          }
+        });
+      }
+    }
+    
+    function handlePostMoveActions(token, player) {
+      if (token.inHome && token.homePosition === 5) {
+        gameOver = true;
+        gameEndTime = Date.now();
+        
+        const statusElement = document.getElementById('gameStatus');
+        if (statusElement) {
+          statusElement.textContent = `${player.name} WINS!`;
+          statusElement.classList.add('winner');
+        }
+        
+        addMoveToHistory(player, 'WON THE GAME!', '🏆');
+        playSoundSafely('win');
+        triggerHapticSafely('success');
+        
+        updateWinStatistics(player);
+        showNotification(`${player.name} wins!`, 'success');
+        return;
+      }
+      
+      if (diceValue !== 6) {
+        consecutiveSixes = 0;
+        setTimeout(() => {
+          nextTurn();
+        }, gameSettings.fastMode ? 800 : 1500);
+      } else {
+        canRoll = true;
+        const diceElement = document.getElementById('dice');
+        if (diceElement) {
+          diceElement.textContent = '🎲';
+        }
+        
+        const statusElement = document.getElementById('gameStatus');
+        if (statusElement) {
+          if (consecutiveSixes === 1) {
+            statusElement.textContent = `${player.name} rolled 6! Roll again!`;
+            statusElement.className = 'game-status success';
+          } else if (consecutiveSixes === 2) {
+            statusElement.textContent = `${player.name} rolled 6 again! One more reverts all!`;
+            statusElement.className = 'game-status warning';
+          }
+          
+          if (player.isAI && !gameSettings.autoAI) {
+            statusElement.textContent = `Click dice to roll again for ${player.name} (AI)`;
+            statusElement.className = 'game-status';
+          }
+        }
+        
+        if (player.isAI && gameSettings.autoAI) {
+          setTimeout(() => {
+            if (canRoll && !gamePaused) {
+              rollDice();
+            }
+          }, gameSettings.fastMode ? 800 : 1500);
+        }
+      }
+    }
+    
+    function nextTurn() {
+      if (gameOver) return;
+      
+      consecutiveSixes = 0;
+      currentPlayerIndex = (currentPlayerIndex + 1) % gameTokens.length;
+      const player = gameTokens[currentPlayerIndex].config;
+      
+      const currentPlayerElement = document.getElementById('currentPlayer');
+      if (currentPlayerElement) {
+        currentPlayerElement.textContent = `${player.name}'s Turn${player.isAI ? ' (AI)' : ''}`;
+        currentPlayerElement.style.background = 
+          `linear-gradient(45deg, ${player.color}, ${shadeColor(player.color, -20)})`;
+      }
+      
+      canRoll = true;
+      const statusElement = document.getElementById('gameStatus');
+      const diceElement = document.getElementById('dice');
+      
+      if (player.isAI && gameSettings.autoAI) {
+        if (statusElement) {
+          statusElement.textContent = `AI ${player.name} is thinking...`;
+        }
+        if (diceElement) {
+          diceElement.style.opacity = '0.7';
+        }
+        aiTurn();
+      } else {
+        if (statusElement) {
+          statusElement.textContent = player.isAI ? 
+            `Click to roll for ${player.name}!` : 'Roll the dice!';
+          statusElement.className = 'game-status';
+        }
+        if (diceElement) {
+          diceElement.style.opacity = '1';
+        }
+      }
+      
+      diceValue = 0;
+      if (diceElement) {
+        diceElement.textContent = '🎲';
+      }
+      
+      drawGame();
+    }
+    
+    function aiTurn() {
+      if (gamePaused || gameOver) return;
+      
+      const token = gameTokens[currentPlayerIndex];
+      if (!token.config.isAI) return;
+      
+      const baseDelay = gameSettings.fastMode ? 500 : 1200;
+      const difficultyMultiplier = {
+        'easy': 0.8,
+        'medium': 1.0,
+        'hard': 1.5
+      };
+      
+      const delay = baseDelay * difficultyMultiplier[token.config.difficulty];
+      
+      // Show AI thinking animation
+      const statusElement = document.getElementById('gameStatus');
+      let dots = '';
+      const thinkingInterval = setInterval(() => {
+        dots = dots.length >= 3 ? '' : dots + '.';
+        if (statusElement) {
+          statusElement.textContent = `${token.config.name} is thinking${dots}`;
+        }
+      }, 200);
+      
+      setTimeout(() => {
+        clearInterval(thinkingInterval);
+        if (canRoll && !gamePaused) {
+          rollDice();
+        }
+      }, delay);
+    }
+    
+    function makeAIDecision(token) {
+      const difficulty = token.config.difficulty;
+      const baseRisk = {
+        'easy': 0.3,    
+        'medium': 0.6, 
+        'hard': 0.8    
+      };
+      
+      let riskLevel = Math.random();
+      let caution = baseRisk[difficulty];
+      
+      // Adjust based on game state
+      if (token.inHome || token.position > 45) {
+        caution += 0.2;
+      }
+      
+      const tokensOut = gameTokens.filter(t => 
+        t.config.colorIndex === token.config.colorIndex && t.position !== -1).length;
+      
+      if (tokensOut === 1) {
+        caution += 0.15;
+      }
+      
+      // Hard AI considers opponent positions
+      if (difficulty === 'hard') {
+        const nearbyOpponents = gameTokens.filter(t => 
+          t.config.colorIndex !== token.config.colorIndex && 
+          Math.abs(t.position - token.position) < 6).length;
+        
+        if (nearbyOpponents > 0) {
+          caution += 0.1;
+        }
+      }
+      
+      return riskLevel > caution;
+    }
+    
+    function calculateTargetState(token, steps) {
+      if (token.inHome) {
+        const newHomePos = Math.min(token.homePosition + steps, 5);
+        return { 
+          position: token.position, 
+          inHome: true, 
+          homePosition: newHomePos,
+          isValid: true 
+        };
+      }
+      
+      const homeEntry = (startingPositions[token.config.colorIndex] + 51) % 52;
+      const currentPos = token.position;
+      
+      let stepsToHome;
+      if (homeEntry >= currentPos) {
+        stepsToHome = homeEntry - currentPos + 1;
+      } else {
+        stepsToHome = (52 - currentPos) + homeEntry + 1;
+      }
+      
+      if (steps >= stepsToHome) {
+        const remainingSteps = steps - stepsToHome;
+        const finalHomePos = Math.min(remainingSteps, 5);
+        return { 
+          position: homeEntry, 
+          inHome: true, 
+          homePosition: finalHomePos,
+          isValid: true 
+        };
+      } else {
+        const newPosition = (currentPos + steps) % 52;
+        return { 
+          position: newPosition, 
+          inHome: false, 
+          homePosition: -1,
+          isValid: true 
+        };
+      }
+    }
+    
+    function animateTokenMovement(token, targetPosition, targetInHome, targetHomePosition, callback) {
+      try {
+        const path = calculateMovementPath(token, targetPosition, targetInHome, targetHomePosition);
+        const animationSpeed = gameSettings.fastMode ? 80 : 150;
+        animatingToken = token;
+        
+        let step = 0;
+        const animationInterval = setInterval(() => {
+          try {
+            if (step >= path.length || !animatingToken) {
+              clearInterval(animationInterval);
+              animatingToken = null;
+              if (callback) callback();
+              return;
+            }
+            
+            drawBoard();
+            drawTokens();
+            
+            const coord = path[step];
+            drawTokenAt(coord, token.config.color, true, token.config.name.charAt(0));
+            
+            step++;
+          } catch (error) {
+            console.error('Animation step failed:', error);
+            clearInterval(animationInterval);
+            animatingToken = null;
+            if (callback) callback();
+          }
+        }, animationSpeed);
+      } catch (error) {
+        console.error('Animation failed:', error);
+        animatingToken = null;
+        if (callback) callback();
+      }
+    }
+    
+    function calculateMovementPath(token, targetPosition, targetInHome, targetHomePosition) {
+      const path = [];
+      
+      try {
+        if (token.position === -1) {
+          const zones = [
+            { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+            { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+          ];
+          const zone = zones[token.config.colorIndex];
+          path.push([zone.x + 3 * cell, zone.y + 3 * cell]);
+          path.push(pathCoordinates[targetPosition]);
+          return path;
+        }
+        
+        if (token.inHome && targetInHome) {
+          for (let i = token.homePosition + 1; i <= targetHomePosition; i++) {
+            path.push(homePaths[token.config.colorIndex][i]);
+          }
+          return path;
+        }
+        
+        if (!token.inHome && targetInHome) {
+          const homeEntry = (startingPositions[token.config.colorIndex] + 51) % 52;
+          
+          for (let i = token.position + 1; i <= homeEntry; i++) {
+            path.push(pathCoordinates[i % 52]);
+          }
+          
+          for (let i = 0; i <= targetHomePosition; i++) {
+            path.push(homePaths[token.config.colorIndex][i]);
+          }
+          
+          return path;
+        }
+        
+        if (!token.inHome && !targetInHome) {
+          for (let i = 1; i <= diceValue; i++) {
+            const pos = (token.position + i) % 52;
+            path.push(pathCoordinates[pos]);
+          }
+          return path;
+        }
+      } catch (error) {
+        console.error('Path calculation failed:', error);
+        // Return a simple fallback path
+        if (targetPosition !== undefined && pathCoordinates[targetPosition]) {
+          path.push(pathCoordinates[targetPosition]);
+        }
+      }
+      
+      return path;
+    }
+    
+    function canMoveToken(token, steps) {
+      if (token.inHome) {
+        return token.homePosition + steps <= 5;
+      }
+      return true;
+    }
+    
+    // ===== WELL & MODAL SYSTEMS =====
+    function handleWellPosition(token) {
+      const player = token.config;
+      
+      if (player.isAI) {
+        const aiChoice = makeAIDecision(token);
+        
+        const statusElement = document.getElementById('gameStatus');
+        if (statusElement) {
+          if (aiChoice) {
+            statusElement.textContent = `${player.name} chooses wisely!`;
+            statusElement.className = 'game-status success';
+          } else {
+            statusElement.textContent = `${player.name} makes a poor choice!`;
+            statusElement.className = 'game-status warning';
+          }
+        }
+        
+        addMoveToHistory(player, `Well challenge - ${aiChoice ? 'Success' : 'Failed'}!`, aiChoice ? '✨' : '💀');
+        
+        setTimeout(() => {
+          handleWellChoice(token, aiChoice);
+        }, 1500);
+      } else {
+        showWellQuestion(token);
+      }
+    }
+    
+    function showWellQuestion(token) {
+      const questionIndex = Math.floor(Math.random() * wellQuestions.length);
+      const question = wellQuestions[questionIndex];
+      
+      const questionTextElement = document.getElementById('questionText');
+      const questionModalElement = document.getElementById('questionModal');
+      const questionEmojiElement = document.getElementById('questionEmoji');
+      
+      if (questionTextElement) questionTextElement.textContent = question.text;
+      if (questionEmojiElement) questionEmojiElement.textContent = question.emoji;
+      if (questionModalElement) questionModalElement.style.display = 'flex';
+      
+      currentQuestionToken = token;
+      triggerHapticSafely('medium');
+    }
+    
+    function handleImageClick(event) {
+      if (!currentQuestionToken) return;
+      
+      playSoundSafely('button_click');
+      triggerHapticSafely('light');
+      
+      const rect = event.target.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const isLeftSide = clickX < rect.width / 2;
+      const token = currentQuestionToken;
+      
+      const questionModalElement = document.getElementById('questionModal');
+      if (questionModalElement) {
+        questionModalElement.style.display = 'none';
+      }
+      currentQuestionToken = null;
+      
+      handleWellChoice(token, isLeftSide);
+    }
+    
+    function handleWellChoice(token, isGoodChoice) {
+      const statusElement = document.getElementById('gameStatus');
+      
+      if (isGoodChoice) {
+        const newPos = (token.position + 1) % 52;
+        animateTokenMovement(token, newPos, false, -1, () => {
+          token.position = newPos;
+          if (statusElement) {
+            statusElement.textContent = `${token.config.name} chose wisely! Bonus step forward!`;
+            statusElement.className = 'game-status success';
+          }
+          addMoveToHistory(token.config, 'Well challenge - Success!', '✨');
+          playSoundSafely('token_move');
+          triggerHapticSafely('success');
+          drawGame();
+          
+          setTimeout(() => {
+            nextTurn();
+          }, 2000);
+        });
+      } else {
+        animateTokenMovement(token, -1, false, -1, () => {
+          token.position = -1;
+          token.inHome = false;
+          token.homePosition = -1;
+          if (statusElement) {
+            statusElement.textContent = `${token.config.name} fell into the well! Back to start!`;
+            statusElement.className = 'game-status danger';
+          }
+          addMoveToHistory(token.config, 'Well challenge - Failed!', '💀');
+          playSoundSafely('capture');
+          triggerHapticSafely('error');
+          drawGame();
+          
+          setTimeout(() => {
+            nextTurn();
+          }, 2000);
+        });
+      }
+    }
+    
+    function showSafeSpaceMessage(position) {
+      const safeIndex = safeSpots.indexOf(position);
+      const message = safeSpaceMessages[safeIndex % safeSpaceMessages.length];
+      
+      const safeSpaceTextElement = document.getElementById('safeSpaceText');
+      const safeSpaceModalElement = document.getElementById('safeSpaceModal');
+      
+      if (safeSpaceTextElement) safeSpaceTextElement.textContent = message.text;
+      if (safeSpaceModalElement) safeSpaceModalElement.style.display = 'flex';
+      
+      currentSafeSpaceToken = gameTokens[currentPlayerIndex];
+      
+      addMoveToHistory(gameTokens[currentPlayerIndex].config, 'Entered safe zone!', '🛡️');
+      showNotification('Safe zone reached!', 'success');
+      triggerHapticSafely('light');
+      
+      // Auto-close for AI players
+      if (gameTokens[currentPlayerIndex].config.isAI) {
+        setTimeout(() => {
+          closeSafeSpaceModal();
+        }, 3000);
+      }
+    }
+    
+    function closeSafeSpaceModal() {
+      playSoundSafely('button_click');
+      const safeSpaceModalElement = document.getElementById('safeSpaceModal');
+      if (safeSpaceModalElement) {
+        safeSpaceModalElement.style.display = 'none';
+      }
+      
+      if (currentSafeSpaceToken) {
+        const token = currentSafeSpaceToken;
+        const player = token.config;
+        currentSafeSpaceToken = null;
+        
+        const statusElement = document.getElementById('gameStatus');
+        if (statusElement) {
+          statusElement.textContent = `${player.name} is safe from capture!`;
+          statusElement.className = 'game-status success';
+        }
+        
+        drawGame();
+        
+        setTimeout(() => {
+          handlePostMoveActions(token, player);
+        }, 1500);
+      }
+    }
+    
+    function showEducationalMessage(position) {
+      const message = positionMessages[position];
+      if (!message) return;
+      
+      const educationalTextElement = document.getElementById('educationalText');
+      const educationalModalElement = document.getElementById('educationalModal');
+      
+      if (educationalTextElement) educationalTextElement.innerHTML = message;
+      if (educationalModalElement) educationalModalElement.style.display = 'flex';
+      
+      currentEducationalToken = gameTokens[currentPlayerIndex];
+      
+      addMoveToHistory(gameTokens[currentPlayerIndex].config, 'Learned about voting!', '📚');
+      showNotification('Election information learned!', 'info');
+      triggerHapticSafely('light');
+      
+      if (gameTokens[currentPlayerIndex].config.isAI) {
+        setTimeout(() => {
+          closeEducationalModal();
+        }, 3000);
+      }
+    }
+    
+    function closeEducationalModal() {
+      playSoundSafely('button_click');
+      const educationalModalElement = document.getElementById('educationalModal');
+      if (educationalModalElement) {
+        educationalModalElement.style.display = 'none';
+      }
+      
+      if (currentEducationalToken) {
+        const token = currentEducationalToken;
+        const player = token.config;
+        currentEducationalToken = null;
+        
+        const statusElement = document.getElementById('gameStatus');
+        if (statusElement) {
+          statusElement.textContent = `${player.name} learned about voting rights!`;
+          statusElement.className = 'game-status success';
+        }
+        
+        drawGame();
+        
+        setTimeout(() => {
+          handlePostMoveActions(token, player);
+        }, 1500);
+      }
+    }
+    
+    // ===== GAME CONTROL FUNCTIONS =====
+    function pauseGame() {
+      playSoundSafely('button_click');
+      triggerHapticSafely('light');
+      
+      gamePaused = !gamePaused;
+      const pauseBtn = document.getElementById('pauseBtn');
+      
+      if (gamePaused) {
+        if (pauseBtn) {
+          pauseBtn.innerHTML = '▶️ Resume';
+        }
+        showNotification('Game paused', 'warning');
+      } else {
+        if (pauseBtn) {
+          pauseBtn.innerHTML = '⏸️ Pause';
+        }
+        showNotification('Game resumed', 'success');
+        
+        if (gameTokens[currentPlayerIndex] && gameTokens[currentPlayerIndex].config.isAI && gameSettings.autoAI) {
+          setTimeout(() => aiTurn(), 1000);
+        }
+      }
+    }
+    
+    function saveGame() {
+      playSoundSafely('button_click');
+      triggerHapticSafely('light');
+      
+      try {
+        const gameState = {
+          gameTokens: gameTokens,
+          currentPlayerIndex: currentPlayerIndex,
+          diceValue: diceValue,
+          consecutiveSixes: consecutiveSixes,
+          moveHistory: moveHistory,
+          gameSettings: gameSettings,
+          gameStartTime: gameStartTime,
+          selectedDifficulty: selectedDifficulty
+        };
+        
+        localStorage.setItem('ludoGameSave', JSON.stringify(gameState));
+        showNotification('Game saved!', 'success');
+      } catch (error) {
+        console.log('Failed to save game:', error);
+        showNotification('Failed to save game', 'error');
+      }
+    }
+    
+    function quitGame() {
+      playSoundSafely('button_click');
+      triggerHapticSafely('medium');
+      
+      if (confirm('Are you sure you want to quit the game?')) {
+        // Update statistics if game was in progress
+        if (gameStartTime && !gameOver) {
+          try {
+            const stats = loadGameStatsSafely();
+            stats.totalGames += 1;
+            saveGameStatsSafely(stats);
+          } catch (error) {
+            console.log('Failed to update stats on quit:', error);
+          }
+        }
+        
+        document.getElementById('gameContainer').style.display = 'none';
+        document.getElementById('setupScreen').style.display = 'flex';
+        showNotification('Game ended', 'info');
+        updateGameStatsDisplay(loadGameStatsSafely());
+      }
+    }
+    
+    function showStats() {
+      playSoundSafely('button_click');
+      const stats = loadGameStatsSafely();
+      
+      let message = `Your Game Statistics:\n\n`;
+      message += `Games Played: ${stats.totalGames}\n`;
+      message += `Wins: ${stats.totalWins}\n`;
+      message += `Win Rate: ${stats.totalGames > 0 ? Math.round((stats.totalWins / stats.totalGames) * 100) : 0}%\n`;
+      message += `Best Time: ${stats.bestTime ? formatTime(stats.bestTime) : 'N/A'}\n`;
+      message += `Win Streak: ${stats.currentWinStreak}`;
+      
+      alert(message);
+    }
+    
+    function showSettings() {
+      playSoundSafely('button_click');
+      
+      // Update settings modal with current values
+      const settingsElements = {
+        settingsAutoAI: document.getElementById('settingsAutoAI'),
+        settingsSoundEffects: document.getElementById('settingsSoundEffects'),
+        settingsFastMode: document.getElementById('settingsFastMode'),
+        settingsHapticFeedback: document.getElementById('settingsHapticFeedback'),
+        masterVolume: document.getElementById('masterVolume'),
+        volumeValue: document.getElementById('volumeValue')
+      };
+      
+      if (settingsElements.settingsAutoAI) settingsElements.settingsAutoAI.checked = gameSettings.autoAI;
+      if (settingsElements.settingsSoundEffects) settingsElements.settingsSoundEffects.checked = gameSettings.soundEffects;
+      if (settingsElements.settingsFastMode) settingsElements.settingsFastMode.checked = gameSettings.fastMode;
+      if (settingsElements.settingsHapticFeedback) settingsElements.settingsHapticFeedback.checked = gameSettings.hapticFeedback;
+      if (settingsElements.masterVolume) settingsElements.masterVolume.value = gameSettings.masterVolume * 100;
+      if (settingsElements.volumeValue) settingsElements.volumeValue.textContent = (gameSettings.masterVolume * 100) + '%';
+      
+      const settingsSheet = document.getElementById('settingsSheet');
+      if (settingsSheet) {
+        settingsSheet.classList.add('show');
+      }
+    }
+    
+    function closeBottomSheet() {
+      playSoundSafely('button_click');
+      
+      // Apply settings changes safely
+      try {
+        const settingsElements = {
+          settingsAutoAI: document.getElementById('settingsAutoAI'),
+          settingsSoundEffects: document.getElementById('settingsSoundEffects'),
+          settingsFastMode: document.getElementById('settingsFastMode'),
+          settingsHapticFeedback: document.getElementById('settingsHapticFeedback')
+        };
+        
+        if (settingsElements.settingsAutoAI) gameSettings.autoAI = settingsElements.settingsAutoAI.checked;
+        if (settingsElements.settingsSoundEffects) gameSettings.soundEffects = settingsElements.settingsSoundEffects.checked;
+        if (settingsElements.settingsFastMode) gameSettings.fastMode = settingsElements.settingsFastMode.checked;
+        if (settingsElements.settingsHapticFeedback) gameSettings.hapticFeedback = settingsElements.settingsHapticFeedback.checked;
+        
+        localStorage.setItem('ludoGameSettings', JSON.stringify(gameSettings));
+      } catch (error) {
+        console.log('Failed to save settings:', error);
+      }
+      
+      const settingsSheet = document.getElementById('settingsSheet');
+      if (settingsSheet) {
+        settingsSheet.classList.remove('show');
+      }
+      
+      showNotification('Settings updated!', 'success');
+    }
+    
+    // ===== DRAWING FUNCTIONS =====
+    function drawBoard() {
+      if (!ctx) return;
+      
+      try {
+        ctx.clearRect(0, 0, size, size);
+        
+        const gradient = ctx.createRadialGradient(size/2, size/2, 0, size/2, size/2, size/2);
+        gradient.addColorStop(0, '#f8f9fa');
+        gradient.addColorStop(1, '#e9ecef');
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+        
+        // Draw colored quadrants
+        ctx.fillStyle = '#4CAF50';
+        ctx.fillRect(0, 0, 6 * cell, 6 * cell);
+        ctx.strokeStyle = '#2E7D32';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(0, 0, 6 * cell, 6 * cell);
+        
+        ctx.fillStyle = '#FFEB3B';
+        ctx.fillRect(9 * cell, 0, 6 * cell, 6 * cell);
+        ctx.strokeStyle = '#F57F17';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(9 * cell, 0, 6 * cell, 6 * cell);
+        
+        ctx.fillStyle = '#F44336';
+        ctx.fillRect(0, 9 * cell, 6 * cell, 6 * cell);
+        ctx.strokeStyle = '#C62828';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(0, 9 * cell, 6 * cell, 6 * cell);
+        
+        ctx.fillStyle = '#2196F3';
+        ctx.fillRect(9 * cell, 9 * cell, 6 * cell, 6 * cell);
+        ctx.strokeStyle = '#1565C0';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(9 * cell, 9 * cell, 6 * cell, 6 * cell);
+        
+        // Gray central areas
+        ctx.fillStyle = '#e0e0e0';
+        ctx.fillRect(6 * cell, 0, 3 * cell, 6 * cell);
+        ctx.fillRect(0, 6 * cell, 6 * cell, 3 * cell);
+        ctx.fillRect(9 * cell, 6 * cell, 6 * cell, 3 * cell);
+        ctx.fillRect(6 * cell, 9 * cell, 3 * cell, 6 * cell);
+        
+        drawGridLines();
+        drawCenterArea();
+        drawHomePaths();
+        drawSpecialSpots();
+      } catch (error) {
+        console.error('Board drawing failed:', error);
+      }
+    }
+    
+    function drawGridLines() {
+      if (!ctx) return;
+      
+      ctx.strokeStyle = '#bbb';
+      ctx.lineWidth = 1;
+      
+      for (let i = 0; i < 16; i++) {
+        ctx.beginPath();
+        ctx.moveTo(i * cell, 0);
+        ctx.lineTo(i * cell, size);
+        ctx.stroke();
+        
+        ctx.beginPath();
+        ctx.moveTo(0, i * cell);
+        ctx.lineTo(size, i * cell);
+        ctx.stroke();
+      }
+    }
+    
+    function drawCenterArea() {
+      if (!ctx) return;
+      
+      ctx.fillStyle = '#f0f0f0';
+      ctx.fillRect(6 * cell, 6 * cell, 3 * cell, 3 * cell);
+      
+      drawTriangle('#4CAF50', [[6 * cell, 6 * cell], [9 * cell, 6 * cell], [7.5 * cell, 7.5 * cell]]);
+      drawTriangle('#FFEB3B', [[9 * cell, 6 * cell], [9 * cell, 9 * cell], [7.5 * cell, 7.5 * cell]]);
+      drawTriangle('#2196F3', [[9 * cell, 9 * cell], [6 * cell, 9 * cell], [7.5 * cell, 7.5 * cell]]);
+      drawTriangle('#F44336', [[6 * cell, 9 * cell], [6 * cell, 6 * cell], [7.5 * cell, 7.5 * cell]]);
+      
+      drawLogo(3 * cell, 3 * cell, cell * 0.6);
+      drawLogo(12 * cell, 3 * cell, cell * 0.6);
+      drawLogo(3 * cell, 12 * cell, cell * 0.6);
+      drawLogo(12 * cell, 12 * cell, cell * 0.6);
+    }
+    
+    function drawLogo(x, y, size) {
+      if (!ctx) return;
+      
+      ctx.save();
+      
+      ctx.fillStyle = '#DAA520';
+      ctx.beginPath();
+      ctx.ellipse(x, y, size * 0.3, size * 0.25, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#8B4513';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(x - size * 0.08, y - size * 0.05, size * 0.06, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = 'black';
+      ctx.beginPath();
+      ctx.arc(x - size * 0.08, y - size * 0.05, size * 0.03, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.fillStyle = '#654321';
+      ctx.beginPath();
+      ctx.arc(x, y + size * 0.05, size * 0.03, 0, Math.PI * 2);
+      ctx.fill();
+      
+      ctx.restore();
+    }
+    
+    function drawHomePaths() {
+      if (!ctx) return;
+      
+      homePaths.forEach((path, playerIndex) => {
+        path.forEach((coord, index) => {
+          if (index < path.length - 1) {
+            const cellSize = cell * 0.8;
+            ctx.fillStyle = homePathColors[playerIndex];
+            ctx.fillRect(coord[0] - cellSize/2, coord[1] - cellSize/2, cellSize, cellSize);
+            
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(coord[0] - cellSize/2, coord[1] - cellSize/2, cellSize, cellSize);
+          }
+        });
+      });
+    }
+    
+    function drawSpecialSpots() {
+      if (!ctx) return;
+      
+      safeSpots.forEach(spotIndex => {
+        const coord = pathCoordinates[spotIndex];
+        drawSafeSpot(coord[0], coord[1]);
+      });
+      
+      wellPositions.forEach(wellIndex => {
+        const coord = pathCoordinates[wellIndex];
+        drawWell(coord[0], coord[1]);
+      });
+      
+      educationalPositions.forEach(eduIndex => {
+        const coord = pathCoordinates[eduIndex];
+        drawEducationalCell(coord[0], coord[1]);
+      });
+    }
+    
+    function drawSafeSpot(x, y) {
+      if (!ctx) return;
+      
+      ctx.beginPath();
+      ctx.arc(x, y, cell * 0.3, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFD700';
+      ctx.fill();
+      ctx.strokeStyle = '#FF8C00';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      drawStar(x, y, 5, cell * 0.15, cell * 0.08, '#FF8C00', '#FF6347');
+    }
+    
+    function drawWell(x, y) {
+      if (!ctx) return;
+      
+      ctx.beginPath();
+      ctx.arc(x, y, cell * 0.3, 0, Math.PI * 2);
+      ctx.fillStyle = '#8B4513';
+      ctx.fill();
+      ctx.strokeStyle = '#654321';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(x, y, cell * 0.22, 0, Math.PI * 2);
+      ctx.fillStyle = '#A0522D';
+      ctx.fill();
+      
+      ctx.font = `bold ${cell * 0.2}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#2F1B14';
+      ctx.fillText('🕳️', x, y);
+    }
+    
+    function drawEducationalCell(x, y) {
+      if (!ctx) return;
+      
+      const cellSize = cell * 0.8;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+      
+      ctx.strokeStyle = '#4A90E2';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x - cellSize/2, y - cellSize/2, cellSize, cellSize);
+      
+      ctx.font = `bold ${cell * 0.2}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#4A90E2';
+      ctx.fillText('📚', x, y);
+    }
+    
+    function drawStar(cx, cy, spikes, outerRadius, innerRadius, fill, stroke) {
+      if (!ctx) return;
+      
+      let rot = Math.PI / 2 * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerRadius);
+      for (let i = 0; i < spikes; i++) {
+        const x1 = cx + Math.cos(rot) * outerRadius;
+        const y1 = cy + Math.sin(rot) * outerRadius;
+        ctx.lineTo(x1, y1);
+        rot += step;
+        const x2 = cx + Math.cos(rot) * innerRadius;
+        const y2 = cy + Math.sin(rot) * innerRadius;
+        ctx.lineTo(x2, y2);
+        rot += step;
+      }
+      ctx.lineTo(cx, cy - outerRadius);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    
+    function drawTriangle(color, points) {
+      if (!ctx) return;
+      
+      ctx.beginPath();
+      ctx.moveTo(...points[0]);
+      ctx.lineTo(...points[1]);
+      ctx.lineTo(...points[2]);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    
+    function drawTokens() {
+      if (!ctx || !gameTokens.length) return;
+      
+      gameTokens.forEach((token, index) => {
+        const player = token.config;
+        const zones = [
+          { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+          { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+        ];
+        
+        if (token.position === -1) {
+          const zone = zones[token.config.colorIndex];
+          const x = zone.x + 3 * cell;
+          const y = zone.y + 3 * cell;
+          drawToken(x, y, player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+        } else if (!token.inHome) {
+          const coord = pathCoordinates[token.position];
+          drawToken(coord[0], coord[1], player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+        } else {
+          const coord = homePaths[token.config.colorIndex][token.homePosition];
+          drawToken(coord[0], coord[1], player.color, index === currentPlayerIndex, player.name.charAt(0), index);
+        }
+        
+        drawFanTokens(token.config.colorIndex, index === currentPlayerIndex);
+      });
+    }
+    
+    function drawToken(x, y, color, isActive, initial, tokenIndex) {
+      if (!ctx) return;
+      
+      ctx.save();
+      
+      if (isActive) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 20;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        
+        const pulse = Math.sin(Date.now() * 0.005) * 0.1 + 1;
+        ctx.scale(pulse, pulse);
+        x /= pulse;
+        y /= pulse;
+      }
+      
+      const radius = cell * 0.35;
+      
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      
+      ctx.strokeStyle = isActive ? '#000' : '#333';
+      ctx.lineWidth = isActive ? 4 : 3;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(x - cell * 0.08, y - cell * 0.08, cell * 0.12, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+      ctx.fill();
+      
+      ctx.fillStyle = '#333';
+      ctx.font = `bold ${cell * 0.2}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initial, x, y);
+      
+      ctx.restore();
+    }
+    
+    function drawTokenAt(coord, color, isActive, initial) {
+      if (!ctx || !coord) return;
+      
+      ctx.save();
+      
+      if (isActive) {
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 15;
+        
+        const bounce = Math.sin(Date.now() * 0.01) * 3;
+        coord[1] -= bounce;
+      }
+      
+      const radius = cell * 0.35;
+      ctx.beginPath();
+      ctx.arc(coord[0], coord[1], radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      
+      ctx.beginPath();
+      ctx.arc(coord[0] - cell * 0.08, coord[1] - cell * 0.08, cell * 0.12, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
+      ctx.fill();
+      
+      ctx.fillStyle = '#333';
+      ctx.font = `bold ${cell * 0.2}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(initial, coord[0], coord[1]);
+      
+      ctx.restore();
+    }
+    
+    function drawFanTokens(colorIndex, isActive) {
+      if (!ctx) return;
+      
+      const zones = [
+        { x: 0, y: 0 }, { x: 9 * cell, y: 0 },
+        { x: 0, y: 9 * cell }, { x: 9 * cell, y: 9 * cell }
+      ];
+      const zone = zones[colorIndex];
+      const color = colorOptions[colorIndex].color;
+      
+      const fanPositions = [
+        [zone.x + 1.5 * cell, zone.y + 1.5 * cell],
+        [zone.x + 4.5 * cell, zone.y + 1.5 * cell],
+        [zone.x + 1.5 * cell, zone.y + 4.5 * cell]
+      ];
+      
+      fanPositions.forEach((pos, index) => {
+        ctx.save();
+        
+        if (isActive) {
+          const time = Date.now() * 0.005;
+          const bounce = Math.sin(time + index * 1.5) * 3;
+          pos[1] += bounce;
+        }
+        
+        ctx.beginPath();
+        ctx.arc(pos[0], pos[1], cell * 0.12, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        
+        if (isActive) {
+          const cheerTexts = ['GO!', 'WIN!', 'YES!'];
+          ctx.font = `bold ${cell * 0.08}px Arial`;
+          ctx.fillStyle = '#333';
+          ctx.textAlign = 'center';
+          ctx.fillText(cheerTexts[index], pos[0], pos[1] - cell * 0.25);
+        }
+        
+        ctx.restore();
+      });
+    }
+    
+    // ===== UI UPDATE FUNCTIONS =====
+    function updateProgressBar() {
+      const progressTrack = document.getElementById('progressTrack');
+      if (!progressTrack || !gameTokens.length) return;
+      
+      progressTrack.innerHTML = '';
+      
+      gameTokens.forEach((token) => {
+        const player = token.config;
+        let progressText = '';
+        let progressClass = '';
+        
+        if (token.position === -1) {
+          progressText = 'HOME';
+          progressClass = 'home';
+        } else if (token.inHome) {
+          if (token.homePosition === 5) {
+            progressText = 'WON!';
+            progressClass = 'winner';
+          } else {
+            progressText = `FINISH-${token.homePosition + 1}/6`;
+            progressClass = 'finish';
+          }
+        } else {
+          const startPos = startingPositions[token.config.colorIndex];
+          let actualProgress = token.position - startPos;
+          if (actualProgress < 0) actualProgress += 52;
+          progressText = `${actualProgress}/51`;
+          progressClass = 'progress';
+        }
+        
+        const progressDiv = document.createElement('div');
+        progressDiv.className = `player-progress ${progressClass}`;
+        progressDiv.style.backgroundColor = player.color;
+        progressDiv.textContent = `${colorOptions[token.config.colorIndex].emoji} ${player.name.split(' ')[0]}: ${progressText}`;
+        progressTrack.appendChild(progressDiv);
+      });
+    }
+    
+    function updateStatusBar() {
+      const statusBar = document.getElementById('statusBar');
+      if (!statusBar || !gameTokens.length) return;
+      
+      let statusHTML = '<div style="font-weight: 700; margin-bottom: 8px; color: #1a237e; font-size: 14px;">GAME STATUS</div>';
+      
+      gameTokens.forEach((token) => {
+        const player = token.config;
+        let status = '';
+        let statusIcon = '';
+        
+        if (token.position === -1) {
+          status = 'Need 6 to start';
+          statusIcon = '🏠';
+        } else if (token.inHome) {
+          if (token.homePosition === 5) {
+            status = 'WINNER!';
+            statusIcon = '👑';
+          } else {
+            status = `Final stretch ${token.homePosition + 1}/6`;
+            statusIcon = '🏠';
+          }
+        } else {
+          if (safeSpots.includes(token.position)) {
+            status = `Safe at ${token.position}`;
+            statusIcon = '⭐';
+          } else if (wellPositions.includes(token.position)) {
+            status = `Well at ${token.position}`;
+            statusIcon = '🕳️';
+          } else {
+            status = `Position ${token.position}`;
+            statusIcon = '🎲';
+          }
+        }
+        
+        const isCurrentPlayer = token.config.colorIndex === currentPlayerIndex;
+        statusHTML += `
+          <div style="margin: 4px 0; padding: 8px; border-radius: 8px; background: ${isCurrentPlayer ? player.color : 'rgba(255,255,255,0.8)'}; border: ${isCurrentPlayer ? '3px solid white' : '2px solid rgba(0,0,0,0.1)'};">
+            <div style="color: ${isCurrentPlayer ? 'white' : '#1a237e'}; font-size: 13px; font-weight: 700; text-shadow: ${isCurrentPlayer ? '1px 1px 2px rgba(0,0,0,0.8)' : 'none'};">
+              ${colorOptions[token.config.colorIndex].emoji} ${player.colorName}${player.isAI ? ' (AI)' : ''}
+            </div>
+            <div style="color: ${isCurrentPlayer ? 'white' : '#666'}; font-size: 11px; font-weight: 600; text-shadow: ${isCurrentPlayer ? '1px 1px 2px rgba(0,0,0,0.8)' : 'none'};">
+              ${statusIcon} ${status}
+            </div>
+          </div>
+        `;
+      });
+      
+      statusBar.innerHTML = statusHTML;
+    }
+    
+    function drawGame() {
+      if (!gameInitialized || !ctx) return;
+      
+      try {
+        requestAnimationFrame(() => {
+          drawBoard();
+          drawTokens();
+          updateProgressBar();
+          updateStatusBar();
+        });
+      } catch (error) {
+        console.error('Game drawing failed:', error);
+      }
+    }
+    
+    // ===== UTILITY FUNCTIONS =====
+    function addMoveToHistory(player, action, details = '') {
+      const move = {
+        player: player.name,
+        action: action,
+        details: details,
+        timestamp: new Date().toLocaleTimeString()
+      };
+      
+      moveHistory.push(move);
+      if (moveHistory.length > 8) {
+        moveHistory.shift();
+      }
+      
+      updateMoveHistory();
+    }
+    
+    function updateMoveHistory() {
+      const historyElement = document.getElementById('moveHistory');
+      if (!historyElement) return;
+      
+      let historyHTML = '<div style="font-weight: bold; text-align: center; margin-bottom: 8px; color: white;">Recent Moves</div>';
+      
+      moveHistory.slice(-4).reverse().forEach(move => {
+        historyHTML += `
+          <div class="move-entry" style="color: white;">
+            <strong>${move.player}:</strong> ${move.action} ${move.details}
+          </div>
+        `;
+      });
+      
+      historyElement.innerHTML = historyHTML;
+    }
+    
+    function updateWinStatistics(winner) {
+      try {
+        const stats = loadGameStatsSafely();
+        const gameDuration = Math.floor((gameEndTime - gameStartTime) / 1000);
+        
+        stats.totalGames += 1;
+        
+        if (!winner.isAI) {
+          stats.totalWins += 1;
+          stats.currentWinStreak += 1;
+          stats.longestWinStreak = Math.max(stats.longestWinStreak, stats.currentWinStreak);
+          
+          if (!stats.bestTime || gameDuration < stats.bestTime) {
+            stats.bestTime = gameDuration;
+          }
+        } else {
+          stats.currentWinStreak = 0;
+        }
+        
+        saveGameStatsSafely(stats);
+      } catch (error) {
+        console.log('Failed to update win statistics:', error);
+      }
+    }
+    
+    function loadGameStatsSafely() {
+      try {
+        const stats = JSON.parse(localStorage.getItem('ludoGameStats') || '{}');
+        const defaultStats = {
+          totalGames: 0,
+          totalWins: 0,
+          bestTime: null,
+          averageTime: 0,
+          longestWinStreak: 0,
+          currentWinStreak: 0
+        };
+        
+        return { ...defaultStats, ...stats };
+      } catch (error) {
+        console.log('Failed to load stats:', error);
+        return {
+          totalGames: 0,
+          totalWins: 0,
+          bestTime: null,
+          averageTime: 0,
+          longestWinStreak: 0,
+          currentWinStreak: 0
+        };
+      }
+    }
+    
+    function saveGameStatsSafely(stats) {
+      try {
+        localStorage.setItem('ludoGameStats', JSON.stringify(stats));
+        updateGameStatsDisplay(stats);
+      } catch (error) {
+        console.log('Failed to save stats:', error);
+      }
+    }
+    
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+    
+    function shadeColor(color, percent) {
+      try {
+        const num = parseInt(color.replace("#",""),16);
+        const amt = Math.round(2.55 * percent);
+        const R = (num >> 16) + amt;
+        const G = (num >> 8 & 0x00FF) + amt;
+        const B = (num & 0x0000FF) + amt;
+        return "#" + (0x1000000 + (R<255?R<1?0:R:255)*0x10000 +
+          (G<255?G<1?0:G:255)*0x100 + (B<255?B<1?0:B:255)).toString(16).slice(1);
+      } catch (error) {
+        return color; // Return original color if shading fails
+      }
+    }
+    
+    // ===== EVENT LISTENERS =====
+    // Remove the old canvas click handler since we now have zoom/pan
+    // canvas.addEventListener('click', handleDiceClick);
+    
+    // Handle keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !gamePaused) {
+        e.preventDefault();
+        handleDiceClick();
+      } else if (e.code === 'KeyP') {
+        pauseGame();
+      } else if (e.code === 'KeyS' && e.ctrlKey) {
+        e.preventDefault();
+        saveGame();
+      }
+    });
+    
+    // Auto-save game state periodically (with error handling)
+    setInterval(() => {
+      try {
+        if (gameTokens.length > 0 && !gameOver && gameInitialized) {
+          saveGame();
+        }
+      } catch (error) {
+        console.log('Auto-save failed:', error);
+      }
+    }, 60000); // Auto-save every minute
+    
+    // Global error handler
+    window.addEventListener('error', (e) => {
+      console.error('Game error:', e.error);
+      
+      // Try to recover gracefully
+      if (!gameInitialized) {
+        showErrorMessage('Game failed to load. Please refresh the page.');
+      }
+    });
+    
+    // Prevent crashes from unhandled promise rejections
+    window.addEventListener('unhandledrejection', (e) => {
+      console.warn('Unhandled promise rejection:', e.reason);
+      e.preventDefault(); // Prevent the default handling
+    });
+  </script>
+</body>
+</html>

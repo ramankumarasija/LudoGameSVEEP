@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>मतदाता लूडो गेम</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 5px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            padding: 10px;
+            max-width: 100%;
+            width: 100%;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+            padding: 5px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 11px;
+            line-height: 1.3;
+            display: none; /* Hide on mobile to save space */
+        }
+
+        .game-board {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            aspect-ratio: 1;
+            background: radial-gradient(circle at center, #ffffff 0%, #f0f8ff 100%);
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .board-path {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .path-square {
+            position: absolute;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 1px solid #2196f3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1976d2;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            line-height: 1;
+            box-shadow: 0 1px 3px rgba(33, 150, 243, 0.3);
+            user-select: none;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            font-size: 8px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .path-square:hover {
+            background: linear-gradient(135deg, #bbdefb, #90caf9);
+            transform: translate(-50%, -50%) scale(1.15);
+            z-index: 15;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.5);
+        }
+
+        .path-square.statement {
+            background: linear-gradient(135deg, #fff3e0, #ffcc02);
+            border-color: #ff9800;
+            color: #f57c00;
+            box-shadow: 0 2px 6px rgba(255, 152, 0, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 2px 6px rgba(255, 152, 0, 0.4);
+            }
+            to {
+                box-shadow: 0 3px 10px rgba(255, 152, 0, 0.6);
+            }
+        }
+
+        .path-square.statement::after {
+            content: '📋';
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            font-size: 8px;
+            background: #ff9800;
+            border-radius: 50%;
+            width: 12px;
+            height: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .home-corner {
+            position: absolute;
+            width: 18%;
+            height: 18%;
+            border: 2px solid;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 8px;
+            color: white;
+            text-align: center;
+            padding: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .home-corner.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .home-red {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            border-color: #d32f2f;
+            top: 2%;
+            left: 2%;
+        }
+        .home-yellow {
+            background: linear-gradient(135deg, #ffeb3b, #fbc02d);
+            border-color: #fbc02d;
+            top: 2%;
+            right: 2%;
+            color: #333;
+        }
+        .home-green {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+            border-color: #388e3c;
+            bottom: 2%;
+            right: 2%;
+        }
+        .home-blue {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+            border-color: #1976d2;
+            bottom: 2%;
+            left: 2%;
+        }
+
+        .center-home {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15%;
+            height: 15%;
+            background: linear-gradient(45deg, #f44336, #ffeb3b, #4caf50, #2196f3);
+            border: 2px solid #333;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 6px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .corner-numbers {
+            position: absolute;
+            width: 5%;
+            height: 5%;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            border: 1px solid #f57c00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .corner-1 { top: 21%; left: 8%; }
+        .corner-2 { top: 21%; right: 8%; }
+        .corner-3 { bottom: 21%; right: 8%; }
+        .corner-4 { bottom: 21%; left: 8%; }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+
+        .dice-container {
+            text-align: center;
+        }
+
+        .dice {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #ffffff, #f5f5f5);
+            border: 2px solid #2c3e50;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 auto 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            user-select: none;
+        }
+
+        .dice:hover:not(.disabled) {
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            transform: scale(1.05);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+
+        .dice.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #95a5a6;
+        }
+
+        .dice.rolling {
+            animation: roll 0.6s ease-in-out;
+        }
+
+        @keyframes roll {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1.15); }
+            75% { transform: rotate(270deg) scale(1.1); }
+        }
+
+        .player-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .player-card {
+            background: white;
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 11px;
+        }
+
+        .player-card.active {
+            transform: scale(1.02);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            border-width: 3px;
+        }
+
+        .player-card h3 {
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+
+        .player-card p {
+            margin: 2px 0;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .player-red { border-color: #f44336; }
+        .player-yellow { border-color: #ffeb3b; }
+        .player-green { border-color: #4caf50; }
+        .player-blue { border-color: #2196f3; }
+
+        .statement-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+            padding: 10px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            max-width: 350px;
+            width: 95%;
+            text-align: center;
+            animation: modalSlide 0.4s ease-out;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(-30px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .modal-statement {
+            color: #34495e;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            text-align: left;
+            padding: 12px;
+            background: linear-gradient(135deg, #f9f9f9, #ecf0f1);
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .modal-button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .modal-button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f639c);
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.4);
+        }
+
+        .game-status {
+            text-align: center;
+            margin: 8px 0;
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .winner-announcement {
+            background: linear-gradient(45deg, #f39c12, #e74c3c);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            display: none;
+            animation: celebration 2s infinite;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .player-token {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            z-index: 25;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: 16px;
+            height: 16px;
+            font-size: 8px;
+        }
+
+        .token-red { background: linear-gradient(135deg, #f44336, #d32f2f); }
+        .token-yellow { background: linear-gradient(135deg, #ffeb3b, #fbc02d); color: #333; }
+        .token-green { background: linear-gradient(135deg, #4caf50, #388e3c); }
+        .token-blue { background: linear-gradient(135deg, #2196f3, #1976d2); }
+
+        .highlighted {
+            animation: pulse 1.5s infinite;
+            z-index: 30;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255,255,255,0.7);
+            }
+            70% {
+                transform: scale(1.4);
+                box-shadow: 0 0 0 8px rgba(255,255,255,0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255,255,255,0);
+            }
+        }
+
+        .setup-screen {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .setup-screen h2 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+
+        .player-count-selector {
+            margin: 20px 0;
+        }
+
+        .player-count-selector p {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #34495e;
+        }
+
+        .player-count-selector button {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 13px;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .player-count-selector button.active {
+            background: linear-gradient(135deg, #2980b9, #1f639c);
+            transform: scale(1.05);
+            box-shadow: 0 3px 8px rgba(52, 152, 219, 0.4);
+        }
+
+        .player-count-selector button:hover {
+            background: linear-gradient(135deg, #2980b9, #1f639c);
+            transform: translateY(-1px);
+        }
+
+        .setup-button {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            box-shadow: 0 3px 6px rgba(46, 204, 113, 0.3);
+        }
+
+        .setup-button:hover {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(46, 204, 113, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #ecf0f1;
+            border-radius: 2px;
+            margin: 8px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.8s ease;
+            border-radius: 2px;
+        }
+
+        .loading-spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile optimizations for 5.5" screens */
+        @media (max-width: 414px) and (max-height: 736px) {
+            .game-container {
+                padding: 8px;
+                margin: 2px;
+                border-radius: 12px;
+            }
+
+            .header h1 {
+                font-size: 14px;
+                margin-bottom: 3px;
+            }
+
+            .game-board {
+                max-width: 280px;
+            }
+
+            .dice {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .player-info {
+                gap: 6px;
+            }
+
+            .player-card {
+                padding: 6px;
+                font-size: 10px;
+            }
+
+            .player-card h3 {
+                font-size: 11px;
+            }
+
+            .player-card p {
+                font-size: 9px;
+            }
+
+            .modal-content {
+                padding: 15px;
+                max-width: 300px;
+            }
+
+            .modal-title {
+                font-size: 14px;
+            }
+
+            .modal-statement {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .home-corner {
+                font-size: 7px;
+            }
+
+            .center-home {
+                font-size: 5px;
+            }
+
+            .game-status {
+                font-size: 12px;
+                margin: 5px 0;
+            }
+
+            .path-square {
+                width: 16px;
+                height: 16px;
+                font-size: 6px;
+            }
+
+            .player-token {
+                width: 14px;
+                height: 14px;
+                font-size: 7px;
+            }
+        }
+
+        /* Extra small screens */
+        @media (max-width: 360px) {
+            .game-board {
+                max-width: 260px;
+            }
+
+            .dice {
+                width: 35px;
+                height: 35px;
+                font-size: 14px;
+            }
+
+            .path-square {
+                width: 14px;
+                height: 14px;
+                font-size: 5px;
+            }
+
+            .player-token {
+                width: 12px;
+                height: 12px;
+                font-size: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="header">
+        <h1>मतदाता लूडो गेम</h1>
+        <p>भारत निर्वाचन आयोग - मतदान जागरूकता</p>
+    </div>
+
+    <div id="setupScreen" class="setup-screen">
+        <h2>🎮 खेल सेटअप</h2>
+        <div class="player-count-selector">
+            <p>खिलाड़ियों की संख्या चुनें:</p>
+            <button onclick="setPlayerCount(2, event)">2 खिलाड़ी</button>
+            <button onclick="setPlayerCount(3, event)">3 खिलाड़ी</button>
+            <button onclick="setPlayerCount(4, event)" class="active">4 खिलाड़ी</button>
+        </div>
+        <div class="loading-spinner" id="loadingSpinner"></div>
+        <button class="setup-button" onclick="startGame()">🚀 खेल शुरू करें</button>
+    </div>
+
+    <div id="gameScreen" style="display: none;">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="game-board">
+            <div class="board-path" id="boardPath"></div>
+
+            <div class="corner-numbers corner-1">1</div>
+            <div class="corner-numbers corner-2">2</div>
+            <div class="corner-numbers corner-3">3</div>
+            <div class="corner-numbers corner-4">4</div>
+
+            <div class="home-corner home-red">
+                <div>🏠 लाल</div>
+            </div>
+            <div class="home-corner home-yellow">
+                <div>🏠 पीला</div>
+            </div>
+            <div class="home-corner home-green">
+                <div>🏠 हरा</div>
+            </div>
+            <div class="home-corner home-blue">
+                <div>🏠 नीला</div>
+            </div>
+
+            <div class="center-home">🏆<br>HOME</div>
+        </div>
+
+        <div class="game-controls">
+            <div class="dice-container">
+                <div class="dice" id="dice" onclick="rollDice()">🎲</div>
+                <div>पासा फेंकें</div>
+            </div>
+        </div>
+
+        <div class="game-status" id="gameStatus">🔴 लाल खिलाड़ी की बारी</div>
+
+        <div class="player-info" id="playerInfo"></div>
+
+        <div id="winnerAnnouncement" class="winner-announcement"></div>
+    </div>
+
+    <div class="statement-modal" id="statementModal">
+        <div class="modal-content">
+            <h2 class="modal-title">📋 मतदान जागरूकता</h2>
+            <p class="modal-statement" id="modalStatement"></p>
+            <button class="modal-button" onclick="closeModal()">✅ खेल जारी रखें</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Game configuration
+    const CONFIG = {
+        TOTAL_POSITIONS: 48,
+        STATEMENT_POSITIONS: [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48],
+        ANIMATION_DELAY: 200,
+        DICE_ROLL_DURATION: 600,
+        MODAL_DELAY: 300,
+        MAX_ATTEMPTS: 100
+    };
+
+    // Game state
+    const gameState = {
+        currentPlayer: 0,
+        playerCount: 4,
+        players: [],
+        gameBoard: [],
+        winner: null,
+        diceValue: 1,
+        tokens: [],
+        isModalOpen: false,
+        isDiceEnabled: true,
+        isAnimating: false,
+        gameProgress: 0
+    };
+
+    // Enhanced voting awareness statements
+    const votingStatements = [
+        "🦮 दृष्टिबाधित नागरिकों की सुविधा के लिए ईवीएम पर ब्रेल में लिखा होता है।",
+        "👩 महिलाओं के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।",
+        "♿ विकलांग नागरिक मतदान केंद्र में एक सहायक को ले जा सकते हैं।",
+        "📋 आदर्श आचार संहिता का पालन सभी मतदाताओं का दायित्व है।",
+        "⭐ विकलांग नागरिकों को मतदान केंद्र में वरीयता दी जाती है।",
+        "🚻 महिलाओं के लिए मतदान केंद्र में अलग शौचालय की सुविधा होती है।",
+        "🏞️ आदिवासियों को मतदान की जानकारी देने के लिए भारत निर्वाचन आयोग विशेष जागरूकता अभियान चलाता है।",
+        "🏔️ आदिवासी क्षेत्रों में मतदान कराने के लिए भारत निर्वाचन आयोग विशेष तैयारी करता है।",
+        "🛡️ संवेदनशील क्षेत्रों में मतदान केंद्र की सुरक्षा के लिए विशेष व्यवस्था की जाती है।",
+        "♿ वरिष्ठ नागरिकों के लिए मतदान केंद्रों में व्हील चेयर की सुविधा होती है।",
+        "📱 नो योर कैंडिडेट ऐप से अपने बूथ, बीएलओ और उम्मीदवार की जानकारी पाएं।",
+        "👴 वरिष्ठ नागरिकों के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।",
+        "♿ विकलांग नागरिकों के लिए मतदान केंद्र में व्हील चेयर की सुविधा होती है।",
+        "🔄 विकलांग नागरिकों के लिए मतदान केंद्र में रैंप की सुविधा होती है।",
+        "📍 मतदान केंद्र अधिकतम 2 किलोमीटर की दूरी पर बनाये जाते हैं।",
+        "📲 वोटर हेल्प लाईन ऐप से मतदाता सूची में अपना नाम देखें और EPIC डाउनलोड करें।"
+    ];
+
+    // Player configuration
+    const playerConfig = {
+        colors: ['red', 'yellow', 'green', 'blue'],
+        names: ['🔴 लाल खिलाड़ी', '🟡 पीला खिलाड़ी', '🟢 हरा खिलाड़ी', '🔵 नीला खिलाड़ी'],
+        emojis: ['🔴', '🟡', '🟢', '🔵']
+    };
+
+    // Utility functions
+    const utils = {
+        debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        },
+
+        showLoading(show = true) {
+            const spinner = document.getElementById('loadingSpinner');
+            if (spinner) {
+                spinner.style.display = show ? 'block' : 'none';
+            }
+        },
+
+        updateProgress() {
+            const totalSteps = CONFIG.TOTAL_POSITIONS * gameState.playerCount;
+            const completedSteps = gameState.players.reduce((sum, player) => sum + player.position, 0);
+            const progress = Math.min((completedSteps / totalSteps) * 100, 100);
+
+            const progressFill = document.getElementById('progressFill');
+            if (progressFill) {
+                progressFill.style.width = `${progress}%`;
+            }
+            gameState.gameProgress = progress;
+        },
+
+        playSound(type) {
+            // Placeholder for sound effects
+            console.log(`Playing sound: ${type}`);
+        }
+    };
+
+    // Setup functions
+    function setPlayerCount(count, event) {
+        gameState.playerCount = count;
+        document.querySelectorAll('.player-count-selector button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        utils.playSound('click');
+    }
+
+    async function startGame() {
+        utils.showLoading(true);
+
+        // Simulate loading time
+        await new Promise(resolve => setTimeout(resolve, 500));
+
+        document.getElementById('setupScreen').style.display = 'none';
+        document.getElementById('gameScreen').style.display = 'block';
+
+        // Reset game state
+        Object.assign(gameState, {
+            currentPlayer: 0,
+            winner: null,
+            isModalOpen: false,
+            isDiceEnabled: true,
+            isAnimating: false,
+            gameProgress: 0
+        });
+
+        await initializeGame();
+        utils.showLoading(false);
+        utils.playSound('gameStart');
+    }
+
+    async function initializeGame() {
+        initializePlayers();
+        await createGameBoard();
+        createPlayerTokens();
+        updatePlayerInfo();
+        updateGameStatus();
+        utils.updateProgress();
+    }
+
+    function initializePlayers() {
+        gameState.players = [];
+        for (let i = 0; i < gameState.playerCount; i++) {
+            gameState.players.push({
+                id: i,
+                name: playerConfig.names[i],
+                color: playerConfig.colors[i],
+                emoji: playerConfig.emojis[i],
+                position: 0,
+                inHome: false,
+                token: null,
+                turnsPlayed: 0,
+                statementsRead: 0
+            });
+        }
+    }
+
+    async function createGameBoard() {
+        const boardPath = document.getElementById('boardPath');
+        boardPath.innerHTML = '';
+        gameState.gameBoard = [];
+
+        // Generate board positions
+        const positions = generateBoardPositions();
+
+        for (let i = 0; i < CONFIG.TOTAL_POSITIONS; i++) {
+            const square = createPathSquare(i, positions[i]);
+            boardPath.appendChild(square);
+            gameState.gameBoard.push({
+                element: square,
+                position: i + 1,
+                x: positions[i].x,
+                y: positions[i].y
+            });
+        }
+    }
+
+    function generateBoardPositions() {
+        const positions = [];
+        const centerX = 50; // Board center X
+        const centerY = 50; // Board center Y
+
+        // Spiral parameters - creating a galaxy-like spiral
+        const totalPositions = CONFIG.TOTAL_POSITIONS;
+        const spiralTurns = 3; // Number of complete spiral turns
+        const maxRadius = 40; // Maximum distance from center (40% of board)
+        const minRadius = 12; // Minimum distance from center (near HOME)
+
+        for (let i = 0; i < totalPositions; i++) {
+            // Calculate spiral parameters
+            const progress = i / (totalPositions - 1); // 0 to 1
+            const angle = progress * spiralTurns * 2 * Math.PI; // Spiral angle
+
+            // Radius decreases as we progress (spiral inward)
+            const radius = maxRadius - (progress * (maxRadius - minRadius));
+
+            // Add some variation to make it more organic
+            const angleVariation = Math.sin(progress * 6) * 0.2; // Small angle wobble
+            const radiusVariation = Math.sin(progress * 8) * 2; // Small radius wobble
+
+            const finalAngle = angle + angleVariation;
+            const finalRadius = radius + radiusVariation;
+
+            // Convert polar to cartesian coordinates
+            const x = centerX + finalRadius * Math.cos(finalAngle);
+            const y = centerY + finalRadius * Math.sin(finalAngle);
+
+            // Ensure positions stay within board bounds
+            const boundedX = Math.max(5, Math.min(95, x));
+            const boundedY = Math.max(5, Math.min(95, y));
+
+            positions.push({
+                x: boundedX,
+                y: boundedY,
+                angle: finalAngle,
+                radius: finalRadius
+            });
+        }
+
+        return positions;
+    }
+
+    function createPathSquare(index, position) {
+        const square = document.createElement('div');
+        square.className = 'path-square';
+        square.style.left = position.x + '%';
+        square.style.top = position.y + '%';
+        square.textContent = (index + 1).toString();
+        square.dataset.position = index + 1;
+
+        if (CONFIG.STATEMENT_POSITIONS.includes(index + 1)) {
+            square.classList.add('statement');
+            const statementIndex = CONFIG.STATEMENT_POSITIONS.indexOf(index + 1);
+            square.dataset.statement = votingStatements[statementIndex];
+            square.title = "बहुत रोचक जानकारी छिपी है आपके लिए!! ";
+        }
+
+        // Enhanced click handler with debouncing
+        square.addEventListener('click', utils.debounce(function() {
+            if (this.dataset.statement && !gameState.isModalOpen) {
+                showStatement(this.dataset.statement);
+                utils.playSound('statement');
+            }
+        }, 300));
+
+        return square;
+    }
+
+    function createPlayerTokens() {
+        const boardPath = document.getElementById('boardPath');
+        gameState.tokens = [];
+
+        // Clear existing tokens
+        document.querySelectorAll('.player-token').forEach(token => token.remove());
+
+        for (let i = 0; i < gameState.playerCount; i++) {
+            const token = createPlayerToken(i);
+            boardPath.appendChild(token);
+            gameState.tokens.push(token);
+            gameState.players[i].token = token;
+            positionToken(gameState.players[i]);
+        }
+    }
+
+    function createPlayerToken(playerId) {
+        const token = document.createElement('div');
+        token.className = `player-token token-${playerConfig.colors[playerId]}`;
+        token.textContent = (playerId + 1).toString();
+        token.dataset.playerId = playerId;
+        token.title = `${playerConfig.names[playerId]} का गोटी`;
+
+        // Add hover effect
+        token.addEventListener('mouseenter', () => {
+            if (!gameState.isAnimating) {
+                token.style.transform = 'scale(1.2)';
+            }
+        });
+
+        token.addEventListener('mouseleave', () => {
+            if (!gameState.isAnimating) {
+                token.style.transform = 'scale(1)';
+            }
+        });
+
+        return token;
+    }
+
+    function positionToken(player) {
+        if (!player.token) return;
+
+        if (player.inHome) {
+            // Position in center home
+            player.token.style.left = '50%';
+            player.token.style.top = '50%';
+            player.token.style.display = 'block';
+            player.token.style.zIndex = '25';
+            player.token.style.transform = 'translate(-50%, -50%) scale(1.2)';
+        }
+        else if (player.position === 0) {
+            // Position at starting corner
+            const cornerPositions = [
+                {x: 11, y: 25}, // Red - top-left
+                {x: 89, y: 25}, // Yellow - top-right
+                {x: 89, y: 75}, // Green - bottom-right
+                {x: 11, y: 75}  // Blue - bottom-left
+            ];
+
+            const pos = cornerPositions[player.id];
+            player.token.style.left = `${pos.x}%`;
+            player.token.style.top = `${pos.y}%`;
+            player.token.style.display = 'block';
+            player.token.style.zIndex = '20';
+            player.token.style.transform = 'translate(-50%, -50%)';
+        }
+        else {
+            // Position on path
+            const position = player.position - 1;
+            if (position >= 0 && position < gameState.gameBoard.length) {
+                const square = gameState.gameBoard[position];
+                player.token.style.left = `${square.x}%`;
+                player.token.style.top = `${square.y}%`;
+                player.token.style.display = 'block';
+                player.token.style.zIndex = '20';
+                player.token.style.transform = 'translate(-50%, -50%)';
+            }
+        }
+    }
+
+    function updatePlayerInfo() {
+        const playerInfo = document.getElementById('playerInfo');
+        playerInfo.innerHTML = '';
+
+        gameState.players.forEach((player, index) => {
+            const card = document.createElement('div');
+            card.className = `player-card player-${player.color}`;
+            if (index === gameState.currentPlayer && !gameState.winner) {
+                card.classList.add('active');
+            }
+
+            const progressWidth = (player.position / CONFIG.TOTAL_POSITIONS) * 100;
+
+            card.innerHTML = `
+                <h3>${player.name}</h3>
+                <p>स्थिति: ${player.position}/${CONFIG.TOTAL_POSITIONS}</p>
+                <div style="width: 100%; height: 4px; background: #ecf0f1; border-radius: 2px; margin: 5px 0;">
+                    <div style="width: ${progressWidth}%; height: 100%; background: ${player.color}; border-radius: 2px; transition: width 0.3s ease;"></div>
+                </div>
+                <p>${player.inHome ? '🏆 घर पहुंच गया!' : '🎮 खेल में है'}</p>
+                <small>पारी: ${player.turnsPlayed} | जानकारी: ${player.statementsRead}</small>
+            `;
+
+            playerInfo.appendChild(card);
+        });
+
+        // Highlight active player's home corner
+        document.querySelectorAll('.home-corner').forEach(corner => {
+            corner.classList.remove('active');
+        });
+
+        if (!gameState.winner) {
+            const activeCorner = document.querySelector(`.home-${gameState.players[gameState.currentPlayer].color}`);
+            if (activeCorner) {
+                activeCorner.classList.add('active');
+            }
+        }
+    }
+
+    function updateGameStatus() {
+        const status = document.getElementById('gameStatus');
+        if (gameState.winner) {
+            status.innerHTML = `🎉 ${gameState.winner.name} जीत गया! 🎉`;
+            status.style.color = gameState.winner.color;
+        } else {
+            const currentPlayerData = gameState.players[gameState.currentPlayer];
+            status.innerHTML = `${currentPlayerData.emoji} ${currentPlayerData.name} की बारी`;
+            status.style.color = currentPlayerData.color;
+        }
+    }
+
+    // Dice rolling with animations
+    function rollDice() {
+        if (gameState.winner || gameState.isModalOpen || !gameState.isDiceEnabled || gameState.isAnimating) {
+            return;
+        }
+
+        gameState.isDiceEnabled = false;
+        gameState.isAnimating = true;
+
+        const dice = document.getElementById('dice');
+        dice.classList.add('rolling', 'disabled');
+
+        // Highlight current player's token
+        const currentToken = gameState.players[gameState.currentPlayer].token;
+        currentToken.classList.add('highlighted');
+
+        // Dice animation
+        let rollCount = 0;
+        const rollInterval = setInterval(() => {
+            dice.textContent = Math.floor(Math.random() * 6) + 1;
+            rollCount++;
+
+            if (rollCount > 8) {
+                clearInterval(rollInterval);
+                gameState.diceValue = Math.floor(Math.random() * 6) + 1;
+                dice.textContent = gameState.diceValue;
+
+                setTimeout(() => {
+                    dice.classList.remove('rolling');
+                    currentToken.classList.remove('highlighted');
+
+                    gameState.players[gameState.currentPlayer].turnsPlayed++;
+                    utils.playSound('diceRoll');
+                    movePlayer();
+                }, 200);
+            }
+        }, 100);
+    }
+
+    // Player movement
+    async function movePlayer() {
+        const player = gameState.players[gameState.currentPlayer];
+
+        if (player.inHome) {
+            finishTurn();
+            return;
+        }
+
+        const newPosition = player.position + gameState.diceValue;
+
+        if (newPosition > CONFIG.TOTAL_POSITIONS) {
+            finishTurn();
+            return;
+        }
+
+        if (newPosition === CONFIG.TOTAL_POSITIONS) {
+            player.inHome = true;
+            player.position = CONFIG.TOTAL_POSITIONS;
+            await animateToHome(player);
+            updatePlayerInfo();
+            utils.updateProgress();
+            checkWinner();
+
+            if (!gameState.winner) {
+                setTimeout(() => {
+                    finishTurn();
+                }, 1000);
+            }
+            return;
+        }
+
+        // Animate step by step movement
+        await animateMovement(player, player.position, newPosition);
+    }
+
+    async function animateToHome(player) {
+        player.token.style.transition = 'all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        positionToken(player);
+        utils.playSound('home');
+
+        // Add celebration effect
+        player.token.style.animation = 'celebration 1s ease-in-out';
+
+        return new Promise(resolve => {
+            setTimeout(() => {
+                player.token.style.animation = '';
+                player.token.style.transition = 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+                resolve();
+            }, 1000);
+        });
+    }
+
+    async function animateMovement(player, fromPos, toPos) {
+        if (fromPos >= toPos) {
+            player.position = toPos;
+            positionToken(player);
+            updatePlayerInfo();
+            utils.updateProgress();
+
+            // Check if landed on statement position
+            if (CONFIG.STATEMENT_POSITIONS.includes(toPos)) {
+                const statementIndex = CONFIG.STATEMENT_POSITIONS.indexOf(toPos);
+                player.statementsRead++;
+                setTimeout(() => {
+                    showStatement(votingStatements[statementIndex]);
+                }, 300);
+            } else {
+                setTimeout(() => {
+                    finishTurn();
+                }, 300);
+            }
+            return;
+        }
+
+        const nextPos = fromPos + 1;
+        player.position = nextPos;
+        positionToken(player);
+
+        return new Promise(resolve => {
+            setTimeout(() => {
+                animateMovement(player, nextPos, toPos).then(resolve);
+            }, CONFIG.ANIMATION_DELAY);
+        });
+    }
+
+    // Statement modal
+    function showStatement(statement) {
+        if (gameState.isModalOpen) return;
+
+        gameState.isModalOpen = true;
+        document.getElementById('modalStatement').innerHTML = statement;
+        const modal = document.getElementById('statementModal');
+        modal.style.display = 'flex';
+
+        // Add keyboard support
+        document.addEventListener('keydown', handleModalKeydown);
+
+        utils.playSound('statement');
+    }
+
+    function handleModalKeydown(event) {
+        if (event.key === 'Enter' || event.key === 'Escape') {
+            closeModal();
+        }
+    }
+
+    function closeModal() {
+        if (!gameState.isModalOpen) return;
+
+        gameState.isModalOpen = false;
+        document.getElementById('statementModal').style.display = 'none';
+        document.removeEventListener('keydown', handleModalKeydown);
+
+        utils.playSound('click');
+
+        setTimeout(() => {
+            finishTurn();
+        }, CONFIG.MODAL_DELAY);
+    }
+
+    // Turn management
+    function finishTurn() {
+        if (gameState.winner) {
+            gameState.isAnimating = false;
+            document.getElementById('dice').classList.remove('disabled');
+            return;
+        }
+
+        if (gameState.diceValue === 6) {
+            // Same player gets another turn
+            gameState.isAnimating = false;
+            gameState.isDiceEnabled = true;
+            document.getElementById('dice').classList.remove('disabled');
+            updateGameStatus();
+            utils.playSound('bonusTurn');
+        } else {
+            // Next player's turn
+            nextPlayer();
+        }
+    }
+
+    function nextPlayer() {
+        if (gameState.winner) {
+            gameState.isAnimating = false;
+            document.getElementById('dice').classList.remove('disabled');
+            return;
+        }
+
+        const startingPlayer = gameState.currentPlayer;
+        let attempts = 0;
+
+        do {
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.playerCount;
+            attempts++;
+
+            if (attempts >= gameState.playerCount) {
+                break;
+            }
+        } while (gameState.players[gameState.currentPlayer].inHome && attempts < gameState.playerCount);
+
+        gameState.isAnimating = false;
+        gameState.isDiceEnabled = true;
+        document.getElementById('dice').classList.remove('disabled');
+        updatePlayerInfo();
+        updateGameStatus();
+        utils.playSound('nextTurn');
+    }
+
+    // Winner checking with celebration
+    function checkWinner() {
+        const finishedPlayers = gameState.players.filter(p => p.inHome);
+
+        if (finishedPlayers.length > 0 && !gameState.winner) {
+            gameState.winner = finishedPlayers[0];
+
+            const announcement = document.getElementById('winnerAnnouncement');
+            announcement.innerHTML = `
+                🎉 ${gameState.winner.name} जीत गए! 🎉<br>
+                <small>मतदान जागरूकता के लिए धन्यवाद!</small>
+            `;
+            announcement.style.display = 'block';
+
+            gameState.isDiceEnabled = false;
+            gameState.isAnimating = false;
+            document.getElementById('dice').classList.add('disabled');
+            updateGameStatus();
+            utils.playSound('victory');
+
+            // Add confetti effect
+            createConfetti();
+
+            setTimeout(() => {
+                showGameSummary();
+            }, 3000);
+        }
+    }
+
+    function createConfetti() {
+        // Simple confetti effect using emoji
+        const confettiEmojis = ['🎉', '🎊', '🏆', '🎈', '✨'];
+        const gameBoard = document.querySelector('.game-board');
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+                confetti.style.position = 'absolute';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = Math.random() * 100 + '%';
+                confetti.style.fontSize = '20px';
+                confetti.style.zIndex = '100';
+                confetti.style.animation = 'celebration 2s ease-out forwards';
+                confetti.style.pointerEvents = 'none';
+
+                gameBoard.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 2000);
+            }, i * 100);
+        }
+    }
+
+    // Game summary
+    function showGameSummary() {
+        const totalStatements = gameState.players.reduce((sum, player) => sum + player.statementsRead, 0);
+        const totalTurns = gameState.players.reduce((sum, player) => sum + player.turnsPlayed, 0);
+
+        const learnings = [
+            "1. 🏛️ मतदान केंद्रों में सभी मतदाताओं के लिए विशेष सुविधाएं हैं",
+            "2. ⚖️ हर नागरिक को गरिमा के साथ मतदान का अधिकार है",
+            "3. 🤝 निर्वाचन आयोग समावेशी चुनाव सुनिश्चित करता है"
+        ].join("\n");
+
+        const actions = [
+            "1. 📢 दूसरों को उनके मतदान अधिकारों के बारे में बताना",
+            "2. 🗳️ चुनावों में सक्रिय भागीदारी करना"
+        ].join("\n");
+
+        const stats = `
+📊 खेल आंकड़े:
+• कुल पारियां: ${totalTurns}
+• पढ़ी गई जानकारी: ${totalStatements}
+• जीतने वाला: ${gameState.winner.name}
+• खेल की प्रगति: ${Math.round(gameState.gameProgress)}%
+        `;
+
+        const fullSummary = `
+🎮 खेल समाप्त! 🙏 धन्यवाद! मतदान करें, देश को मजबूत बनाएं!
+🙏🙏जिला स्वीप समन्वयक श्रीगंगानगर एवं मुख्य प्रोग्रामर कम सिस्टम एनालिस्ट रमन कुमार असीजा अध्यापक रा.उ.मा. वि .मल्टी पर्पज श्रीगंगानगर
+
+${stats}
+
+🎓 3 बातें जो हमने सीखीं:
+${learnings}
+
+🎯 2 बातें जो लागू करेंगे:
+${actions}
+
+🤔 1 बात जो और जानना चाहते हैं:
+भारत निर्वाचन आयोग की अन्य पहलों के बारे में विस्तृत जानकारी
+        `;
+
+        alert(fullSummary);
+
+        // Option to restart game
+        setTimeout(() => {
+            if (confirm('🔄 क्या आप फिर से खेलना चाहते हैं?')) {
+                location.reload();
+            }
+        }, 1000);
+    }
+
+    // Initialize event listeners and game setup
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' && !gameState.isModalOpen) {
+                event.preventDefault();
+                rollDice();
+            }
+        });
+
+        // Add touch support for mobile
+        let touchStartX, touchStartY;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            if (!touchStartX || !touchStartY) return;
+
+            let touchEndX = e.changedTouches[0].clientX;
+            let touchEndY = e.changedTouches[0].clientY;
+
+            let diffX = touchStartX - touchEndX;
+            let diffY = touchStartY - touchEndY;
+
+            // Swipe detection for dice roll
+            if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+                if (!gameState.isModalOpen && gameState.isDiceEnabled) {
+                    rollDice();
+                }
+            }
+
+            touchStartX = null;
+            touchStartY = null;
+        });
+    });
+</script>
+</body>
+</html>

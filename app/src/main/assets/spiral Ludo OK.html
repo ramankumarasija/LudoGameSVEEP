@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Enhanced SVEEP Ludo - मतदाता जागरूकता खेल</title>
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --success-color: #4CAF50;
+            --warning-color: #FF9800;
+            --error-color: #F44336;
+            --info-color: #2196F3;
+            --safe-zone: #FFD700;
+            --well-color: #8B4513;
+            --board-bg: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --shadow: 0 4px 12px rgba(0,0,0,0.15);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            position: fixed;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans Devanagari', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Loading Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+            transition: opacity 0.5s ease;
+        }
+
+        .splash-logo {
+            font-size: min(20vw, 15vh);
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .splash-text {
+            font-size: min(6vw, 4vh);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .splash-progress {
+            width: 60%;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .splash-fill {
+            height: 100%;
+            background: white;
+            width: 0%;
+            animation: loading 2s ease-out forwards;
+            border-radius: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Game Container */
+        .game-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            width: 100%;
+            height: 100vh;
+            max-width: 480px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px 20px 10px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: min(5vw, 20px);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: min(3.5vw, 14px);
+            opacity: 0.9;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .audio-toggle {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .audio-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        /* Setup Screen */
+        .setup-screen {
+            flex: 1;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .setup-screen h2 {
+            margin-bottom: 30px;
+            color: var(--text-primary);
+            font-size: min(6vw, 24px);
+            text-align: center;
+        }
+
+        .player-count-selector {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .player-count-selector p {
+            margin-bottom: 15px;
+            font-size: min(4vw, 16px);
+            color: var(--text-secondary);
+        }
+
+        .count-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .count-btn {
+            background: linear-gradient(135deg, var(--info-color), #1976d2);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: min(3.5vw, 14px);
+            min-width: 80px;
+        }
+
+        .count-btn.active {
+            background: linear-gradient(135deg, var(--success-color), #388e3c);
+            transform: scale(1.05);
+        }
+
+        .count-btn:hover:not(.active) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(33, 150, 243, 0.3);
+        }
+
+        .setup-button {
+            background: linear-gradient(135deg, var(--success-color), #388e3c);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: min(4vw, 18px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .setup-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Game Screen */
+        .game-screen {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Game Status */
+        .game-status-bar {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .current-player {
+            font-weight: 600;
+            font-size: min(4vw, 16px);
+            color: var(--text-primary);
+        }
+
+        .game-timer {
+            font-size: min(3.5vw, 14px);
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.8);
+            padding: 4px 8px;
+            border-radius: 12px;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: 10px 20px;
+            background: #f8f9fa;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e9ecef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 3px;
+        }
+
+        /* Game Board */
+        .board-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        .game-board {
+            position: relative;
+            width: min(90vw, 350px);
+            height: min(90vw, 350px);
+            background: radial-gradient(circle at center, #ffffff 0%, #f0f8ff 100%);
+            border: 3px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* Board Positions */
+        .path-square {
+            position: absolute;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border: 2px solid var(--info-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #1976d2;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: min(6vw, 24px);
+            height: min(6vw, 24px);
+            font-size: min(2.5vw, 10px);
+        }
+
+        .path-square:hover {
+            background: linear-gradient(135deg, #bbdefb, #90caf9);
+            transform: translate(-50%, -50%) scale(1.2);
+            z-index: 15;
+            box-shadow: 0 4px 16px rgba(33, 150, 243, 0.4);
+        }
+
+        .path-square.statement {
+            background: linear-gradient(135deg, #fff3e0, #ffcc02);
+            border-color: var(--warning-color);
+            color: #f57c00;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .path-square.safe {
+            background: linear-gradient(135deg, #fff9c4, var(--safe-zone));
+            border-color: var(--safe-zone);
+            color: #f57c00;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3); }
+            100% { box-shadow: 0 4px 16px rgba(255, 152, 0, 0.6); }
+        }
+
+        /* Home Corners */
+        .home-corner {
+            position: absolute;
+            width: 20%;
+            height: 20%;
+            border: 3px solid;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            font-size: min(2.5vw, 10px);
+            transition: all 0.3s ease;
+        }
+
+        .home-corner.active {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.6);
+        }
+
+        .home-red { background: linear-gradient(135deg, #f44336, #d32f2f); border-color: #d32f2f; top: 3%; left: 3%; }
+        .home-yellow { background: linear-gradient(135deg, #ffeb3b, #fbc02d); border-color: #fbc02d; top: 3%; right: 3%; color: #333; }
+        .home-green { background: linear-gradient(135deg, #4caf50, #388e3c); border-color: #388e3c; bottom: 3%; right: 3%; }
+        .home-blue { background: linear-gradient(135deg, #2196f3, #1976d2); border-color: #1976d2; bottom: 3%; left: 3%; }
+
+        .center-home {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 18%;
+            height: 18%;
+            background: conic-gradient(from 0deg, #f44336, #ffeb3b, #4caf50, #2196f3, #f44336);
+            border: 3px solid #333;
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: min(2vw, 8px);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+            box-shadow: var(--shadow);
+        }
+
+        /* Player Tokens */
+        .player-token {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+            z-index: 25;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            width: min(5vw, 20px);
+            height: min(5vw, 20px);
+            font-size: min(2.5vw, 10px);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .token-red { background: linear-gradient(135deg, #f44336, #d32f2f); }
+        .token-yellow { background: linear-gradient(135deg, #ffeb3b, #fbc02d); color: #333; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); }
+        .token-green { background: linear-gradient(135deg, #4caf50, #388e3c); }
+        .token-blue { background: linear-gradient(135deg, #2196f3, #1976d2); }
+
+        .highlighted {
+            animation: pulse-token 1.5s infinite;
+            z-index: 30;
+        }
+
+        @keyframes pulse-token {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { transform: scale(1.3); box-shadow: 0 0 0 8px rgba(255,255,255,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+        }
+
+        /* Dice Container */
+        .dice-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .dice {
+            width: min(15vw, 60px);
+            height: min(15vw, 60px);
+            background: linear-gradient(135deg, #ffffff, #f5f5f5);
+            border: 3px solid var(--text-primary);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: min(8vw, 32px);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .dice:hover:not(.disabled) {
+            background: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .dice.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #95a5a6;
+        }
+
+        .dice.rolling {
+            animation: roll 0.6s ease-in-out;
+        }
+
+        @keyframes roll {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.1); }
+            50% { transform: rotate(180deg) scale(1.15); }
+            75% { transform: rotate(270deg) scale(1.1); }
+        }
+
+        /* Player Info */
+        .player-info {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 8px;
+            border-top: 1px solid #dee2e6;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        .player-card {
+            background: white;
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: min(3vw, 12px);
+        }
+
+        .player-card.active {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-width: 3px;
+        }
+
+        .player-card h4 {
+            margin-bottom: 4px;
+            font-size: min(3.2vw, 13px);
+        }
+
+        .player-card p {
+            margin: 2px 0;
+            font-size: min(2.8vw, 11px);
+            color: #666;
+        }
+
+        .player-red { border-color: #f44336; }
+        .player-yellow { border-color: #ffeb3b; }
+        .player-green { border-color: #4caf50; }
+        .player-blue { border-color: #2196f3; }
+
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            max-width: 400px;
+            width: 95%;
+            text-align: center;
+            animation: modalSlide 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlide {
+            0% { transform: translateY(-50px) scale(0.9); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-size: min(5vw, 20px);
+            font-weight: 700;
+        }
+
+        .modal-text {
+            color: var(--text-secondary);
+            font-size: min(3.8vw, 15px);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+            padding: 15px;
+            background: linear-gradient(135deg, #f9f9f9, #ecf0f1);
+            border-radius: 8px;
+            border-left: 4px solid var(--info-color);
+        }
+
+        .modal-button {
+            background: linear-gradient(135deg, var(--success-color), #388e3c);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: min(4vw, 16px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .modal-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Winner Screen */
+        .winner-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--success-color), #388e3c);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .winner-content {
+            animation: celebration 2s infinite ease-in-out;
+        }
+
+        .winner-title {
+            font-size: min(8vw, 32px);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .winner-stats {
+            background: rgba(255,255,255,0.2);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .restart-button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: min(4vw, 18px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .restart-button:hover {
+            background: white;
+            color: var(--success-color);
+        }
+
+        @keyframes celebration {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.05) rotate(1deg); }
+            75% { transform: scale(1.05) rotate(-1deg); }
+        }
+
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--success-color);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 500;
+            font-size: min(3.5vw, 14px);
+            font-weight: 600;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.error { background: var(--error-color); }
+        .notification.warning { background: var(--warning-color); }
+        .notification.info { background: var(--info-color); }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .game-container {
+                border-radius: 0;
+                max-width: 100%;
+            }
+
+            .header {
+                padding: 12px 15px 8px;
+            }
+
+            .board-container {
+                padding: 5px;
+            }
+
+            .player-info {
+                max-height: 100px;
+                padding: 8px 10px;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .player-info {
+                max-height: 80px;
+            }
+
+            .dice-container {
+                padding: 10px;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+<!-- Splash Screen -->
+<div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">🎯</div>
+    <div class="splash-text">Enhanced SVEEP Ludo<br>मतदाता जागरूकता खेल</div>
+    <div class="splash-progress">
+        <div class="splash-fill"></div>
+    </div>
+</div>
+
+<!-- Game Container -->
+<div class="game-container" id="gameContainer" style="display: none;">
+    <!-- Header -->
+    <div class="header">
+        <button class="audio-toggle" id="audioToggle" aria-label="Toggle Sound">🔊</button>
+        <h1 id="gameTitle">Enhanced SVEEP Ludo</h1>
+        <p id="gameSubtitle">मतदाता जागरूकता खेल - Election Commission of India</p>
+        <button class="language-toggle" id="languageToggle">English</button>
+    </div>
+
+    <!-- Setup Screen -->
+    <div class="setup-screen" id="setupScreen">
+        <h2 id="setupTitle">🎮 खेल सेटअप</h2>
+        <div class="player-count-selector">
+            <p id="playerCountLabel">खिलाड़ियों की संख्या चुनें:</p>
+            <div class="count-buttons">
+                <button class="count-btn" onclick="setPlayerCount(2)">2 खिलाड़ी</button>
+                <button class="count-btn" onclick="setPlayerCount(3)">3 खिलाड़ी</button>
+                <button class="count-btn active" onclick="setPlayerCount(4)">4 खिलाड़ी</button>
+            </div>
+        </div>
+        <button class="setup-button" id="startButton" onclick="startGame()">🚀 खेल शुरू करें</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-screen" id="gameScreen">
+        <!-- Status Bar -->
+        <div class="game-status-bar">
+            <div class="current-player" id="currentPlayer">🔴 लाल खिलाड़ी की बारी</div>
+            <div class="game-timer" id="gameTimer">00:00</div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Game Board -->
+        <div class="board-container">
+            <div class="game-board" id="gameBoard">
+                <div class="home-corner home-red" id="homeRed">
+                    <div>🏠 लाल</div>
+                </div>
+                <div class="home-corner home-yellow" id="homeYellow">
+                    <div>🏠 पीला</div>
+                </div>
+                <div class="home-corner home-green" id="homeGreen">
+                    <div>🏠 हरा</div>
+                </div>
+                <div class="home-corner home-blue" id="homeBlue">
+                    <div>🏠 नीला</div>
+                </div>
+                <div class="center-home">🏆<br><span style="font-size: min(1.5vw, 6px);">HOME</span></div>
+            </div>
+        </div>
+
+        <!-- Dice Container -->
+        <div class="dice-container">
+            <div class="dice" id="dice" onclick="rollDice()" aria-label="Roll Dice">🎲</div>
+        </div>
+
+        <!-- Player Info -->
+        <div class="player-info" id="playerInfo"></div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="gameModal">
+    <div class="modal-content">
+        <h3 class="modal-title" id="modalTitle">📋 मतदान जागरूकता</h3>
+        <div class="modal-text" id="modalText"></div>
+        <button class="modal-button" onclick="closeModal()">✅ खेल जारी रखें</button>
+    </div>
+</div>
+
+<!-- Winner Screen -->
+<div class="winner-screen" id="winnerScreen">
+    <div class="winner-content">
+        <div class="winner-title" id="winnerTitle">🎉 बधाई हो!</div>
+        <div class="winner-stats" id="winnerStats"></div>
+        <button class="restart-button" onclick="restartGame()">🔄 नया खेल</button>
+    </div>
+</div>
+
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+
+<!-- Screen Reader Content -->
+<div class="sr-only" id="srAnnouncements" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+    'use strict';
+
+    // Game Configuration
+    const CONFIG = {
+        TOTAL_POSITIONS: 48,
+        STATEMENT_POSITIONS: [4, 8, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48],
+        SAFE_POSITIONS: [6, 18, 30, 42],
+        ANIMATION_DELAY: 300,
+        DICE_ROLL_DURATION: 600,
+        NOTIFICATION_DURATION: 3000,
+        AUTO_CLOSE_MODAL: 5000
+    };
+
+    // Language Data
+    const LANGUAGES = {
+        hi: {
+            gameTitle: 'Enhanced SVEEP Ludo',
+            gameSubtitle: 'मतदाता जागरूकता खेल - Election Commission of India',
+            setupTitle: '🎮 खेल सेटअप',
+            playerCountLabel: 'खिलाड़ियों की संख्या चुनें:',
+            startButton: '🚀 खेल शुरू करें',
+            playerNames: ['🔴 लाल खिलाड़ी', '🟡 पीला खिलाड़ी', '🟢 हरा खिलाड़ी', '🔵 नीला खिलाड़ी'],
+            playerTurn: ' की बारी',
+            modalTitle: '📋 मतदान जागरूकता',
+            modalButton: '✅ खेल जारी रखें',
+            winnerTitle: '🎉 बधाई हो!',
+            restartButton: '🔄 नया खेल',
+            position: 'स्थिति:',
+            turns: 'पारी:',
+            statements: 'जानकारी:',
+            inHome: '🏆 घर पहुंच गया!',
+            inGame: '🎮 खेल में है'
+        },
+        en: {
+            gameTitle: 'Enhanced SVEEP Ludo',
+            gameSubtitle: 'Voter Awareness Game - Election Commission of India',
+            setupTitle: '🎮 Game Setup',
+            playerCountLabel: 'Choose number of players:',
+            startButton: '🚀 Start Game',
+            playerNames: ['🔴 Red Player', '🟡 Yellow Player', '🟢 Green Player', '🔵 Blue Player'],
+            playerTurn: '\'s Turn',
+            modalTitle: '📋 Voter Awareness',
+            modalButton: '✅ Continue Game',
+            winnerTitle: '🎉 Congratulations!',
+            restartButton: '🔄 New Game',
+            position: 'Position:',
+            turns: 'Turns:',
+            statements: 'Info:',
+            inHome: '🏆 Reached Home!',
+            inGame: '🎮 In Game'
+        }
+    };
+
+    // Voting Statements
+    const VOTING_STATEMENTS = {
+        hi: [
+            "🦮 दृष्टिबाधित नागरिकों की सुविधा के लिए ईवीएम पर ब्रेल में लिखा होता है।",
+            "👩 महिलाओं के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।",
+            "♿ विकलांग नागरिक मतदान केंद्र में एक सहायक को ले जा सकते हैं।",
+            "📋 आदर्श आचार संहिता का पालन सभी मतदाताओं का दायित्व है।",
+            "⭐ विकलांग नागरिकों को मतदान केंद्र में वरीयता दी जाती है।",
+            "🚻 महिलाओं के लिए मतदान केंद्र में अलग शौचालय की सुविधा होती है।",
+            "🏞️ आदिवासियों को मतदान की जानकारी देने के लिए भारत निर्वाचन आयोग विशेष जागरूकता अभियान चलाता है।",
+            "🏔️ आदिवासी क्षेत्रों में मतदान कराने के लिए भारत निर्वाचन आयोग विशेष तैयारी करता है।",
+            "🛡️ संवेदनशील क्षेत्रों में मतदान केंद्र की सुरक्षा के लिए विशेष व्यवस्था की जाती है।",
+            "♿ वरिष्ठ नागरिकों के लिए मतदान केंद्रों में व्हील चेयर की सुविधा होती है।",
+            "📱 नो योर कैंडिडेट ऐप से अपने बूथ, बीएलओ और उम्मीदवार की जानकारी पाएं।",
+            "👴 वरिष्ठ नागरिकों के लिए मतदान केंद्र में अलग कतार की सुविधा होती है।"
+        ],
+        en: [
+            "🦮 EVMs have Braille writing for visually impaired citizens.",
+            "👩 Separate queues are provided for women at polling stations.",
+            "♿ Disabled citizens can bring one assistant to the polling station.",
+            "📋 Following the Model Code of Conduct is every voter's responsibility.",
+            "⭐ Disabled citizens are given priority at polling stations.",
+            "🚻 Separate toilet facilities for women are provided at polling stations.",
+            "🏞️ Election Commission runs special awareness campaigns for tribal populations.",
+            "🏔️ Election Commission makes special arrangements for voting in tribal areas.",
+            "🛡️ Special security arrangements are made at polling stations in sensitive areas.",
+            "♿ Wheelchair facilities are available for senior citizens at polling stations.",
+            "📱 Use the Know Your Candidate app to get information about your booth, BLO and candidates.",
+            "👴 Separate queues are provided for senior citizens at polling stations."
+        ]
+    };
+
+    // Game State
+    class GameState {
+        constructor() {
+            this.reset();
+            this.currentLanguage = 'hi';
+            this.soundEnabled = true;
+        }
+
+        reset() {
+            this.currentPlayer = 0;
+            this.playerCount = 4;
+            this.players = [];
+            this.winner = null;
+            this.diceValue = 1;
+            this.isModalOpen = false;
+            this.isDiceEnabled = true;
+            this.isAnimating = false;
+            this.gameProgress = 0;
+            this.gameStartTime = null;
+            this.gameEndTime = null;
+            this.totalStatements = 0;
+            this.totalTurns = 0;
+        }
+    }
+
+    // Audio Manager
+    class AudioManager {
+        constructor() {
+            this.context = null;
+            this.sounds = new Map();
+            this.enabled = true;
+            this.initAudio();
+        }
+
+        async initAudio() {
+            try {
+                this.context = new (window.AudioContext || window.webkitAudioContext)();
+            } catch (e) {
+                console.log('Audio not supported');
+            }
+        }
+
+        playTone(frequency, duration = 200, type = 'sine') {
+            if (!this.enabled || !this.context) return;
+
+            try {
+                const oscillator = this.context.createOscillator();
+                const gainNode = this.context.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(this.context.destination);
+
+                oscillator.frequency.value = frequency;
+                oscillator.type = type;
+
+                gainNode.gain.setValueAtTime(0.3, this.context.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, this.context.currentTime + duration / 1000);
+
+                oscillator.start(this.context.currentTime);
+                oscillator.stop(this.context.currentTime + duration / 1000);
+            } catch (e) {
+                console.log('Error playing sound:', e);
+            }
+        }
+
+        diceRoll() {
+            this.playTone(440, 100);
+            setTimeout(() => this.playTone(880, 100), 100);
+        }
+
+        tokenMove() {
+            this.playTone(660, 150);
+        }
+
+        statement() {
+            this.playTone(554.37, 200);
+            setTimeout(() => this.playTone(659.25, 200), 200);
+        }
+
+        winner() {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((note, i) => {
+                setTimeout(() => this.playTone(note, 300), i * 150);
+            });
+        }
+
+        error() {
+            this.playTone(220, 300, 'square');
+        }
+
+        toggle() {
+            this.enabled = !this.enabled;
+            return this.enabled;
+        }
+    }
+
+    // Board Generator
+    class BoardGenerator {
+        static generatePositions() {
+            const positions = [];
+            const centerX = 50;
+            const centerY = 50;
+            const totalPositions = CONFIG.TOTAL_POSITIONS;
+            const spiralTurns = 2.5;
+            const maxRadius = 42;
+            const minRadius = 15;
+
+            for (let i = 0; i < totalPositions; i++) {
+                const progress = i / (totalPositions - 1);
+                const angle = progress * spiralTurns * 2 * Math.PI;
+                const radius = maxRadius - (progress * (maxRadius - minRadius));
+
+                const angleVariation = Math.sin(progress * 8) * 0.3;
+                const radiusVariation = Math.sin(progress * 6) * 3;
+
+                const finalAngle = angle + angleVariation;
+                const finalRadius = Math.max(minRadius, radius + radiusVariation);
+
+                const x = Math.max(8, Math.min(92, centerX + finalRadius * Math.cos(finalAngle)));
+                const y = Math.max(8, Math.min(92, centerY + finalRadius * Math.sin(finalAngle)));
+
+                positions.push({ x, y, angle: finalAngle, radius: finalRadius });
+            }
+
+            return positions;
+        }
+    }
+
+    // Initialize Game
+    const gameState = new GameState();
+    const audioManager = new AudioManager();
+    let gameTimer = null;
+
+    // DOM Elements
+    const elements = {
+        splashScreen: document.getElementById('splashScreen'),
+        gameContainer: document.getElementById('gameContainer'),
+        setupScreen: document.getElementById('setupScreen'),
+        gameScreen: document.getElementById('gameScreen'),
+        gameBoard: document.getElementById('gameBoard'),
+        currentPlayer: document.getElementById('currentPlayer'),
+        gameTimer: document.getElementById('gameTimer'),
+        progressFill: document.getElementById('progressFill'),
+        dice: document.getElementById('dice'),
+        playerInfo: document.getElementById('playerInfo'),
+        gameModal: document.getElementById('gameModal'),
+        modalTitle: document.getElementById('modalTitle'),
+        modalText: document.getElementById('modalText'),
+        winnerScreen: document.getElementById('winnerScreen'),
+        winnerTitle: document.getElementById('winnerTitle'),
+        winnerStats: document.getElementById('winnerStats'),
+        notification: document.getElementById('notification'),
+        languageToggle: document.getElementById('languageToggle'),
+        audioToggle: document.getElementById('audioToggle'),
+        srAnnouncements: document.getElementById('srAnnouncements')
+    };
+
+    // Language System
+    function toggleLanguage() {
+        gameState.currentLanguage = gameState.currentLanguage === 'hi' ? 'en' : 'hi';
+        updateLanguageUI();
+        audioManager.playTone(523.25, 100);
+    }
+
+    function updateLanguageUI() {
+        const lang = LANGUAGES[gameState.currentLanguage];
+        const isHindi = gameState.currentLanguage === 'hi';
+
+        document.getElementById('gameTitle').textContent = lang.gameTitle;
+        document.getElementById('gameSubtitle').textContent = lang.gameSubtitle;
+        document.getElementById('setupTitle').textContent = lang.setupTitle;
+        document.getElementById('playerCountLabel').textContent = lang.playerCountLabel;
+        document.getElementById('startButton').textContent = lang.startButton;
+        elements.languageToggle.textContent = isHindi ? 'English' : 'हिंदी';
+
+        // Update player count buttons
+        const countButtons = document.querySelectorAll('.count-btn');
+        countButtons[0].textContent = isHindi ? '2 खिलाड़ी' : '2 Players';
+        countButtons[1].textContent = isHindi ? '3 खिलाड़ी' : '3 Players';
+        countButtons[2].textContent = isHindi ? '4 खिलाड़ी' : '4 Players';
+
+        if (gameState.players.length > 0) {
+            updateGameUI();
+        }
+    }
+
+    // Audio Toggle
+    function toggleAudio() {
+        const enabled = audioManager.toggle();
+        elements.audioToggle.textContent = enabled ? '🔊' : '🔇';
+        showNotification(enabled ? 'Sound enabled' : 'Sound disabled', 'info');
+    }
+
+    // Initialization
+    function initGame() {
+        console.log('Initializing Enhanced SVEEP Ludo...');
+
+        // Hide splash screen after loading
+        setTimeout(() => {
+            elements.splashScreen.style.opacity = '0';
+            setTimeout(() => {
+                elements.splashScreen.style.display = 'none';
+                elements.gameContainer.style.display = 'flex';
+                updateLanguageUI();
+            }, 500);
+        }, 2000);
+
+        // Add event listeners
+        elements.languageToggle.addEventListener('click', toggleLanguage);
+        elements.audioToggle.addEventListener('click', toggleAudio);
+
+        // Touch and keyboard support
+        addInputHandlers();
+
+        // Prevent context menu
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    }
+
+    function addInputHandlers() {
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !gameState.isModalOpen && gameState.isDiceEnabled) {
+                e.preventDefault();
+                rollDice();
+            } else if (e.key === 'Enter' && gameState.isModalOpen) {
+                e.preventDefault();
+                closeModal();
+            } else if (e.key === 'Escape' && gameState.isModalOpen) {
+                e.preventDefault();
+                closeModal();
+            }
+        });
+
+        // Touch gestures for dice
+        let touchStartX, touchStartY;
+        elements.dice.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        elements.dice.addEventListener('touchend', (e) => {
+            if (!touchStartX || !touchStartY) return;
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            const diffX = Math.abs(touchStartX - touchEndX);
+            const diffY = Math.abs(touchStartY - touchEndY);
+
+            if (diffX < 10 && diffY < 10) {
+                rollDice();
+            }
+        });
+    }
+
+    // Player Count Selection
+    function setPlayerCount(count) {
+        gameState.playerCount = count;
+        document.querySelectorAll('.count-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        audioManager.playTone(523.25, 100);
+    }
+
+    // Game Start
+    function startGame() {
+        console.log('Starting game with', gameState.playerCount, 'players');
+
+        gameState.reset();
+        gameState.playerCount = parseInt(document.querySelector('.count-btn.active').textContent.charAt(0));
+        gameState.gameStartTime = Date.now();
+
+        initializePlayers();
+        createGameBoard();
+
+        elements.setupScreen.style.display = 'none';
+        elements.gameScreen.style.display = 'flex';
+
+        startGameTimer();
+        updateGameUI();
+
+        showNotification(gameState.currentLanguage === 'hi' ? 'खेल शुरू!' : 'Game Started!', 'success');
+        audioManager.playTone(523.25, 200);
+    }
+
+    function initializePlayers() {
+        const colors = ['red', 'yellow', 'green', 'blue'];
+        const lang = LANGUAGES[gameState.currentLanguage];
+
+        gameState.players = [];
+        for (let i = 0; i < gameState.playerCount; i++) {
+            gameState.players.push({
+                id: i,
+                name: lang.playerNames[i],
+                color: colors[i],
+                position: 0,
+                inHome: false,
+                turnsPlayed: 0,
+                statementsRead: 0,
+                token: null
+            });
+        }
+    }
+
+    function createGameBoard() {
+        const positions = BoardGenerator.generatePositions();
+
+        // Clear existing board elements
+        document.querySelectorAll('.path-square, .player-token').forEach(el => el.remove());
+
+        // Create path squares
+        positions.forEach((pos, index) => {
+            const square = document.createElement('div');
+            square.className = 'path-square';
+            square.style.left = pos.x + '%';
+            square.style.top = pos.y + '%';
+            square.textContent = (index + 1).toString();
+            square.dataset.position = index + 1;
+
+            if (CONFIG.STATEMENT_POSITIONS.includes(index + 1)) {
+                square.classList.add('statement');
+                const statementIndex = CONFIG.STATEMENT_POSITIONS.indexOf(index + 1);
+                square.dataset.statement = VOTING_STATEMENTS[gameState.currentLanguage][statementIndex];
+                square.addEventListener('click', () => {
+                    if (!gameState.isModalOpen) {
+                        showStatement(square.dataset.statement);
+                    }
+                });
+            }
+
+            if (CONFIG.SAFE_POSITIONS.includes(index + 1)) {
+                square.classList.add('safe');
+            }
+
+            elements.gameBoard.appendChild(square);
+        });
+
+        // Create player tokens
+        createPlayerTokens();
+
+        // Store positions for later use
+        gameState.boardPositions = positions;
+    }
+
+    function createPlayerTokens() {
+        const startPositions = [
+            {x: 12, y: 25}, // Red
+            {x: 88, y: 25}, // Yellow
+            {x: 88, y: 75}, // Green
+            {x: 12, y: 75}  // Blue
+        ];
+
+        gameState.players.forEach((player, index) => {
+            const token = document.createElement('div');
+            token.className = `player-token token-${player.color}`;
+            token.textContent = (index + 1).toString();
+            token.style.left = startPositions[index].x + '%';
+            token.style.top = startPositions[index].y + '%';
+            token.style.transform = 'translate(-50%, -50%)';
+
+            elements.gameBoard.appendChild(token);
+            player.token = token;
+        });
+    }
+
+    function startGameTimer() {
+        gameTimer = setInterval(() => {
+            if (!gameState.gameStartTime) return;
+
+            const elapsed = Math.floor((Date.now() - gameState.gameStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            elements.gameTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }, 1000);
+    }
+
+    function updateGameUI() {
+        if (gameState.players.length === 0) return;
+
+        const lang = LANGUAGES[gameState.currentLanguage];
+        const currentPlayer = gameState.players[gameState.currentPlayer];
+
+        // Update current player display
+        elements.currentPlayer.textContent = currentPlayer.name + lang.playerTurn;
+        elements.currentPlayer.style.color = getPlayerColor(currentPlayer.color);
+
+        // Update home corners
+        document.querySelectorAll('.home-corner').forEach(corner => corner.classList.remove('active'));
+        if (!gameState.winner) {
+            document.getElementById('home' + capitalize(currentPlayer.color)).classList.add('active');
+        }
+
+        // Update progress
+        updateProgress();
+
+        // Update player info
+        updatePlayerInfo();
+
+        // Update dice state
+        elements.dice.classList.toggle('disabled', !gameState.isDiceEnabled || gameState.isAnimating || gameState.winner);
+
+        // Screen reader announcement
+        announceToScreenReader(currentPlayer.name + lang.playerTurn);
+    }
+
+    function updateProgress() {
+        const totalSteps = CONFIG.TOTAL_POSITIONS * gameState.playerCount;
+        const completedSteps = gameState.players.reduce((sum, player) => sum + Math.max(0, player.position), 0);
+        const progress = Math.min((completedSteps / totalSteps) * 100, 100);
+
+        elements.progressFill.style.width = `${progress}%`;
+        gameState.gameProgress = progress;
+    }
+
+    function updatePlayerInfo() {
+        const lang = LANGUAGES[gameState.currentLanguage];
+        elements.playerInfo.innerHTML = '';
+
+        gameState.players.forEach((player, index) => {
+            const card = document.createElement('div');
+            card.className = `player-card player-${player.color}`;
+            if (index === gameState.currentPlayer && !gameState.winner) {
+                card.classList.add('active');
+            }
+
+            const progressWidth = Math.max(0, (player.position / CONFIG.TOTAL_POSITIONS) * 100);
+
+            card.innerHTML = `
+                <h4>${player.name}</h4>
+                <p>${lang.position} ${player.position}/${CONFIG.TOTAL_POSITIONS}</p>
+                <div style="width: 100%; height: 3px; background: #e9ecef; border-radius: 2px; margin: 4px 0; overflow: hidden;">
+                    <div style="width: ${progressWidth}%; height: 100%; background: ${getPlayerColor(player.color)}; border-radius: 2px; transition: width 0.5s ease;"></div>
+                </div>
+                <p>${player.inHome ? lang.inHome : lang.inGame}</p>
+                <small>${lang.turns} ${player.turnsPlayed} | ${lang.statements} ${player.statementsRead}</small>
+            `;
+
+            elements.playerInfo.appendChild(card);
+        });
+    }
+
+    // Dice Rolling
+    function rollDice() {
+        if (!gameState.isDiceEnabled || gameState.isAnimating || gameState.winner || gameState.isModalOpen) {
+            return;
+        }
+
+        gameState.isDiceEnabled = false;
+        gameState.isAnimating = true;
+
+        elements.dice.classList.add('rolling', 'disabled');
+        audioManager.diceRoll();
+
+        // Highlight current player token
+        const currentToken = gameState.players[gameState.currentPlayer].token;
+        currentToken.classList.add('highlighted');
+
+        let rollCount = 0;
+        const rollInterval = setInterval(() => {
+            gameState.diceValue = Math.floor(Math.random() * 6) + 1;
+            elements.dice.textContent = getDiceEmoji(gameState.diceValue);
+            rollCount++;
+
+            if (rollCount >= 8) {
+                clearInterval(rollInterval);
+                setTimeout(() => {
+                    elements.dice.classList.remove('rolling');
+                    currentToken.classList.remove('highlighted');
+                    gameState.players[gameState.currentPlayer].turnsPlayed++;
+                    gameState.totalTurns++;
+                    movePlayer();
+                }, 200);
+            }
+        }, 100);
+    }
+
+    function getDiceEmoji(value) {
+        const emojis = ['🎲', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        return emojis[value] || '🎲';
+    }
+
+    // Player Movement
+    async function movePlayer() {
+        const player = gameState.players[gameState.currentPlayer];
+
+        if (player.inHome) {
+            finishTurn();
+            return;
+        }
+
+        const newPosition = player.position + gameState.diceValue;
+
+        if (newPosition > CONFIG.TOTAL_POSITIONS) {
+            showNotification(
+                gameState.currentLanguage === 'hi' ? 'बहुत ज्यादा!' : 'Too high!',
+                'warning'
+            );
+            finishTurn();
+            return;
+        }
+
+        if (newPosition === CONFIG.TOTAL_POSITIONS) {
+            await animateToHome(player);
+            player.position = CONFIG.TOTAL_POSITIONS;
+            player.inHome = true;
+            updateGameUI();
+            checkWinner();
+
+            if (!gameState.winner) {
+                setTimeout(() => finishTurn(), 1000);
+            }
+            return;
+        }
+
+        await animateMovement(player, player.position, newPosition);
+    }
+
+    async function animateToHome(player) {
+        return new Promise(resolve => {
+            player.token.style.transition = 'all 1s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            player.token.style.left = '50%';
+            player.token.style.top = '50%';
+            player.token.style.transform = 'translate(-50%, -50%) scale(1.3)';
+            player.token.style.zIndex = '50';
+
+            audioManager.playTone(659.25, 500);
+            showNotification(
+                (gameState.currentLanguage === 'hi' ? 'घर पहुंच गया!' : 'Reached Home!'),
+                'success'
+            );
+
+            setTimeout(() => {
+                player.token.style.transition = 'all 0.3s ease';
+                resolve();
+            }, 1000);
+        });
+    }
+
+    async function animateMovement(player, fromPos, toPos) {
+        return new Promise(async resolve => {
+            for (let pos = fromPos + 1; pos <= toPos; pos++) {
+                player.position = pos;
+                positionToken(player, pos);
+                audioManager.tokenMove();
+                await new Promise(r => setTimeout(r, CONFIG.ANIMATION_DELAY));
+            }
+
+            updateGameUI();
+
+            // Check special positions
+            if (CONFIG.STATEMENT_POSITIONS.includes(toPos)) {
+                const statementIndex = CONFIG.STATEMENT_POSITIONS.indexOf(toPos);
+                player.statementsRead++;
+                gameState.totalStatements++;
+                setTimeout(() => {
+                    showStatement(VOTING_STATEMENTS[gameState.currentLanguage][statementIndex]);
+                }, 500);
+            } else if (CONFIG.SAFE_POSITIONS.includes(toPos)) {
+                showNotification(
+                    gameState.currentLanguage === 'hi' ? 'सुरक्षित स्थान!' : 'Safe Position!',
+                    'success'
+                );
+                setTimeout(() => finishTurn(), 1000);
+            } else {
+                setTimeout(() => finishTurn(), 500);
+            }
+
+            resolve();
+        });
+    }
+
+    function positionToken(player, position) {
+        if (position <= 0 || position > CONFIG.TOTAL_POSITIONS || !gameState.boardPositions) return;
+
+        const pos = gameState.boardPositions[position - 1];
+        player.token.style.left = pos.x + '%';
+        player.token.style.top = pos.y + '%';
+        player.token.style.transform = 'translate(-50%, -50%)';
+    }
+
+    // Statement Modal
+    function showStatement(statement) {
+        if (gameState.isModalOpen) return;
+
+        gameState.isModalOpen = true;
+        const lang = LANGUAGES[gameState.currentLanguage];
+
+        elements.modalTitle.textContent = lang.modalTitle;
+        elements.modalText.innerHTML = statement;
+        elements.gameModal.style.display = 'flex';
+
+        // Auto close modal after delay
+        setTimeout(() => {
+            if (gameState.isModalOpen) {
+                closeModal();
+            }
+        }, CONFIG.AUTO_CLOSE_MODAL);
+
+        audioManager.statement();
+        announceToScreenReader('Voter awareness information: ' + statement);
+    }
+
+    function closeModal() {
+        if (!gameState.isModalOpen) return;
+
+        gameState.isModalOpen = false;
+        elements.gameModal.style.display = 'none';
+
+        setTimeout(() => finishTurn(), 300);
+    }
+
+    // Turn Management
+    function finishTurn() {
+        if (gameState.winner) {
+            gameState.isAnimating = false;
+            elements.dice.classList.remove('disabled');
+            return;
+        }
+
+        if (gameState.diceValue === 6) {
+            // Bonus turn
+            gameState.isAnimating = false;
+            gameState.isDiceEnabled = true;
+            elements.dice.classList.remove('disabled');
+            showNotification(
+                gameState.currentLanguage === 'hi' ? 'बोनस टर्न!' : 'Bonus Turn!',
+                'info'
+            );
+            updateGameUI();
+        } else {
+            nextPlayer();
+        }
+    }
+
+    function nextPlayer() {
+        do {
+            gameState.currentPlayer = (gameState.currentPlayer + 1) % gameState.playerCount;
+        } while (gameState.players[gameState.currentPlayer].inHome && !isGameOver());
+
+        gameState.isAnimating = false;
+        gameState.isDiceEnabled = true;
+        elements.dice.classList.remove('disabled');
+        elements.dice.textContent = '🎲';
+
+        updateGameUI();
+    }
+
+    function isGameOver() {
+        return gameState.players.filter(p => p.inHome).length >= gameState.playerCount - 1;
+    }
+
+    // Winner Logic
+    function checkWinner() {
+        const finishedPlayers = gameState.players.filter(p => p.inHome);
+
+        if (finishedPlayers.length > 0 && !gameState.winner) {
+            gameState.winner = finishedPlayers[0];
+            gameState.gameEndTime = Date.now();
+
+            clearInterval(gameTimer);
+            gameState.isDiceEnabled = false;
+            elements.dice.classList.add('disabled');
+
+            setTimeout(() => showWinnerScreen(), 1000);
+
+            audioManager.winner();
+            createCelebrationEffect();
+        }
+    }
+
+    function showWinnerScreen() {
+        const lang = LANGUAGES[gameState.currentLanguage];
+        const gameTime = Math.floor((gameState.gameEndTime - gameState.gameStartTime) / 1000);
+        const minutes = Math.floor(gameTime / 60);
+        const seconds = gameTime % 60;
+
+        elements.winnerTitle.textContent = `${lang.winnerTitle} ${gameState.winner.name}`;
+
+        elements.winnerStats.innerHTML = `
+            <div style="margin-bottom: 15px;">
+                <h4 style="margin-bottom: 10px;">${gameState.currentLanguage === 'hi' ? '📊 खेल आंकड़े:' : '📊 Game Statistics:'}</h4>
+                <p>${gameState.currentLanguage === 'hi' ? 'समय:' : 'Time:'} ${minutes}:${seconds.toString().padStart(2, '0')}</p>
+                <p>${gameState.currentLanguage === 'hi' ? 'कुल पारी:' : 'Total Turns:'} ${gameState.totalTurns}</p>
+                <p>${gameState.currentLanguage === 'hi' ? 'पढ़ी गई जानकारी:' : 'Information Read:'} ${gameState.totalStatements}</p>
+            </div>
+            <div style="font-size: 14px; text-align: left;">
+                <h4 style="margin-bottom: 8px;">${gameState.currentLanguage === 'hi' ? '🎓 मुख्य बातें:' : '🎓 Key Learnings:'}</h4>
+                <p>• ${gameState.currentLanguage === 'hi' ? 'हर मतदाता के लिए समान सुविधाएं' : 'Equal facilities for all voters'}</p>
+                <p>• ${gameState.currentLanguage === 'hi' ? 'विशेष आवश्यकताओं का ध्यान' : 'Care for special needs'}</p>
+                <p>• ${gameState.currentLanguage === 'hi' ? 'समावेशी लोकतंत्र' : 'Inclusive democracy'}</p>
+            </div>
+        `;
+
+        elements.winnerScreen.style.display = 'flex';
+
+        announceToScreenReader(`Game finished. Winner: ${gameState.winner.name}`);
+    }
+
+    function createCelebrationEffect() {
+        const confetti = ['🎉', '🎊', '🏆', '🎈', '✨', '🌟'];
+
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => {
+                const element = document.createElement('div');
+                element.textContent = confetti[Math.floor(Math.random() * confetti.length)];
+                element.style.position = 'fixed';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.fontSize = '24px';
+                element.style.zIndex = '1500';
+                element.style.pointerEvents = 'none';
+                element.style.animation = 'celebration 3s ease-out forwards';
+
+                document.body.appendChild(element);
+
+                setTimeout(() => element.remove(), 3000);
+            }, i * 100);
+        }
+    }
+
+    function restartGame() {
+        elements.winnerScreen.style.display = 'none';
+        elements.gameScreen.style.display = 'none';
+        elements.setupScreen.style.display = 'flex';
+
+        gameState.reset();
+        clearInterval(gameTimer);
+
+        showNotification(
+            gameState.currentLanguage === 'hi' ? 'नया खेल शुरू करें!' : 'Start New Game!',
+            'info'
+        );
+    }
+
+    // Notification System
+    function showNotification(message, type = 'success') {
+        elements.notification.textContent = message;
+        elements.notification.className = `notification ${type}`;
+        elements.notification.classList.add('show');
+
+        setTimeout(() => {
+            elements.notification.classList.remove('show');
+        }, CONFIG.NOTIFICATION_DURATION);
+    }
+
+    // Accessibility
+    function announceToScreenReader(message) {
+        elements.srAnnouncements.textContent = message;
+    }
+
+    // Utility Functions
+    function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function getPlayerColor(colorName) {
+        const colors = {
+            red: '#f44336',
+            yellow: '#ffeb3b',
+            green: '#4caf50',
+            blue: '#2196f3'
+        };
+        return colors[colorName] || '#666';
+    }
+
+    // Initialize Game on Load
+    document.addEventListener('DOMContentLoaded', initGame);
+
+    // Handle Page Visibility
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && gameTimer) {
+            clearInterval(gameTimer);
+        } else if (!document.hidden && gameState.gameStartTime && !gameState.winner) {
+            startGameTimer();
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+tree command : 
+  Get-ChildItem -Recurse -Include *.jpg, *.png, *.mp3, *.html |
+  ForEach-Object {
+    $_.FullName.Replace((Get-Location).Path, '.')
+  } | Out-File -FilePath project.txt -Encoding utf8

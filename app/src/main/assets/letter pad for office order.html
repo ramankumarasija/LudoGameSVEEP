@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Order Book - Government Senior Secondary School</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm;
+        }
+        
+        body {
+            font-family: 'Times New Roman', serif;
+            font-size: 12pt;
+            line-height: 1.4;
+            color: #000;
+            margin: 0;
+            padding: 20px;
+            background: white;
+        }
+        
+        .letterhead {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+        
+        .school-name {
+            font-size: 18pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .school-details {
+            font-size: 14pt;
+            margin-bottom: 10px;
+        }
+        
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-size: 11pt;
+        }
+        
+        .serial-number {
+            text-align: left;
+        }
+        
+        .date {
+            text-align: right;
+        }
+        
+        .office-order-heading {
+            text-align: center;
+            font-size: 16pt;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+        
+        .order-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+            min-height: 300px;
+        }
+        
+        .column {
+            border: 1px solid #000;
+            padding: 10px;
+            vertical-align: top;
+        }
+        
+        .column-header {
+            font-weight: bold;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 8px;
+            margin: -10px -10px 10px -10px;
+            border-bottom: 1px solid #000;
+            font-size: 11pt;
+        }
+        
+        .column-content {
+            min-height: 250px;
+            font-size: 11pt;
+            line-height: 1.6;
+        }
+        
+        .signature-section {
+            margin-top: 50px;
+            text-align: right;
+        }
+        
+        .seal-area {
+            margin-top: 30px;
+            text-align: center;
+            border: 2px dashed #666;
+            padding: 40px;
+            background-color: #fafafa;
+        }
+        
+        .seal-text {
+            font-weight: bold;
+            font-size: 11pt;
+            color: #666;
+        }
+        
+        .lines {
+            border-bottom: 1px solid #000;
+            margin-bottom: 8px;
+            height: 20px;
+        }
+        
+        @media print {
+            body {
+                padding: 0;
+            }
+            
+            .seal-area {
+                background-color: white;
+                border: 2px dashed #333;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Letterhead -->
+    <div class="letterhead">
+        <div class="school-name">
+            Government Senior Secondary School Multipurpose
+        </div>
+        <div class="school-details">
+            Ele. Wing., SriGanganagar
+        </div>
+    </div>
+    
+    <!-- Header Information -->
+    <div class="header-info">
+        <div class="serial-number">
+            Serial No.: _______________
+        </div>
+        <div class="date">
+            Date: _______________
+        </div>
+    </div>
+    
+    <!-- Office Order Heading -->
+    <div class="office-order-heading">
+        Office Order
+    </div>
+    
+    <!-- Three Column Layout -->
+    <div class="order-content">
+        <!-- Column 1: Head -->
+        <div class="column">
+            <div class="column-header">HEAD</div>
+            <div class="column-content">
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+            </div>
+        </div>
+        
+        <!-- Column 2: Detailed Order -->
+        <div class="column">
+            <div class="column-header">DETAILED ORDER</div>
+            <div class="column-content">
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+                <div class="lines"></div>
+            </div>
+        </div>
+        
+        <!-- Column 3: Signature -->
+        <div class="column">
+            <div class="column-header">SIGNATURE BY PERSONS ORDERED TO COMPLETE THE TASK</div>
+            <div class="column-content">
+                <div style="margin-bottom: 25px;">
+                    Name: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Designation: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Signature: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Date: <div class="lines"></div>
+                </div>
+                <hr style="margin: 20px 0;">
+                <div style="margin-bottom: 25px;">
+                    Name: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Designation: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Signature: <div class="lines"></div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    Date: <div class="lines"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Seal Section -->
+    <div class="seal-area">
+        <div class="seal-text">
+            SEAL<br><br>
+            Head Teacher<br>
+            Government Senior Secondary School Multipurpose<br>
+            Ele. Wing., SriGanganagar
+        </div>
+    </div>
+    
+    <!-- Signature Section -->
+    <div class="signature-section">
+        <div style="margin-top: 30px;">
+            <div style="border-bottom: 1px solid #000; width: 200px; margin-left: auto; margin-bottom: 5px;"></div>
+            <div style="font-size: 10pt;">Head Teacher</div>
+        </div>
+    </div>
+</body>
+</html>
